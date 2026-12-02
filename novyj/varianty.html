@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Новый дизайн «Истока» — варианты на выбор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3eee5;
+    --paper-2: #e9e2d5;
+    --ink: #1f1b16;
+    --ink-2: #5a5147;
+    --rule: #cfc5b4;
+    --accent: #8a3b20;
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 56px 0 36px; border-bottom: 1px solid var(--rule); }
+  .brand { font: 600 15px/1 var(--serif); letter-spacing: .02em; margin: 0 0 40px; }
+  .brand small { display: block; margin-top: 6px; font: 400 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
+  h1 { font: 400 clamp(34px, 5vw, 58px)/1.08 var(--serif); margin: 0 0 20px; max-width: 16ch; letter-spacing: -.01em; }
+  .lead { max-width: 60ch; color: var(--ink-2); margin: 0; }
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 40px; margin: 32px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--ink-2); }
+  .how li { padding-left: 18px; position: relative; }
+  .how li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--accent); }
+
+  .world { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 56px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .world:nth-of-type(even) .shots { order: -1; }
+  .num { font: 400 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .world h2 { font: 400 clamp(28px, 3.4vw, 40px)/1.1 var(--serif); margin: 0 0 16px; }
+  .idea { margin: 0 0 18px; }
+  .meta { margin: 0 0 26px; font-size: 14px; color: var(--ink-2); }
+  .meta b { font-weight: 600; color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .links a { display: inline-block; padding: 11px 18px; border: 1px solid var(--ink); text-decoration: none; font-size: 15px; transition: background .15s, color .15s; }
+  .links a:hover { background: var(--ink); color: var(--paper); }
+  .links a.secondary { border-color: var(--rule); }
+
+  .shots { display: grid; gap: 22px; }
+  .pair { position: relative; padding-right: 15%; }
+  .pair figure { margin: 0; }
+  .pc { background: var(--paper-2); border: 1px solid var(--rule); aspect-ratio: 1440 / 900; overflow: hidden; }
+  .tel { position: absolute; right: 0; bottom: -14px; width: 21%; aspect-ratio: 390 / 844; overflow: hidden; border: 5px solid var(--ink); border-radius: 14px; background: var(--paper-2); box-shadow: 0 10px 24px rgba(31, 27, 22, .22); }
+  .pc img, .tel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .cap { margin: 10px 0 0; font-size: 13px; color: var(--ink-2); }
+  .shot-missing { display: grid; place-items: center; height: 100%; font-size: 13px; color: var(--ink-2); text-align: center; padding: 8px; }
+
+  .compare, .open { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+  .compare h2, .open h2 { font: 400 28px/1.15 var(--serif); margin: 0 0 18px; }
+  .open ul { margin: 0; padding-left: 20px; max-width: 72ch; }
+  .open li { margin: 0 0 10px; }
+  footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-2); }
+
+  @media (max-width: 860px) {
+    header { padding: 36px 0 28px; }
+    .world { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
+    .world:nth-of-type(even) .shots { order: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">Исток<small>родословное бюро</small></p>
+    <h1>Новый дизайн: четыре варианта на выбор</h1>
+    <p class="lead">Каждый вариант — пара страниц в одном стиле: главная страница сайта и новогодняя открытка «Подарите родителям историю их рода». Тексты, цены и факты везде одни и те же, отличается только подача. Зарубежные клиенты обслуживаются на той же главной: там есть переключатель цен ₽ / € и раздел для тех, кто живёт в другой стране.</p>
+    <ul class="how">
+      <li>Открывайте и на телефоне, и на компьютере: у каждого варианта своя мобильная версия.</li>
+      <li>Это рабочие варианты: страницы закрыты от поисковиков.</li>
+      <li>Формы заявок здесь не отправляются — так задумано, кнопка Telegram работает.</li>
+      <li>Фамилии клиентов на страницах отчётов размыты.</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="world" id="svet" aria-labelledby="svet-h">
+    <div>
+      <p class="num">Вариант 1</p>
+      <h2 id="svet-h">Свет над архивом</h2>
+      <p class="idea">Ночной архив. Луч лампы проходит по рукописи XVII века, и под ним проступает то, что прочитали исследователи. Тёмная, спокойная, «музейная» подача.</p>
+      <p class="meta">Сделан с помощью навыка <b>Impeccable</b></p>
+      <ul class="links">
+        <li><a href="novyj-dizajn/svet.html">Главная</a></li>
+        <li><a href="novyj-dizajn/svet-podarok.html">Открытка</a></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/svet-glavnaya-pc.jpg" alt="Вариант «Свет над архивом», главная на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/svet-glavnaya-tel.jpg" alt="Та же главная на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Главная</p>
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/svet-podarok-pc.jpg" alt="Вариант «Свет над архивом», открытка на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/svet-podarok-tel.jpg" alt="Та же открытка на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Открытка</p>
+    </div>
+  </section>
+
+  <section class="world" id="letopis" aria-labelledby="letopis-h">
+    <div>
+      <p class="num">Вариант 2</p>
+      <h2 id="letopis-h">Летопись</h2>
+      <p class="idea">Страница как хорошая книга или журнал. По мере прокрутки годы идут назад — 2026, 1917, 1897, 1848, 1767, 1699, 1615 — и на каждой остановке лежит настоящий документ той эпохи.</p>
+      <p class="meta">Сделан с помощью навыка <b>Hallmark</b></p>
+      <ul class="links">
+        <li><a href="novyj-dizajn/letopis.html">Главная</a></li>
+        <li><a href="novyj-dizajn/letopis-podarok.html">Открытка</a></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/letopis-glavnaya-pc.jpg" alt="Вариант «Летопись», главная на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/letopis-glavnaya-tel.jpg" alt="Та же главная на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Главная</p>
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/letopis-podarok-pc.jpg" alt="Вариант «Летопись», открытка на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/letopis-podarok-tel.jpg" alt="Та же открытка на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Открытка</p>
+    </div>
+  </section>
+
+  <section class="world" id="kamera" aria-labelledby="kamera-h">
+    <div>
+      <p class="num">Вариант 3</p>
+      <h2 id="kamera-h">Камера в прошлое</h2>
+      <p class="idea">Кинематографичный вариант. При прокрутке «камера» опускается от готовой книги-отчёта внутрь, к архивным документам, а счётчик лет отматывает время назад.</p>
+      <p class="meta">Сделан с помощью навыка <b>frontend-design</b></p>
+      <ul class="links">
+        <li><a href="novyj-dizajn/kamera.html">Главная</a></li>
+        <li><a href="novyj-dizajn/kamera-podarok.html">Открытка</a></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/kamera-glavnaya-pc.jpg" alt="Вариант «Камера в прошлое», главная на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/kamera-glavnaya-tel.jpg" alt="Та же главная на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Главная</p>
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/kamera-podarok-pc.jpg" alt="Вариант «Камера в прошлое», открытка на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/kamera-podarok-tel.jpg" alt="Та же открытка на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Открытка</p>
+    </div>
+  </section>
+
+  <section class="world" id="opis" aria-labelledby="opis-h">
+    <div>
+      <p class="num">Вариант 4 — другой взгляд</p>
+      <h2 id="opis-h">Опись</h2>
+      <p class="idea">Дневной, светлый, «учрежденческий» вариант: сайт как каталог архива или музея. У каждого документа — полный архивный шифр, цены — точной таблицей, подарочный сертификат оформлен как архивный документ о выдаче.</p>
+      <p class="meta">Сделан с помощью навыка <b>refactoring-ui</b></p>
+      <ul class="links">
+        <li><a href="novyj-dizajn/opis.html">Главная</a></li>
+        <li><a href="novyj-dizajn/opis-podarok.html">Открытка</a></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/opis-glavnaya-pc.jpg" alt="Вариант «Опись», главная на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/opis-glavnaya-tel.jpg" alt="Та же главная на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Главная</p>
+      <div class="pair">
+        <figure class="pc"><img src="novyj-dizajn/shots/opis-podarok-pc.jpg" alt="Вариант «Опись», открытка на компьютере" width="1440" height="900" loading="lazy"></figure>
+        <figure class="tel"><img src="novyj-dizajn/shots/opis-podarok-tel.jpg" alt="Та же открытка на телефоне" width="390" height="844" loading="lazy"></figure>
+      </div>
+      <p class="cap">Открытка</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Внутренняя страница для выбора дизайна. © 2026 Родословное бюро «Исток»</div>
+</footer>
+
+<script>
+  // Если снимка ещё нет, показываем подпись вместо «битой» картинки
+  function markMissing(img) {
+    var box = document.createElement('div');
+    box.className = 'shot-missing';
+    box.textContent = 'Снимок появится после сборки';
+    img.replaceWith(box);
+  }
+  document.querySelectorAll('.shots img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) { markMissing(img); return; }
+    img.addEventListener('error', function () { markMissing(img); });
+  });
+</script>
+</body>
+</html>

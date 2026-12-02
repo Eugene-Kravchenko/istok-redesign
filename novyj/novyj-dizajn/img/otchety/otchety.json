@@ -1,0 +1,199 @@
+{
+ "note": "Страницы двух настоящих отчётов бюро. Фамилии клиентов, имена людей XX века, тексты глав и советские документы размыты (NDA). Дореволюционные документы, карты и старые снимки — без размытия.",
+ "reports": {
+  "hronika": "Хроника семьи — готовая книга, 64 страницы: две линии одной семьи, переселенцы из Тамбовской губернии в Сибирь",
+  "promezhutochnyj": "Промежуточный отчёт по трём родам, 81 страница: Бессарабия, Аккерманский уезд, работа ещё идёт (готово ~70 %)"
+ },
+ "pages": [
+  {
+   "file": "hronika-01-oblozhka.webp",
+   "small": "hronika-01-oblozhka-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 1,
+   "title": "Обложка",
+   "caption": "Обложка готовой книги «Хроника семьи». Фамилия рода скрыта."
+  },
+  {
+   "file": "hronika-03-rod-v-cifrah.webp",
+   "small": "hronika-03-rod-v-cifrah-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 3,
+   "title": "Род в цифрах",
+   "caption": "Главное на одной странице: поколения, найденные документы, ключевые даты."
+  },
+  {
+   "file": "hronika-04-dve-linii.webp",
+   "small": "hronika-04-dve-linii-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 4,
+   "title": "Две линии одной семьи",
+   "caption": "Родословная схема: две линии, которые сходятся в одной семье."
+  },
+  {
+   "file": "hronika-08-doroga-za-ural.webp",
+   "small": "hronika-08-doroga-za-ural-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 8,
+   "title": "Дорога за Урал, 1909",
+   "caption": "Как семья переселялась в Сибирь: маршрут от Тамбовской губернии до Оби."
+  },
+  {
+   "file": "hronika-09-stanciya-oyash.webp",
+   "small": "hronika-09-stanciya-oyash-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 9,
+   "title": "Станция Ояш",
+   "caption": "Станция, на которой сходили переселенцы. Снимок из альбома 1899 года."
+  },
+  {
+   "file": "hronika-15-glava.webp",
+   "small": "hronika-15-glava-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 15,
+   "title": "Глава о предке",
+   "caption": "Каждому предку — своя глава: документы, расшифровки, рассказ о жизни."
+  },
+  {
+   "file": "hronika-30-dve-linii-shodyatsya.webp",
+   "small": "hronika-30-dve-linii-shodyatsya-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 30,
+   "title": "Две линии сходятся",
+   "caption": "Глава о том, как встретились две линии рода."
+  },
+  {
+   "file": "hronika-33-hronologiya.webp",
+   "small": "hronika-33-hronologiya-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 33,
+   "title": "Хронология рода",
+   "caption": "События семьи на фоне истории страны и края."
+  },
+  {
+   "file": "hronika-35-kuda-vedut-sledy.webp",
+   "small": "hronika-35-kuda-vedut-sledy-560.webp",
+   "width": 1000,
+   "height": 1415,
+   "report": "hronika",
+   "page": 35,
+   "title": "Куда ведут следы",
+   "caption": "Каждая линия книги обрывается у порога другого архива: что можно искать дальше."
+  },
+  {
+   "file": "promezh-01-oblozhka.webp",
+   "small": "promezh-01-oblozhka-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 1,
+   "title": "Обложка промежуточного отчёта",
+   "caption": "Промежуточный отчёт по трём родам. Фамилии скрыты."
+  },
+  {
+   "file": "promezh-03-gde-my-sejchas.webp",
+   "small": "promezh-03-gde-my-sejchas-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 3,
+   "title": "Где мы сейчас — 70 %",
+   "caption": "Промежуточный итог: что сделано и что впереди, готовность по каждому роду и этапу."
+  },
+  {
+   "file": "promezh-04-zemlya-i-lyudi.webp",
+   "small": "promezh-04-zemlya-i-lyudi-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 4,
+   "title": "Земля и люди",
+   "caption": "Часть первая: степной край между Дунаем и Днестром, где жили три рода."
+  },
+  {
+   "file": "promezh-06-budzhak-1821.webp",
+   "small": "promezh-06-budzhak-1821-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 6,
+   "title": "Буджак на карте 1821 года",
+   "caption": "Генеральная карта Бессарабской области, 1821 год."
+  },
+  {
+   "file": "promezh-07-bessarabiya-1883.webp",
+   "small": "promezh-07-bessarabiya-1883-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 7,
+   "title": "Бессарабская губерния в 1883 году",
+   "caption": "Карта Бессарабской губернии, литография 1883 года."
+  },
+  {
+   "file": "promezh-09-akkerman.webp",
+   "small": "promezh-09-akkerman-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 9,
+   "title": "Аккерман на старых снимках",
+   "caption": "Аккерманская крепость и Тургеневская пристань на открытках начала XX века."
+  },
+  {
+   "file": "promezh-21-pryamye-predki.webp",
+   "small": "promezh-21-pryamye-predki-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 21,
+   "title": "Прямые предки по трём родам",
+   "caption": "Древо прямых предков: три рода сходятся в одной семье. Имена скрыты."
+  },
+  {
+   "file": "promezh-22-tri-roda-v-cifrah.webp",
+   "small": "promezh-22-tri-roda-v-cifrah-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 22,
+   "title": "Три рода — в цифрах",
+   "caption": "Поколения, самые ранние годы рождения, три государства за сто лет, 50+ документов."
+  },
+  {
+   "file": "promezh-43-ranenie-1916.webp",
+   "small": "promezh-43-ranenie-1916-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 43,
+   "title": "Ранение под Луцком, 1916 год",
+   "caption": "Карточки лазаретной картотеки 1916 года: ранение прадеда на австрийском фронте."
+  },
+  {
+   "file": "promezh-70-gde-shodyatsya-linii.webp",
+   "small": "promezh-70-gde-shodyatsya-linii-560.webp",
+   "width": 1000,
+   "height": 1413,
+   "report": "promezhutochnyj",
+   "page": 70,
+   "title": "Где сходятся линии",
+   "caption": "Часть пятая отчёта: все три рода сходятся в одной семье."
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Родословная в подарок родителям: новогодний выпуск «Истока»</title>
+<meta name="description" content="Именной сертификат на исследование истории рода. Пришлём в день заказа, поиск в архивах начнём после праздников. Оплата в евро, динарах, рублях или тенге.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="letopis.css?v=2">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="gift">
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="mast">
+  <div class="container mast__in">
+    <nav class="mast__nav" aria-label="Разделы">
+      <a href="#make">Сертификат</a>
+      <a href="#vnutri">Что внутри</a>
+      <a href="#ceny">Цены</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="mast__brand" href="letopis.html" aria-label="Исток, родословное бюро: главная страница">
+      <span class="mast__word">Исток</span>
+      <span class="mast__sub">родословное бюро</span>
+    </a>
+    <div class="mast__end">
+      <a class="btn" href="#make" data-focus="#g-to">Собрать сертификат</a>
+      <button class="mast__menu" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+    </div>
+  </div>
+  <nav class="mast__panel" id="menu" aria-label="Меню">
+    <a href="#make">Собрать сертификат</a>
+    <a href="#vnutri">Что внутри подарка</a>
+    <a href="#kak">Как всё устроено</a>
+    <a href="#ceny">Цены в евро</a>
+    <a href="#voprosy">Вопросы</a>
+    <a href="letopis.html">Главная страница бюро</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Первый экран: дата как заголовок выпуска -->
+<section class="g-hero" aria-labelledby="hero-h">
+  <div class="container g-hero__in">
+    <p class="g-dateline">Новогодний выпуск, декабрь 2026</p>
+    <div class="g-date" data-todo="Срок: подтвердить">
+      <p class="numeral" aria-hidden="true">25</p>
+      <p class="g-date__m"><b>декабря</b><span>последний день заказов, чтобы сертификат успел к&nbsp;празднику</span></p>
+      <a class="g-card" href="#make" data-focus="#g-to" aria-label="Собрать такой сертификат">
+        <small>Подарочный сертификат на&nbsp;исследование рода</small>
+        <b>для мамы и&nbsp;папы</b>
+        <small>Новогодний выпуск, декабрь 2026</small>
+      </a>
+    </div>
+    <div class="g-hero__base">
+      <h1 id="hero-h">Подарите родителям историю их рода</h1>
+      <div class="g-hero__side">
+        <p class="lead">Сертификат пришлём в&nbsp;день заказа, поиск в&nbsp;архивах начнём после праздников.</p>
+        <a class="btn" href="#make" data-focus="#g-to">Впишите имя и&nbsp;посмотрите сертификат</a>
+        <p class="promo" data-promo hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Живой сертификат -->
+<section class="section make-sec" id="make" aria-labelledby="hmake">
+  <div class="container grid make">
+    <form class="make__form" id="make-form" novalidate>
+      <h2 id="hmake">Соберите сертификат</h2>
+      <div class="field">
+        <label for="g-to">Для кого</label>
+        <input class="input" id="g-to" name="to" type="text" maxlength="60" autocomplete="off" placeholder="мамы и папы">
+      </div>
+      <div class="field">
+        <label for="g-from">От кого <small>(необязательно)</small></label>
+        <input class="input" id="g-from" name="from" type="text" maxlength="60" autocomplete="off" placeholder="Ани и Димы">
+      </div>
+      <fieldset class="pkgs">
+        <legend>Исследование</legend>
+        <label class="pkg"><input type="radio" name="pkg" value="first"><span><b>Первый шаг</b><small>одна линия, 2-3 поколения</small></span><span class="pkg__sum" data-todo="Цены в евро: подтвердить">390&nbsp;€</span></label>
+        <label class="pkg"><input type="radio" name="pkg" value="line" checked><span><b>Линия</b> <em>лучший подарок</em><small>одна ветвь рода вглубь, 4-6 поколений</small></span><span class="pkg__sum" data-todo="Цены в евро: подтвердить">790&nbsp;€</span></label>
+        <label class="pkg"><input type="radio" name="pkg" value="rod"><span><b>Род</b><small>несколько линий, 5-7 поколений, отчёт-книга</small></span><span class="pkg__sum" data-todo="Цены в евро: подтвердить">1&nbsp;290&nbsp;€</span></label>
+        <label class="pkg"><input type="radio" name="pkg" value="card"><span><b>Подарочная карта</b><small>родители сами выберут исследование</small></span><span class="pkg__sum" data-todo="Цены в евро: подтвердить">от&nbsp;100&nbsp;€</span></label>
+        <div class="sums" data-sums role="radiogroup" aria-label="Сумма подарочной карты">
+          <label><input type="radio" name="sum" value="100" checked><span>100&nbsp;€</span></label>
+          <label><input type="radio" name="sum" value="250"><span>250&nbsp;€</span></label>
+          <label><input type="radio" name="sum" value="500"><span>500&nbsp;€</span></label>
+        </div>
+      </fieldset>
+      <div class="make__go">
+        <button class="btn" type="submit">Заказать в&nbsp;Telegram</button>
+        <p class="make__note">Текст заказа скопируется сам, останется вставить его в&nbsp;чат.</p>
+      </div>
+    </form>
+    <div class="make__cert">
+      <article class="cert" aria-label="Так будет выглядеть сертификат" aria-live="polite">
+        <div class="cert__top">
+          <p class="cert__brand">Исток<small>родословное бюро</small></p>
+          <p class="cert__form">Новогодний выпуск<br>декабрь 2026</p>
+        </div>
+        <p class="cert__title">Подарочный сертификат</p>
+        <p class="cert__sub">на&nbsp;исследование истории рода</p>
+        <dl class="cert__rows">
+          <div class="cert__row"><dt class="cert__lbl">для</dt><dd class="cert__hand is-ph" data-cert-to>мамы и&nbsp;папы</dd></div>
+          <div class="cert__row" data-cert-from-row hidden><dt class="cert__lbl">от</dt><dd class="cert__hand cert__hand--s" data-cert-from></dd></div>
+          <div class="cert__row"><dt class="cert__lbl">исследование</dt><dd class="cert__hand cert__hand--s" data-cert-pkg>Линия: одна ветвь рода вглубь, 4-6 поколений</dd></div>
+        </dl>
+        <div class="cert__foot">
+          <p>Поиск начнём после праздников, когда удобно родителям.</p>
+          <p>Родословное бюро «Исток»</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Что внутри -->
+<section class="section" id="vnutri" aria-labelledby="hin">
+  <div class="container">
+    <div class="chap__head inside__head">
+      <h2 id="hin">Что внутри подарка</h2>
+    </div>
+    <ol class="inside__list">
+      <li>
+        <div class="inside__txt"><h3>Именной сертификат</h3><p>Пришлём в&nbsp;день заказа. Можно распечатать или переслать родителям.</p></div>
+        <div class="inside__pic" aria-hidden="true"><div class="mini"><span>Подарочный сертификат</span><b>Исток</b><i>для мамы и&nbsp;папы</i></div></div>
+      </li>
+      <li>
+        <div class="inside__txt"><h3>Поиск в&nbsp;архивах</h3><p>После праздников: метрики, ревизские сказки, переписи. Находки присылаем по&nbsp;ходу работы.</p></div>
+        <div class="inside__pic"><img src="img/letopis/perepis-titul.webp" width="448" height="640" loading="lazy" alt="Титульный лист переписи 1897 года"></div>
+      </li>
+      <li>
+        <div class="inside__txt"><h3>Отчёт-книга и&nbsp;древо</h3><p>Всё найденное, с&nbsp;расшифровками и&nbsp;ссылками на&nbsp;архивы.</p></div>
+        <div class="inside__pic"><img src="img/otchety/hronika-01-oblozhka-560.webp" width="560" height="792" loading="lazy" alt="Обложка отчёта-книги «Хроника семьи», фамилия скрыта"></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Настоящие находки -->
+<section class="section archive" aria-labelledby="hfinds">
+  <div class="container chap__head archive__head">
+    <h2 id="hfinds">Что находим в&nbsp;архивах</h2>
+    <p class="lead">Листы из&nbsp;наших исследований, от&nbsp;новых к&nbsp;старым. Нажмите, чтобы рассмотреть.</p>
+  </div>
+  <ol class="rail" tabindex="0" aria-label="Находки из наших исследований">
+    <li><a class="zoom" href="img/otchety/promezh-43-ranenie-1916.webp" data-full="img/otchety/promezh-43-ranenie-1916.webp" data-cap="Ранение под Луцком, 1916 год: страница промежуточного отчёта"><img src="img/otchety/promezh-43-ranenie-1916-560.webp" width="560" height="791" loading="lazy" alt="Страница отчёта «Ранение под Луцком, 1916 год»"></a><p class="rail__y">1916</p><p>Ранение прадеда под Луцком, страница отчёта</p></li>
+    <li><a class="zoom" href="img/krest-1917-goluboj.webp" data-full="img/krest-1917-goluboj.webp" data-cap="Карточка Красного Креста, 1917 год"><img src="img/letopis/krest-goluboj.webp" width="560" height="1045" loading="lazy" alt="Карточка Красного Креста 1917 года"></a><p class="rail__y">1917</p><p>Карточка Красного Креста о&nbsp;раненом</p></li>
+    <li><a class="zoom" href="img/otchety/hronika-08-doroga-za-ural.webp" data-full="img/otchety/hronika-08-doroga-za-ural.webp" data-cap="Дорога за Урал, 1909: маршрут переселения, страница готовой книги"><img src="img/otchety/hronika-08-doroga-za-ural-560.webp" width="560" height="792" loading="lazy" alt="Страница книги «Дорога за Урал, 1909»"></a><p class="rail__y">1909</p><p>Дорога семьи за&nbsp;Урал, страница книги</p></li>
+    <li><a class="zoom" href="img/metricheskaya-1905.webp" data-full="img/metricheskaya-1905.webp" data-cap="Метрическая книга 1905 года, нужная запись выделена"><img src="img/letopis/r-metrika-1905.webp" width="721" height="640" loading="lazy" alt="Метрическая книга 1905 года"></a><p class="rail__y">1905</p><p>Метрическая книга, нужная запись выделена</p></li>
+    <li><a class="zoom" href="img/revizskaya-1858.webp" data-full="img/revizskaya-1858.webp" data-cap="Ревизская сказка 1858 года: три поколения на одном листе"><img src="img/letopis/r-revizskaya-1858.webp" width="832" height="640" loading="lazy" alt="Ревизская сказка 1858 года"></a><p class="rail__y">1858</p><p>Ревизская сказка: три поколения на&nbsp;одном листе</p></li>
+    <li><a class="zoom" href="img/zudilov/list-2.webp" data-full="img/zudilov/list-2.webp" data-cap="Жалобы прихожан на священника Зудилова, 1767-1769, лист 41"><img src="img/zudilov/list-2-t.webp" width="320" height="541" loading="lazy" alt="Лист 41 дела о священнике Зудилове"></a><p class="rail__y">1767</p><p>Жалобы крестьян девяти деревень на&nbsp;священника</p></li>
+    <li><a class="zoom" href="img/chelobitnaya-1699.webp" data-full="img/chelobitnaya-1699.webp" data-cap="Отписка по челобитью Шмурыгиных, 1699 год, скоропись"><img src="img/letopis/r-chelobitnaya.webp" width="560" height="585" loading="lazy" alt="Отписка 1699 года, скоропись"></a><p class="rail__y">1699</p><p>Скоропись: три поколения рода в&nbsp;одной отписке</p></li>
+  </ol>
+</section>
+
+<!-- Как это работает -->
+<section class="section" id="kak" aria-labelledby="hhow">
+  <div class="container">
+    <div class="chap__head inside__head">
+      <h2 id="hhow">От&nbsp;25 декабря до&nbsp;первой находки</h2>
+    </div>
+    <ol class="when">
+      <li><p class="when__d" data-todo="Срок: подтвердить">До&nbsp;25 декабря</p><p>Пишете нам в&nbsp;Telegram, для кого подарок и&nbsp;какое исследование.</p></li>
+      <li><p class="when__d">В&nbsp;тот же день</p><p>Присылаем именной сертификат. Его можно вручить в&nbsp;новогоднюю ночь.</p></li>
+      <li><p class="when__d">После праздников</p><p>Начинаем поиск: бережно расспрашиваем родителей о&nbsp;семье и&nbsp;идём в&nbsp;архивы.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Цены в евро -->
+<section class="section" id="ceny" aria-labelledby="hprice">
+  <div class="container">
+    <div class="chap__head inside__head">
+      <h2 id="hprice">Сколько стоит подарок</h2>
+      <p class="lead chap__lead">Цены в&nbsp;евро. Платить можно частями, по&nbsp;этапам работы.</p>
+    </div>
+    <ul class="eur__list" data-todo="Цены в евро: подтвердить">
+      <li class="eur__row"><h3>Первый шаг</h3><p class="eur__what">Одна линия, 2-3 поколения, копии документов, краткий отчёт и&nbsp;схема. <span class="nw">3-4 недели.</span></p><p class="eur__sum">390&nbsp;€</p><button class="btn btn--line" type="button" data-pick="first">Выбрать</button></li>
+      <li class="eur__row"><h3>Линия<small>лучший подарок</small></h3><p class="eur__what">Одна ветвь вглубь, 4-6 поколений, расшифровка документов, отчёт со&nbsp;ссылками на&nbsp;архивы. <span class="nw">2-3 месяца.</span></p><p class="eur__sum">790&nbsp;€</p><button class="btn" type="button" data-pick="line">Выбрать</button></li>
+      <li class="eur__row"><h3>Род</h3><p class="eur__what">Несколько линий, 5-7 поколений, оформленное древо и&nbsp;отчёт-книга с&nbsp;источниками. <span class="nw">3-6 месяцев.</span></p><p class="eur__sum">1&nbsp;290&nbsp;€</p><button class="btn btn--line" type="button" data-pick="rod">Выбрать</button></li>
+      <li class="eur__row"><h3>Подарочная карта</h3><p class="eur__what">На&nbsp;100, 250 или 500&nbsp;€. Родители сами выберут исследование.</p><p class="eur__sum">от&nbsp;100&nbsp;€</p><button class="btn btn--line" type="button" data-pick="card">Выбрать</button></li>
+    </ul>
+    <dl class="eur__pay">
+      <div><dt>Евро или динары</dt><dd>на&nbsp;счёт в&nbsp;Сербии</dd></div>
+      <div><dt>Рубли</dt><dd>российской картой</dd></div>
+      <div><dt>Тенге</dt><dd>через Kaspi</dd></div>
+      <div><dt>Частями</dt><dd>по&nbsp;этапам работы</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Письмо основателя -->
+<section class="section" id="pismo" aria-labelledby="hletter">
+  <div class="container grid letter">
+    <h2 id="hletter">Письмо основателя</h2>
+    <div class="letter__body" data-todo="Текст и подпись основателя: подтвердить">
+      <p>Родители редко просят подарков. Зато многие однажды говорят: жаль, не&nbsp;расспросили бабушку.</p>
+      <p>Мы находим то, что не&nbsp;успели рассказать: имена, сёла, годы. Пусть в&nbsp;этот Новый год у&nbsp;вашей семьи начнётся своя летопись.</p>
+      <p class="letter__sign">Основатель бюро «Исток»</p>
+    </div>
+    <div class="meet" data-todo="Встреча в Сербии: подтвердить">
+      <p>Живёте в&nbsp;Сербии? Можем встретиться лично и&nbsp;показать настоящий отчёт-книгу.</p>
+      <a class="btn btn--line" href="https://t.me/+79220089761" data-msg="Здравствуйте! Живу в Сербии, хочу встретиться и посмотреть настоящий отчёт-книгу.">Договориться о&nbsp;встрече</a>
+    </div>
+  </div>
+</section>
+
+<!-- Вопросы -->
+<section class="section" id="voprosy" aria-labelledby="hfaq">
+  <div class="container grid faq">
+    <div class="faq__head">
+      <h2 id="hfaq">Вопросы о&nbsp;подарке</h2>
+      <p class="lead">Не&nbsp;нашли ответа? Напишите в&nbsp;<a href="https://t.me/+79220089761">Telegram</a>.</p>
+    </div>
+    <div class="faq__list">
+      <details><summary>Родители почти ничего не&nbsp;знают о&nbsp;предках. Получится?</summary><div><p>Обычно хватает имён бабушек и&nbsp;дедушек и&nbsp;примерного места, где жила семья. Дальше ведут архивы. До&nbsp;оплаты бесплатно оценим, что реально найти.</p></div></details>
+      <details><summary>Когда начнётся поиск?</summary><div><p>После праздников. Если родителям удобнее позже, начнём, когда им удобно.</p></div></details>
+      <details><summary>Нужно&nbsp;ли родителям что-то делать?</summary><div><p>Только поговорить с&nbsp;нами: вспомнить имена и&nbsp;места, достать старые фотографии и&nbsp;документы, если они есть. Остальное делаем мы.</p></div></details>
+      <details><summary>Как оплатить из&nbsp;Сербии?</summary><div><p>Евро или динары на&nbsp;счёт в&nbsp;Сербии, рубли российской картой, тенге через Kaspi. Можно частями, по&nbsp;этапам работы.</p></div></details>
+      <details><summary>Можно подарить не&nbsp;родителям?</summary><div><p>Конечно: бабушке, супругу, другу или себе. Впишем на&nbsp;сертификат любое имя.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- Финал -->
+<section class="g-final" aria-labelledby="hfinal">
+  <div class="container grid g-final__in">
+    <h2 id="hfinal">Успейте до&nbsp;25 декабря</h2>
+    <div class="g-final__side">
+      <p>Сертификат пришлём в&nbsp;день заказа.</p>
+      <a class="btn btn--ink-line" href="#make" data-focus="#g-to">Собрать сертификат</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="grid foot__top">
+      <div class="foot__brand">
+        <b>Исток</b>
+        <span>родословное бюро</span>
+        <p class="cap">Работаем онлайн по&nbsp;всей России и&nbsp;за&nbsp;рубежом, исследователи работают в&nbsp;архивах России.</p>
+      </div>
+      <nav class="foot__col" aria-label="Выпуск">
+        <p class="foot__h">Выпуск</p>
+        <a href="#make">Сертификат</a>
+        <a href="#vnutri">Что внутри</a>
+        <a href="#kak">Как работает</a>
+        <a href="#ceny">Цены</a>
+        <a href="#voprosy">Вопросы</a>
+      </nav>
+      <nav class="foot__col" aria-label="Бюро">
+        <p class="foot__h">Бюро</p>
+        <a href="letopis.html">Главная страница</a>
+        <a href="letopis.html#kniga">Отчёт-книга</a>
+        <a href="letopis.html#g1767">Находки</a>
+      </nav>
+      <div class="foot__col foot__col--wide">
+        <p class="foot__h">Связь</p>
+        <a href="tel:+79220089761">+7&nbsp;922&nbsp;008-97-61</a>
+        <p>Пн-Сб, 10:00-20:00</p>
+        <a href="https://t.me/+79220089761">Telegram</a>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 Родословное бюро «Исток»</p>
+      <p class="foot__docs"><a href="../politika.html">Политика конфиденциальности</a><a href="../soglasie.html">Согласие на&nbsp;обработку данных</a></p>
+      <a href="../varianty.html">Все варианты</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" data-dock>
+  <a class="btn" href="#make" data-focus="#g-to">Собрать сертификат</a>
+  <a class="btn btn--line" href="https://t.me/+79220089761">Telegram</a>
+</div>
+
+<dialog class="dlg" id="viewer" aria-labelledby="viewer-cap">
+  <div class="dlg__bar"><p id="viewer-cap"></p><button class="btn btn--line" type="button" data-close>Закрыть</button></div>
+  <div class="dlg__body" data-viewer-body></div>
+</dialog>
+
+<dialog class="dlg" id="sheet" aria-labelledby="sheet-h">
+  <div class="dlg__bar"><p id="sheet-h">Текст заказа</p><button class="btn btn--line" type="button" data-close>Закрыть</button></div>
+  <div class="dlg__body">
+    <p>Скопировать автоматически не&nbsp;получилось. Скопируйте текст и&nbsp;отправьте его нам в&nbsp;Telegram.</p>
+    <label class="visually-hidden" for="sheet-text">Текст заказа</label>
+    <textarea class="input" id="sheet-text" rows="7" readonly></textarea>
+    <div class="fallback__go">
+      <button class="btn" type="button" data-copy="#sheet-text">Скопировать</button>
+      <a class="btn btn--line" href="https://t.me/+79220089761" data-direct target="_blank" rel="noopener">Открыть Telegram</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="letopis.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Исток: летопись вашего рода по архивам России</title>
+<meta name="description" content="Родословное бюро «Исток» ищет предков в архивах России: метрики, ревизские сказки, переписи. Бесплатная оценка перспектив до оплаты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="letopis.css?v=2">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="mast">
+  <div class="container mast__in">
+    <nav class="mast__nav" aria-label="Разделы">
+      <a href="#g1917">Находки</a>
+      <a href="#kniga">Отчёт-книга</a>
+      <a href="#ceny">Цены</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="mast__brand" href="letopis.html" aria-label="Исток, родословное бюро: главная страница">
+      <span class="mast__word">Исток</span>
+      <span class="mast__sub">родословное бюро</span>
+    </a>
+    <div class="mast__end">
+      <p class="run" aria-hidden="true"><span class="run__year odo" data-run>2026</span><span class="run__label" data-run-label>сегодня</span></p>
+      <a class="btn" href="#zayavka">Бесплатная оценка</a>
+      <button class="mast__menu" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+    </div>
+  </div>
+  <nav class="mast__panel" id="menu" aria-label="Меню">
+    <a href="#g1917">Находки в архивах</a>
+    <a href="#kniga">Отчёт-книга</a>
+    <a href="#kak">Как работаем</a>
+    <a href="#ceny">Цены</a>
+    <a href="#podarok">Родословная в подарок</a>
+    <a href="#bez-granic">Клиентам из других стран</a>
+    <a href="#voprosy">Вопросы</a>
+    <a href="#zayavka">Бесплатная оценка</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Первый экран: от сегодняшнего года назад к 1615, документы стоят на линейке времени -->
+<section class="hero" aria-labelledby="hero-h" data-chron="2026" data-chron-label="сегодня">
+  <div class="container hero__in">
+    <div class="span">
+      <p class="span__end">
+        <span class="numeral" data-hero-odo>2026</span>
+        <span class="span__cap" data-hero-cap>сегодня, отсюда читаем назад</span>
+      </p>
+      <span class="span__leader" aria-hidden="true"></span>
+      <p class="span__end span__end--past">
+        <span class="numeral numeral--past">1615</span>
+        <span class="span__cap">около 1615 года, самый ранний предок в&nbsp;наших исследованиях</span>
+      </p>
+    </div>
+    <ol class="shelf" aria-label="Документы из наших исследований, от новых к старым">
+      <li class="shelf__item" style="--k:1"><a class="shelf__doc" href="#g1917" data-year="1917" data-cap="карточка Красного Креста"><img src="img/letopis/h-1917.webp" width="300" height="560" alt="Карточка Красного Креста, 1917 год"></a><span class="shelf__y">1917</span></li>
+      <li class="shelf__item" style="--k:0.92"><a class="shelf__doc" href="#g1897" data-year="1897" data-cap="переписной лист"><img src="img/letopis/h-1897.webp" width="340" height="461" alt="Переписной лист 1897 года"></a><span class="shelf__y">1897</span></li>
+      <li class="shelf__item" style="--k:0.85"><a class="shelf__doc" href="#g1848" data-year="1848" data-cap="план мельницы и выселка"><img src="img/letopis/h-1848.webp" width="300" height="455" alt="План 1848 года: мельница и выселок"></a><span class="shelf__y">1848</span></li>
+      <li class="shelf__item" style="--k:0.78"><a class="shelf__doc" href="#g1767" data-year="1767" data-cap="жалобы на священника"><img src="img/letopis/h-1767.webp" width="300" height="507" alt="Жалобы прихожан на священника Зудилова, лист 40"></a><span class="shelf__y">1767</span></li>
+      <li class="shelf__item" style="--k:0.7"><a class="shelf__doc" href="#g1699" data-year="1699" data-cap="челобитная, скоропись"><img src="img/letopis/h-1699.webp" width="380" height="397" alt="Отписка по челобитью Шмурыгиных, 1699 год"></a><span class="shelf__y">1699</span></li>
+      <li class="shelf__item" style="--k:0.62"><a class="shelf__doc" href="#g1615" data-year="1615" data-cap="древо рода с 1615 года"><img src="img/letopis/h-1615.webp" width="540" height="321" alt="Древо рода с 1615 года, имена размыты"></a><span class="shelf__y">1615</span></li>
+    </ol>
+    <div class="hero__base">
+      <h1 id="hero-h">История вашего рода, прочитанная назад</h1>
+      <div class="hero__side">
+        <p class="lead">Находим предков в&nbsp;архивах России: метрики, ревизские сказки, переписи.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#zayavka">Получить бесплатную оценку</a>
+          <a class="link" href="#g1917">Листать летопись</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1917 -->
+<section class="section chap" id="g1917" aria-labelledby="h1917" data-chron="1917" data-chron-label="Первая мировая">
+  <div class="container grid c1917">
+    <div class="c1917__text">
+      <p class="numeral" aria-hidden="true">1917</p>
+      <h2 id="h1917">Прадед воевал в&nbsp;Первую мировую?</h2>
+      <p class="lead">Ищем его в&nbsp;карточках Красного Креста и&nbsp;наградных списках.</p>
+      <dl class="facts">
+        <div><dt>Карточки Красного Креста</dt><dd>когда и&nbsp;в&nbsp;какой лазарет приняли раненого</dd></div>
+        <div><dt>Георгиевские списки</dt><dd>кого и&nbsp;за&nbsp;что представили к&nbsp;награде</dd></div>
+      </dl>
+      <a class="link" href="#zayavka">Спросить о&nbsp;военном поиске</a>
+    </div>
+    <div class="c1917__cards">
+      <a class="zoom" href="img/krest-1917-goluboj.webp" data-full="img/krest-1917-goluboj.webp" data-cap="Карточка Красного Креста, 1917 год: уведомление о приёме раненого нижнего чина в лазарет"><img src="img/letopis/krest-goluboj.webp" width="560" height="1045" loading="lazy" alt="Голубая карточка Красного Креста 1917 года"></a>
+      <a class="zoom" href="img/krest-1917-zelenyj.webp" data-full="img/krest-1917-zelenyj.webp" data-cap="Карточка Красного Креста, 1917 год: уведомление о приёме раненого нижнего чина в лазарет"><img src="img/letopis/krest-zelenyj.webp" width="560" height="946" loading="lazy" alt="Зелёная карточка Красного Креста 1917 года"></a>
+      <a class="zoom" href="img/krest-krasnyj.webp" data-full="img/krest-krasnyj.webp" data-cap="Карточка Красного Креста, 1917 год: уведомление о приёме раненого нижнего чина в лазарет"><img src="img/letopis/krest-krasnyj.webp" width="560" height="1058" loading="lazy" alt="Красная карточка Красного Креста 1917 года"></a>
+    </div>
+    <p class="c1917__cap cap">Карточки Красного Креста, 1917 год: уведомления о&nbsp;приёме раненых нижних чинов в&nbsp;лазарет.</p>
+  </div>
+</section>
+
+<!-- 1897: подлинник и расшифровка -->
+<section class="section chap" id="g1897" aria-labelledby="h1897" data-chron="1897" data-chron-label="перепись">
+  <div class="container">
+    <div class="chap__head c1897__head">
+      <h2 id="h1897">Читаем то, что не&nbsp;прочесть</h2>
+      <p class="numeral" aria-hidden="true">1897</p>
+      <p class="lead chap__lead">Потяните ползунок: слева переписной лист 1897&nbsp;года, справа наша расшифровка строка в&nbsp;строку.</p>
+    </div>
+    <div class="grid c1897__body">
+      <div class="cmp-wrap">
+        <p class="cmp-caps" aria-hidden="true"><span>Подлинник</span><span>Расшифровка «Истока»</span></p>
+        <!-- Сетка .cz повторяет линии таблицы на скане 1200×1628 (графы 1-8, шапка и 10 строк) -->
+        <div class="cmp" data-cmp>
+          <img class="cmp__img" src="img/perepis-1897.webp" width="1200" height="1628" loading="lazy" alt="Подлинник: переписной лист 1897 года, семья Казанцевых из 10 человек, записи от руки в печатной таблице">
+          <div class="cmp__clip">
+            <div class="cmp__paper">
+              <div class="cz" role="table" aria-label="Расшифровка переписного листа 1897 года">
+                <div class="cz__r cz__h" role="row"><span role="columnheader"><i>1</i>Фамилия, имя, отчество</span><span role="columnheader"><i>2</i>Пол</span><span role="columnheader"><i>3</i>Кем приходится главе семьи</span><span role="columnheader"><i>4</i>Лет</span><span role="columnheader"><i>5</i>Брак</span><span role="columnheader"><i>6</i>Сословие</span><span role="columnheader"><i>7</i>Где родился</span><span role="columnheader"><i>8</i>Где приписан</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>1</i>Казанцев Афонасий Арефьев</span><span role="cell">м.</span><span role="cell">хозяин</span><span role="cell">43</span><span role="cell">ж.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>2</i>Казанцева Василиса Петрова</span><span role="cell">ж.</span><span role="cell">жена</span><span role="cell">33</span><span role="cell">з.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell" class="sm">Ишимского округа Уктузской вол.</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>3</i>Казанцев Иван Афонасьев</span><span role="cell">м.</span><span role="cell">сын</span><span role="cell">24</span><span role="cell">ж.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>4</i>Казанцева Авдотия Еремеева</span><span role="cell">ж.</span><span role="cell">дочь<sup>*</sup></span><span role="cell">23</span><span role="cell">з.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>5</i>Казанцев Семен Афонасьев</span><span role="cell">м.</span><span role="cell">сын</span><span role="cell">8</span><span role="cell">нет</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>6</i>Казанцева Феодосия Афонасьева</span><span role="cell">ж.</span><span role="cell">дочь</span><span role="cell">12</span><span role="cell">д.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>7</i>Казанцева Агриппия Афонасьева</span><span role="cell">ж.</span><span role="cell">дочь</span><span role="cell">11</span><span role="cell">д.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>8</i>Казанцева Авдотия Афонасьевна</span><span role="cell">ж.</span><span role="cell">дочь</span><span role="cell">2</span><span role="cell">нет</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>9</i>Казанцева Степанида Иванова, вдова с&nbsp;1879&nbsp;г.</span><span role="cell">ж.</span><span role="cell">сноха</span><span role="cell">50</span><span role="cell">вд.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell" class="sm">Ишимского округа Ильинской вол.</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>10</i>Казанцев Михаил Федоров</span><span role="cell">м.</span><span role="cell">племянник, сын №&nbsp;9</span><span role="cell">19</span><span role="cell">ж.</span><span role="cell">крест. из&nbsp;госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="cmp__handle" role="slider" tabindex="0" aria-label="Граница между подлинником и расшифровкой" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span aria-hidden="true">&lsaquo;&thinsp;&rsaquo;</span></div>
+        </div>
+        <p class="cmp__legend"><sup>*</sup>&nbsp;Так записал переписчик. Авдотья Еремеевна, жена Ивана (№&nbsp;3), живёт с&nbsp;ним в&nbsp;городе.</p>
+      </div>
+      <div class="yield">
+        <h3>Один лист дал три поколения Казанцевых</h3>
+        <ol class="gens">
+          <li><div><b>Арефий Казанцев</b><p>В&nbsp;переписи его нет, но он виден по&nbsp;отчеству сыновей. Это шаг в&nbsp;первую половину XIX века.</p></div></li>
+          <li><div><b>Афонасий Арефьевич, 43&nbsp;года</b><p>Хозяин двора. Его брат Фёдор умер в&nbsp;1879&nbsp;году, вдова и&nbsp;сын живут у&nbsp;Афонасия.</p></div></li>
+          <li><div><b>Пятеро детей и&nbsp;племянник</b><p>Старший, Иван, ратник ополчения, с&nbsp;женой живёт в&nbsp;городе.</p></div></li>
+        </ol>
+        <div class="next"><b>Куда дальше</b><p>Василиса из&nbsp;Уктузской волости, Степанида из&nbsp;Ильинской. Метрические книги этих волостей откроют женские линии.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1868 и 1848: мельница на Ашлыке, читаем планы от позднего к раннему -->
+<section class="section chap mill" id="g1848" aria-labelledby="hmill">
+  <div class="container">
+    <div class="chap__head mill__head">
+      <h2 id="hmill">Мельница на&nbsp;Ашлыке</h2>
+      <p class="lead chap__lead">Семья переселилась к&nbsp;реке и&nbsp;построила мельницу. Вокруг неё вырос выселок, потом село. Листаем планы от&nbsp;позднего к&nbsp;раннему.</p>
+    </div>
+    <div class="grid mill__body">
+      <div class="mill__frame">
+        <figure class="is-on"><img src="img/plan-1868-selo-shestovskoe.webp" width="1377" height="1800" loading="lazy" alt="План 1868 года: село Шестовское"><figcaption class="cap">План 1868 года, село Шестовское</figcaption></figure>
+        <figure><img src="img/plan-1848-melnica-i-viselok.webp" width="1187" height="1800" loading="lazy" alt="План 1848 года: мельница и выселок"><figcaption class="cap">План 1848 года: мельница и&nbsp;выселок</figcaption></figure>
+      </div>
+      <ol class="mill__panels">
+        <li class="mill__panel" data-plate="0" data-chron="1868" data-chron-label="село Шестовское">
+          <figure><img src="img/plan-1868-selo-shestovskoe.webp" width="1377" height="1800" loading="lazy" alt="План 1868 года: село Шестовское"><figcaption class="cap">План 1868 года, село Шестовское</figcaption></figure>
+          <div class="mill__txt"><p class="numeral numeral--s" aria-hidden="true">1868</p><p>На&nbsp;плане 1868 года здесь уже село Шестовское.</p></div>
+        </li>
+        <li class="mill__panel" data-plate="1" data-chron="1848" data-chron-label="мельница и выселок">
+          <figure><img src="img/plan-1848-melnica-i-viselok.webp" width="1187" height="1800" loading="lazy" alt="План 1848 года: мельница и выселок"><figcaption class="cap">План 1848 года: мельница и&nbsp;выселок</figcaption></figure>
+          <div class="mill__txt"><p class="numeral numeral--s" aria-hidden="true">1848</p><p>Двадцатью годами раньше: мельница на&nbsp;реке и&nbsp;выселок вокруг неё.</p></div>
+        </li>
+        <li class="mill__panel mill__panel--end" data-plate="1" data-chron="1848" data-chron-label="одна семья">
+          <div class="mill__txt"><h3>А&nbsp;началось всё с&nbsp;одной семьи</h3><p>Она пришла к&nbsp;реке и&nbsp;поставила мельницу. Фамилию не&nbsp;называем: это тайна клиента.</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 1767: дело Зудилова и поиск фамилии -->
+<section class="section chap" id="g1767" aria-labelledby="h1767" data-chron="1767" data-chron-label="дело Зудилова">
+  <div class="container">
+    <div class="chap__head zud__head">
+      <h2 id="h1767">Жалобы прихожан на&nbsp;священника Зудилова</h2>
+      <p class="numeral" aria-hidden="true">1767</p>
+      <div class="zud__meta">
+        <p class="lead">Крестьяне девяти деревень записали, сколько брал священник за&nbsp;венчание и&nbsp;за&nbsp;что бил.</p>
+        <p class="shifr">1767-1769. Тобольский архив, ф.&nbsp;И156, оп.&nbsp;2, д.&nbsp;2294, л.&nbsp;40-43</p>
+      </div>
+    </div>
+    <div class="grid zud__body">
+      <ol class="zud__sheets" aria-label="Четыре листа дела">
+        <li><a class="zud__sheet zoom" href="img/zudilov/list-1.webp" data-full="img/zudilov/list-1.webp" data-cap="Жалобы прихожан на священника Зудилова, лист 40" data-sheet="40"><img src="img/zudilov/list-1-t.webp" width="320" height="540" loading="lazy" alt="Лист 40"><span>л.&nbsp;40</span></a></li>
+        <li><a class="zud__sheet zoom" href="img/zudilov/list-2.webp" data-full="img/zudilov/list-2.webp" data-cap="Жалобы прихожан на священника Зудилова, лист 41" data-sheet="41"><img src="img/zudilov/list-2-t.webp" width="320" height="541" loading="lazy" alt="Лист 41"><span>л.&nbsp;41</span></a></li>
+        <li><a class="zud__sheet zoom" href="img/zudilov/list-3.webp" data-full="img/zudilov/list-3.webp" data-cap="Жалобы прихожан на священника Зудилова, лист 42" data-sheet="42"><img src="img/zudilov/list-3-t.webp" width="320" height="538" loading="lazy" alt="Лист 42"><span>л.&nbsp;42</span></a></li>
+        <li><a class="zud__sheet zoom" href="img/zudilov/list-4.webp" data-full="img/zudilov/list-4.webp" data-cap="Жалобы прихожан на священника Зудилова, лист 43" data-sheet="43"><img src="img/zudilov/list-4-t.webp" width="320" height="539" loading="lazy" alt="Лист 43"><span>л.&nbsp;43</span></a></li>
+      </ol>
+      <div class="zud__tool">
+        <blockquote class="zud__quote"><p>«…показалось ему священнику могила мелка, и&nbsp;зато ево Улыбина бил своеручно нещадно»</p></blockquote>
+        <form class="search" role="search" data-zud>
+          <label for="zq">Попробуйте сами: есть&nbsp;ли ваша фамилия в&nbsp;деле 1767&nbsp;года?</label>
+          <div class="search__row">
+            <input class="input" id="zq" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Например, Казанцев">
+            <button class="btn" type="submit">Найти</button>
+          </div>
+          <div class="chips" role="group" aria-label="Фамилии из дела">
+            <button class="chip" type="button">Казанцев</button>
+            <button class="chip" type="button">Быков</button>
+            <button class="chip" type="button">Куроптев</button>
+            <button class="chip" type="button">Шевелев</button>
+            <button class="chip" type="button">Бухалов</button>
+          </div>
+          <div class="found" data-found aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1699: строка расшифровки и её место на подлиннике -->
+<section class="section chap" id="g1699" aria-labelledby="h1699" data-chron="1699" data-chron-label="челобитная">
+  <div class="container">
+    <div class="chap__head chel__head">
+      <h2 id="h1699">Скоропись 1699 года, строка за&nbsp;строкой</h2>
+      <p class="numeral" aria-hidden="true">1699</p>
+      <p class="lead chap__lead">Отписка по&nbsp;челобитью Шмурыгиных. Нажмите на&nbsp;строку расшифровки, и&nbsp;синяя линия покажет её на&nbsp;подлиннике.</p>
+    </div>
+    <div class="grid chel__body">
+      <div class="reader__scan" data-todo="Сверьте разбивку расшифровки по строкам и условия ГАТО на публикацию копии">
+        <figure>
+          <img src="img/chelobitnaya-1699.webp" width="1000" height="1044" loading="lazy" alt="Подлинник: начало отписки 1699 года по челобитью Шмурыгиных, скоропись XVII века на столбце">
+          <span class="guide" data-guide aria-hidden="true"></span>
+        </figure>
+      </div>
+      <div class="reader__lines">
+        <ol class="lines" aria-label="Расшифровка, строка в строку">
+          <li><button type="button" data-gy="14.7" aria-pressed="false">Господинам князю Михайлу Яковлевичю князю Пе-</button></li>
+          <li><button type="button" data-gy="23.2" aria-pressed="false">тру Михайловичю Тит Раевской челом</button></li>
+          <li><button type="button" data-gy="30.5" aria-pressed="false">бьет. В&nbsp;нынешнем 206-м <span class="ed">(1698)</span> году апреля</button></li>
+          <li><button type="button" data-gy="37.8" aria-pressed="false">в&nbsp;7 день по&nbsp;вашей господа отписке велено</button></li>
+          <li><button type="button" data-gy="45.3" aria-pressed="false">на&nbsp;Тюмени в&nbsp;приказной избе против</button></li>
+          <li><button type="button" data-gy="53.7" aria-pressed="false">челобитья Тюменских казачьих детей</button></li>
+          <li><button type="button" data-gy="62.5" aria-pressed="true">Митки да Ларки да Ивашка <span class="mark">Шмуры-</span></button></li>
+          <li><button type="button" data-gy="68.9" aria-pressed="false"><span class="mark">гиных</span> с&nbsp;племянники из&nbsp;окладных имя-</button></li>
+          <li><button type="button" data-gy="75.7" aria-pressed="false">нных книг выписать и&nbsp;спра-</button></li>
+          <li><button type="button" data-gy="82.0" aria-pressed="false">витца подлинно, дед их Федка</button></li>
+          <li><button type="button" data-gy="88.4" aria-pressed="false">Шмурыгин на&nbsp;Тюмени в&nbsp;стрельцах</button></li>
+          <li><button type="button" data-gy="94.6" aria-pressed="false">служил&nbsp;ли, и&nbsp;дядя их родной Антипка…</button></li>
+        </ol>
+        <p class="cap">Начало документа. Орфография XVII века сохранена, серым наши пояснения.</p>
+      </div>
+    </div>
+    <div class="grid chel__yield">
+      <h3>Три поколения рода и&nbsp;место, откуда он пришёл</h3>
+      <ol class="gens">
+        <li><div><b>Федка Шмурыгин</b><p>Стрелец. Пришёл в&nbsp;Тюмень с&nbsp;холмогорскими стрельцами, с&nbsp;Русского Севера.</p></div></li>
+        <li><div><b>Ивашко Федоров сын и&nbsp;брат его Антипка</b><p>Ивашко записан крестьянином Спасо-Преображенского монастыря в&nbsp;книгах 1668 и&nbsp;1682 годов. Антипку взяли в&nbsp;Тобольск, в&nbsp;солдатский строй.</p></div></li>
+        <li><div><b>Митка, Ларка и&nbsp;Ивашко</b><p>Тюменские казачьи дети. В&nbsp;1698 году просили проверить по&nbsp;старым книгам, служил&nbsp;ли их дед стрельцом.</p></div></li>
+      </ol>
+      <p class="shifr">ГАТО, ф.&nbsp;И-47, оп.&nbsp;1, д.&nbsp;27</p>
+    </div>
+  </div>
+</section>
+
+<!-- около 1615: дальше всего -->
+<section class="section chap c1615" id="g1615" aria-labelledby="h1615" data-chron="1615" data-chron-label="самый ранний предок">
+  <div class="container">
+    <div class="chap__head c1615__head">
+      <p class="numeral" aria-hidden="true">1615</p>
+      <div class="c1615__t">
+        <h2 id="h1615">Тринадцать поколений назад</h2>
+        <p class="lead">Самый ранний предок в&nbsp;одном из&nbsp;наших исследований жил около 1615&nbsp;года.</p>
+      </div>
+    </div>
+    <figure class="c1615__tree">
+      <a class="zoom" href="img/letopis/drevo-ink.webp" data-full="img/letopis/drevo-ink.webp" data-cap="Древо одного рода, 1615-1974. Имена размыты: это тайна клиента."><img src="img/letopis/drevo-ink.webp" width="1600" height="950" loading="lazy" alt="Древо рода с 1615 по 1974 год, имена размыты"></a>
+      <figcaption class="cap">Древо одного рода, 1615-1974. Имена размыты: это тайна клиента.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ещё документы, от новых к старым -->
+<section class="section archive" aria-labelledby="harch">
+  <div class="container chap__head archive__head">
+    <h2 id="harch">Что ещё лежит в&nbsp;архивах</h2>
+    <p class="lead">Листы из&nbsp;наших исследований, от&nbsp;новых к&nbsp;старым. Нажмите, чтобы рассмотреть.</p>
+  </div>
+  <ol class="rail" tabindex="0" aria-label="Документы из наших исследований">
+    <li><a class="zoom" href="img/georgievskij-spisok.webp" data-full="img/georgievskij-spisok.webp" data-cap="Наградной (Георгиевский) список, Первая мировая"><img src="img/letopis/r-georgievskij.webp" width="419" height="640" loading="lazy" alt="Наградной Георгиевский список"></a><p class="rail__y">Первая мировая</p><p>Наградной (Георгиевский) список</p></li>
+    <li><a class="zoom" href="img/foto-1910e.webp" data-full="img/foto-1910e.webp" data-cap="Фотография 1910-х годов, солдаты"><img src="img/letopis/r-foto-1910e.webp" width="451" height="640" loading="lazy" alt="Фотография 1910-х годов: солдаты"></a><p class="rail__y">1910-е</p><p>Фотография солдат из&nbsp;семейного архива</p></li>
+    <li><a class="zoom" href="img/metricheskaya-1905.webp" data-full="img/metricheskaya-1905.webp" data-cap="Метрическая книга 1905 года, нужная запись выделена"><img src="img/letopis/r-metrika-1905.webp" width="721" height="640" loading="lazy" alt="Метрическая книга 1905 года"></a><p class="rail__y">1905</p><p>Метрическая книга, нужная запись выделена</p></li>
+    <li><a class="zoom" href="img/delo-1883.webp" data-full="img/delo-1883.webp" data-cap="Обложка дела Тобольского губернского правления, 1883 год"><img src="img/letopis/r-delo-1883.webp" width="411" height="640" loading="lazy" alt="Обложка дела 1883 года"></a><p class="rail__y">1883</p><p>Дело Тобольского губернского правления</p></li>
+    <li><a class="zoom" href="img/revizskaya-1858.webp" data-full="img/revizskaya-1858.webp" data-cap="Ревизская сказка 1858 года: три поколения на одном листе"><img src="img/letopis/r-revizskaya-1858.webp" width="832" height="640" loading="lazy" alt="Ревизская сказка 1858 года"></a><p class="rail__y">1858</p><p>Ревизская сказка: три поколения на&nbsp;одном листе</p></li>
+    <li><a class="zoom" href="img/gerb.webp" data-full="img/gerb.webp" data-cap="Рисунок шляхетского герба «Лебедь» из документов 1830-х годов"><img src="img/letopis/r-gerb.webp" width="697" height="640" loading="lazy" alt="Рисунок герба «Лебедь»"></a><p class="rail__y">1830-е</p><p>Рисунок шляхетского герба «Лебедь»</p></li>
+    <li><a class="zoom" href="img/plan-viselka.webp" data-full="img/plan-viselka.webp" data-cap="План выселка, XIX век, с печатью волостного головы"><img src="img/letopis/r-plan-viselka.webp" width="1258" height="640" loading="lazy" alt="План выселка XIX века"></a><p class="rail__y">XIX век</p><p>План выселка с&nbsp;печатью волостного головы</p></li>
+    <li><a class="zoom" href="img/delo-1788-oblozhka.webp" data-full="img/delo-1788-oblozhka.webp" data-cap="Обложка архивного дела 1788 года"><img src="img/letopis/r-delo-1788.webp" width="416" height="640" loading="lazy" alt="Обложка дела 1788 года"></a><p class="rail__y">1788</p><p>Обложка архивного дела</p></li>
+    <li><a class="zoom" href="img/rospisanie-rodstva.webp" data-full="img/rospisanie-rodstva.webp" data-cap="Росписание родства, XVIII век: имена в кружках, связи подписаны словами"><img src="img/letopis/r-rospisanie.webp" width="1034" height="640" loading="lazy" alt="Росписание родства XVIII века"></a><p class="rail__y">XVIII век</p><p>Росписание родства: имена в&nbsp;кружках, связи подписаны словами</p></li>
+    <li><a class="zoom" href="img/skoropis-1680-razmetka.webp" data-full="img/skoropis-1680-razmetka.webp" data-cap="Скоропись 1680 года (РГАДА) с пометками исследователя"><img src="img/letopis/r-skoropis-1680.webp" width="518" height="640" loading="lazy" alt="Скоропись 1680 года с пометками"></a><p class="rail__y">1680</p><p>Скоропись (РГАДА) с&nbsp;пометками исследователя</p></li>
+  </ol>
+</section>
+
+<!-- главный товар: отчёт-книга -->
+<section class="section book" id="kniga" aria-labelledby="hbook" data-chron="2026" data-chron-label="отчёт-книга">
+  <div class="container">
+    <div class="chap__head book__head">
+      <h2 id="hbook">Всё найденное складываем в&nbsp;книгу</h2>
+      <p class="lead chap__lead">Страницы двух настоящих отчётов. Фамилии и&nbsp;тексты глав размыты: это тайна клиентов.</p>
+      <div class="book__tabs seg" role="tablist" aria-label="Отчёты">
+        <button type="button" role="tab" id="tb1" aria-controls="pb1" aria-selected="true">Готовая книга</button>
+        <button type="button" role="tab" id="tb2" aria-controls="pb2" aria-selected="false" tabindex="-1">Промежуточный отчёт</button>
+      </div>
+    </div>
+    <div class="book__panel" role="tabpanel" id="pb1" aria-labelledby="tb1">
+      <ul class="pages">
+        <li class="is-lead"><a class="zoom" href="img/otchety/hronika-01-oblozhka.webp" data-full="img/otchety/hronika-01-oblozhka.webp" data-cap="Обложка готовой книги «Хроника семьи». Фамилия рода скрыта."><img src="img/otchety/hronika-01-oblozhka.webp" width="1000" height="1415" loading="lazy" alt="Обложка книги «Хроника семьи»"></a><p><b>«Хроника семьи», 64 страницы.</b> Две линии одной семьи: переселенцы из&nbsp;Тамбовской губернии в&nbsp;Сибирь.</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-03-rod-v-cifrah.webp" data-full="img/otchety/hronika-03-rod-v-cifrah.webp" data-cap="Род в цифрах: поколения, найденные документы, ключевые даты на одной странице"><img src="img/otchety/hronika-03-rod-v-cifrah-560.webp" width="560" height="792" loading="lazy" alt="Страница «Род в цифрах»"></a><p>Род в&nbsp;цифрах</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-04-dve-linii.webp" data-full="img/otchety/hronika-04-dve-linii.webp" data-cap="Родословная схема: две линии, которые сходятся в одной семье"><img src="img/otchety/hronika-04-dve-linii-560.webp" width="560" height="792" loading="lazy" alt="Страница «Две линии одной семьи»"></a><p>Две линии одной семьи</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-08-doroga-za-ural.webp" data-full="img/otchety/hronika-08-doroga-za-ural.webp" data-cap="Дорога за Урал, 1909: маршрут переселения от Тамбовской губернии до Оби"><img src="img/otchety/hronika-08-doroga-za-ural-560.webp" width="560" height="792" loading="lazy" alt="Страница «Дорога за Урал, 1909»"></a><p>Дорога за&nbsp;Урал, 1909</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-09-stanciya-oyash.webp" data-full="img/otchety/hronika-09-stanciya-oyash.webp" data-cap="Станция Ояш, на которой сходили переселенцы. Снимок из альбома 1899 года"><img src="img/otchety/hronika-09-stanciya-oyash-560.webp" width="560" height="792" loading="lazy" alt="Страница «Станция Ояш»"></a><p>Станция Ояш</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-15-glava.webp" data-full="img/otchety/hronika-15-glava.webp" data-cap="Каждому предку своя глава: документы, расшифровки, рассказ о жизни"><img src="img/otchety/hronika-15-glava-560.webp" width="560" height="792" loading="lazy" alt="Страница главы о предке"></a><p>Глава о&nbsp;предке</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-30-dve-linii-shodyatsya.webp" data-full="img/otchety/hronika-30-dve-linii-shodyatsya.webp" data-cap="Глава о том, как встретились две линии рода"><img src="img/otchety/hronika-30-dve-linii-shodyatsya-560.webp" width="560" height="792" loading="lazy" alt="Страница «Две линии сходятся»"></a><p>Две линии сходятся</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-33-hronologiya.webp" data-full="img/otchety/hronika-33-hronologiya.webp" data-cap="Хронология рода: события семьи на фоне истории страны и края"><img src="img/otchety/hronika-33-hronologiya-560.webp" width="560" height="792" loading="lazy" alt="Страница «Хронология рода»"></a><p>Хронология рода</p></li>
+        <li><a class="zoom" href="img/otchety/hronika-35-kuda-vedut-sledy.webp" data-full="img/otchety/hronika-35-kuda-vedut-sledy.webp" data-cap="Куда ведут следы: что можно искать дальше по каждой линии"><img src="img/otchety/hronika-35-kuda-vedut-sledy-560.webp" width="560" height="792" loading="lazy" alt="Страница «Куда ведут следы»"></a><p>Куда ведут следы</p></li>
+      </ul>
+    </div>
+    <div class="book__panel" role="tabpanel" id="pb2" aria-labelledby="tb2">
+      <ul class="pages">
+        <li class="is-lead"><a class="zoom" href="img/otchety/promezh-03-gde-my-sejchas.webp" data-full="img/otchety/promezh-03-gde-my-sejchas.webp" data-cap="Где мы сейчас: готово 70 %. Что сделано и что впереди, по каждому роду и этапу"><img src="img/otchety/promezh-03-gde-my-sejchas.webp" width="1000" height="1413" loading="lazy" alt="Страница «Где мы сейчас: 70 %»"></a><p><b>Промежуточный отчёт, 81 страница.</b> Три рода, Бессарабия. Работа ещё идёт, готово около 70&nbsp;%.</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-01-oblozhka.webp" data-full="img/otchety/promezh-01-oblozhka.webp" data-cap="Обложка промежуточного отчёта по трём родам. Фамилии скрыты"><img src="img/otchety/promezh-01-oblozhka-560.webp" width="560" height="791" loading="lazy" alt="Обложка промежуточного отчёта"></a><p>Обложка</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-04-zemlya-i-lyudi.webp" data-full="img/otchety/promezh-04-zemlya-i-lyudi.webp" data-cap="Земля и люди: степной край между Дунаем и Днестром, где жили три рода"><img src="img/otchety/promezh-04-zemlya-i-lyudi-560.webp" width="560" height="791" loading="lazy" alt="Страница «Земля и люди»"></a><p>Земля и&nbsp;люди</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-07-bessarabiya-1883.webp" data-full="img/otchety/promezh-07-bessarabiya-1883.webp" data-cap="Карта Бессарабской губернии, литография 1883 года"><img src="img/otchety/promezh-07-bessarabiya-1883-560.webp" width="560" height="791" loading="lazy" alt="Страница «Бессарабская губерния в 1883 году»"></a><p>Бессарабская губерния, 1883</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-09-akkerman.webp" data-full="img/otchety/promezh-09-akkerman.webp" data-cap="Аккерманская крепость и Тургеневская пристань на открытках начала XX века"><img src="img/otchety/promezh-09-akkerman-560.webp" width="560" height="791" loading="lazy" alt="Страница «Аккерман на старых снимках»"></a><p>Аккерман на&nbsp;старых снимках</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-22-tri-roda-v-cifrah.webp" data-full="img/otchety/promezh-22-tri-roda-v-cifrah.webp" data-cap="Три рода в цифрах: поколения, самые ранние годы рождения, три государства за сто лет"><img src="img/otchety/promezh-22-tri-roda-v-cifrah-560.webp" width="560" height="791" loading="lazy" alt="Страница «Три рода в цифрах»"></a><p>Три рода в&nbsp;цифрах</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-21-pryamye-predki.webp" data-full="img/otchety/promezh-21-pryamye-predki.webp" data-cap="Древо прямых предков: три рода сходятся в одной семье. Имена скрыты"><img src="img/otchety/promezh-21-pryamye-predki-560.webp" width="560" height="791" loading="lazy" alt="Страница «Прямые предки по трём родам»"></a><p>Прямые предки</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-43-ranenie-1916.webp" data-full="img/otchety/promezh-43-ranenie-1916.webp" data-cap="Ранение под Луцком, 1916 год: карточки лазаретной картотеки"><img src="img/otchety/promezh-43-ranenie-1916-560.webp" width="560" height="791" loading="lazy" alt="Страница «Ранение под Луцком, 1916 год»"></a><p>Ранение под Луцком, 1916</p></li>
+        <li><a class="zoom" href="img/otchety/promezh-70-gde-shodyatsya-linii.webp" data-full="img/otchety/promezh-70-gde-shodyatsya-linii.webp" data-cap="Где сходятся линии: все три рода сходятся в одной семье"><img src="img/otchety/promezh-70-gde-shodyatsya-linii-560.webp" width="560" height="791" loading="lazy" alt="Страница «Где сходятся линии»"></a><p>Где сходятся линии</p></li>
+      </ul>
+    </div>
+    <div class="book__note">
+      <p>Промежуточные отчёты и&nbsp;находки присылаем по&nbsp;ходу работы.</p>
+      <a class="link" href="#zayavka">Обсудить своё исследование</a>
+    </div>
+  </div>
+</section>
+
+<!-- как работаем -->
+<section class="section" id="kak" aria-labelledby="hwork" data-chron="2026" data-chron-label="сегодня">
+  <div class="container grid work">
+    <div class="work__head">
+      <h2 id="hwork">Шесть шагов от&nbsp;заявки до&nbsp;книги</h2>
+      <p class="lead">Начинаем с&nbsp;бесплатной оценки, платите по&nbsp;этапам.</p>
+    </div>
+    <ol class="work__list">
+      <li><h3>Заявка и&nbsp;бесплатная оценка</h3><p>Честно говорим, что реально найти по&nbsp;вашим данным. Без оплаты и&nbsp;обязательств.</p></li>
+      <li><h3>Разбор того, что знает семья</h3><p>Документы, фотографии, рассказы родных, география поиска.</p></li>
+      <li><h3>Поиск в&nbsp;архивах</h3><p>Метрические книги, ревизские сказки, исповедные ведомости, переписи.</p></li>
+      <li><h3>Расшифровка документов</h3><p>Скоропись XVII и&nbsp;XVIII веков, дореволюционные метрики.</p></li>
+      <li><h3>Родословная и&nbsp;отчёт</h3><p>Каждый факт со&nbsp;ссылкой на&nbsp;архивный источник.</p></li>
+      <li><h3>Книга и&nbsp;материалы</h3><p>Передаём всё найденное и&nbsp;остаёмся на&nbsp;связи.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- пакеты и цены -->
+<section class="section prices" id="ceny" aria-labelledby="hprice" data-cur="rub" data-chron="2026" data-chron-label="цены">
+  <div class="container">
+    <div class="chap__head price__head">
+      <h2 id="hprice">Цены: от&nbsp;одной линии до&nbsp;летописи</h2>
+      <div class="price__switch">
+        <div class="seg" role="group" aria-label="Цены для">
+          <button type="button" aria-pressed="true" data-cur-btn="rub">Россия, ₽</button>
+          <button type="button" aria-pressed="false" data-cur-btn="eur">Другая страна, €</button>
+        </div>
+      </div>
+    </div>
+    <table class="ptable">
+      <caption class="visually-hidden">Пакеты исследований: состав, срок и цена</caption>
+      <thead><tr><th scope="col">Пакет</th><th scope="col">Что входит</th><th scope="col">Срок</th><th scope="col"><span class="visually-hidden">Цена</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Первый шаг</th><td class="p-what">Одна фамильная линия, 2-3 поколения, копии документов, краткий отчёт и&nbsp;схема в&nbsp;PDF</td><td class="p-term">3-4 недели</td><td class="p-sum"><span data-c="rub">от&nbsp;35&nbsp;000&nbsp;₽</span><span data-c="eur" data-todo="Цены в евро: подтвердить">от&nbsp;390&nbsp;€</span></td></tr>
+        <tr><th scope="row">Линия</th><td class="p-what">Одна линия вглубь, 4-6 поколений (до&nbsp;XIX века), расшифровка документов, отчёт со&nbsp;ссылками на&nbsp;архивы</td><td class="p-term">2-3 месяца</td><td class="p-sum"><span data-c="rub">от&nbsp;70&nbsp;000&nbsp;₽</span><span data-c="eur" data-todo="Цены в евро: подтвердить">от&nbsp;790&nbsp;€</span></td></tr>
+        <tr><th scope="row">Род</th><td class="p-what">Несколько линий, 5-7 поколений (до&nbsp;XVIII-XIX веков), оформленное древо, подробный отчёт-книга с&nbsp;источниками</td><td class="p-term">3-6 месяцев</td><td class="p-sum"><span data-c="rub">от&nbsp;120&nbsp;000&nbsp;₽</span><span data-c="eur" data-todo="Цены в евро: подтвердить">от&nbsp;1&nbsp;290&nbsp;€</span></td></tr>
+        <tr><th scope="row">Летопись</th><td class="p-what">Глубокое исследование всех линий, биографии, печатная книга в&nbsp;переплёте, большое настенное древо</td><td class="p-term">6-12 месяцев</td><td class="p-sum"><span data-c="rub">от&nbsp;290&nbsp;000&nbsp;₽</span><span data-c="eur" data-todo="Цены в евро: подтвердить">цена по&nbsp;запросу</span></td></tr>
+      </tbody>
+    </table>
+    <div class="grid price__foot">
+      <div class="price__pay">
+        <p data-c="rub"><b>Оплата</b> российской картой, частями по&nbsp;этапам работы.</p>
+        <p data-c="eur"><b>Оплата</b> в&nbsp;евро или динарах на&nbsp;счёт в&nbsp;Сербии, в&nbsp;тенге через Kaspi. Частями, по&nbsp;этапам работы.</p>
+      </div>
+      <div class="price__anchor" data-todo="Сравнение с московскими бюро: подтвердить источник цены 240 000 ₽">
+        <p>В&nbsp;крупных московских бюро исследование рода стоит от&nbsp;240&nbsp;000&nbsp;₽. Наша цена честная, без московской наценки.</p>
+        <p>Оценка перспектив бесплатна и&nbsp;всегда до&nbsp;оплаты.</p>
+        <div><a class="btn" href="#zayavka">Получить бесплатную оценку</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- родословная в подарок -->
+<section class="band" id="podarok" aria-labelledby="hgift">
+  <div class="container grid band__in">
+    <h2 id="hgift">Родословная в&nbsp;подарок</h2>
+    <div class="band__txt">
+      <p>Именной сертификат пришлём в&nbsp;день заказа, а&nbsp;поиск начнём, когда удобно родителям.</p>
+      <a class="btn btn--ink-line" href="letopis-podarok.html">Собрать сертификат</a>
+    </div>
+    <div class="band__card" aria-hidden="true">
+      <small>Подарочный сертификат на&nbsp;исследование рода</small>
+      <b>для мамы и&nbsp;папы</b>
+      <small>Новогодний выпуск, декабрь 2026</small>
+    </div>
+  </div>
+</section>
+
+<!-- клиентам из других стран -->
+<section class="section" id="bez-granic" aria-labelledby="habroad" data-chron="2026" data-chron-label="из любой страны">
+  <div class="container grid abroad">
+    <div class="abroad__txt">
+      <h2 id="habroad">Архивы России из&nbsp;любой страны</h2>
+      <p class="lead">Ехать в&nbsp;Россию не&nbsp;нужно: всё присылаем онлайн.</p>
+      <dl class="facts">
+        <div><dt>Подарок родителям в&nbsp;Россию</dt><dd>Платите вы, а&nbsp;мы связываемся с&nbsp;ними и&nbsp;бережно расспрашиваем о&nbsp;семье.</dd></div>
+        <div><dt>Не&nbsp;только Россия</dt><dd>Работаем и&nbsp;с&nbsp;архивами за&nbsp;её пределами. Например, Бессарабия: Аккерман, Буджак.</dd></div>
+        <div><dt>Оплата</dt><dd>В&nbsp;евро, динарах, тенге или рублях.</dd></div>
+      </dl>
+      <div><a class="link" href="#ceny" data-show-eur>Показать цены в&nbsp;евро</a></div>
+    </div>
+    <figure class="abroad__fig">
+      <a class="zoom" href="img/otchety/promezh-06-budzhak-1821.webp" data-full="img/otchety/promezh-06-budzhak-1821.webp" data-cap="Буджак на генеральной карте Бессарабской области, 1821 год. Страница промежуточного отчёта"><img src="img/otchety/promezh-06-budzhak-1821-560.webp" width="560" height="791" loading="lazy" alt="Страница отчёта: Буджак на карте 1821 года"></a>
+      <figcaption class="cap">Страница отчёта: Буджак на&nbsp;генеральной карте Бессарабской области, 1821&nbsp;год.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- почему можно доверять: только факты -->
+<section class="section" id="doverie" aria-labelledby="htrust" data-chron="2023" data-chron-label="бюро открыто">
+  <div class="container grid trust">
+    <h2 id="htrust" class="trust__h">Почему нам можно доверять</h2>
+    <div class="trust__body">
+      <ol class="trust__line">
+        <li><b>2023</b><span>год, с&nbsp;которого работает бюро</span></li>
+        <li><b>90+</b><span>семейных проектов</span></li>
+        <li><b>13</b><span>поколений в&nbsp;самом глубоком исследовании, до&nbsp;1615 года</span></li>
+      </ol>
+      <dl class="facts trust__rules">
+        <div><dt>Оценка до&nbsp;оплаты</dt><dd>Сначала честно говорим, что реально найти. Если архивы не&nbsp;сохранились, предупредим заранее.</dd></div>
+        <div><dt>Тайна семьи</dt><dd>По&nbsp;желанию подписываем соглашение о&nbsp;неразглашении (NDA).</dd></div>
+        <div><dt>Оплата частями</dt><dd>Платите по&nbsp;этапам работы, а&nbsp;не&nbsp;всю сумму сразу.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- вопросы -->
+<section class="section" id="voprosy" aria-labelledby="hfaq" data-chron="2026" data-chron-label="вопросы">
+  <div class="container grid faq">
+    <div class="faq__head">
+      <h2 id="hfaq">Прежде чем начать</h2>
+      <p class="lead">Не&nbsp;нашли ответа? Напишите в&nbsp;<a href="https://t.me/+79220089761">Telegram</a> или позвоните.</p>
+    </div>
+    <div class="faq__list">
+      <details><summary>Сколько стоит исследование?</summary><div><p>От&nbsp;35&nbsp;000&nbsp;₽ за&nbsp;одну линию в&nbsp;2-3 поколения до&nbsp;290&nbsp;000&nbsp;₽ за&nbsp;летопись всех линий с&nbsp;печатной книгой. Точную цену назовём после бесплатной оценки.</p></div></details>
+      <details><summary>Сколько ждать результата?</summary><div><p>От&nbsp;3-4 недель для первого шага до&nbsp;6-12 месяцев для летописи. Промежуточные находки присылаем по&nbsp;ходу работы.</p></div></details>
+      <details><summary>А&nbsp;если вы ничего не&nbsp;найдёте?</summary><div><p>Для этого и&nbsp;нужна оценка до&nbsp;оплаты: заранее смотрим, какие архивы сохранились по&nbsp;вашим местам. Если документов нет, скажем об&nbsp;этом до&nbsp;начала работы.</p></div></details>
+      <details><summary>С&nbsp;каких данных начать?</summary><div><p>Обычно хватает имени бабушки или дедушки и&nbsp;примерного места, где жила семья. Пригодятся старые документы, фотографии, семейные рассказы. На&nbsp;оценке скажем, достаточно&nbsp;ли этого.</p></div></details>
+      <details><summary>Я&nbsp;живу не&nbsp;в&nbsp;России. Это помешает?</summary><div><p>Нет. Исследователи работают в&nbsp;архивах России, а&nbsp;всё найденное мы присылаем онлайн. Оплата в&nbsp;евро, динарах, тенге или рублях.</p></div></details>
+      <details><summary>Безопасны&nbsp;ли мои данные?</summary><div><p>Фамилии клиентов мы нигде не&nbsp;показываем. По&nbsp;желанию подписываем соглашение о&nbsp;неразглашении.</p></div></details>
+      <details><summary>Что я&nbsp;получу в&nbsp;итоге?</summary><div><p>Отчёт со&nbsp;ссылками на&nbsp;архивные источники, копии и&nbsp;расшифровки документов, родословную схему. В&nbsp;старших пакетах оформленное древо и&nbsp;печатная книга.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- заявка -->
+<section class="section" id="zayavka" aria-labelledby="hreq" data-chron="2026" data-chron-label="ваша глава">
+  <div class="container grid req">
+    <div class="req__head">
+      <h2 id="hreq">Расскажите, что знаете о&nbsp;семье</h2>
+      <p class="lead">Оценка бесплатная и&nbsp;ни к&nbsp;чему не&nbsp;обязывает.</p>
+      <div class="req__contacts">
+        <a href="tel:+79220089761">+7&nbsp;922&nbsp;008-97-61</a>
+        <p class="cap">Пн-Сб, 10:00-20:00</p>
+        <a href="https://t.me/+79220089761">Написать в&nbsp;Telegram</a>
+      </div>
+    </div>
+    <form class="form" id="lead" data-endpoint="" data-todo="Подключить /api/lead при переносе" novalidate>
+      <div class="field">
+        <label for="f-name">Как вас зовут</label>
+        <input class="input" id="f-name" name="name" type="text" autocomplete="name" required>
+        <p class="help" id="f-name-help" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-contact">Телефон или @telegram</label>
+        <input class="input" id="f-contact" name="contact" type="text" autocomplete="tel" required>
+        <p class="help" id="f-contact-help" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="f-about">Что известно о&nbsp;семье <small>(необязательно)</small></label>
+        <textarea class="input" id="f-about" name="about" rows="4" placeholder="Например: прадед Иван, Тобольская губерния, около 1900 года"></textarea>
+      </div>
+      <div class="field">
+        <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span>Соглашаюсь на&nbsp;<a href="../soglasie.html">обработку персональных данных</a> и&nbsp;принимаю <a href="../politika.html">политику конфиденциальности</a>.</span></label>
+        <p class="help" id="f-consent-help" aria-live="polite"></p>
+      </div>
+      <div class="form__go"><button class="btn" type="submit">Отправить заявку</button></div>
+      <div class="fallback" data-fallback hidden>
+        <p><b>Заявка не&nbsp;отправилась автоматически.</b> Отправьте этот текст нам в&nbsp;Telegram.</p>
+        <label class="visually-hidden" for="f-text">Текст заявки</label>
+        <textarea class="input" id="f-text" readonly></textarea>
+        <div class="fallback__go">
+          <button class="btn btn--line" type="button" data-copy="#f-text">Скопировать</button>
+          <a class="btn btn--line" href="https://t.me/+79220089761" target="_blank" rel="noopener">Открыть Telegram</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="grid foot__top">
+      <div class="foot__brand">
+        <b>Исток</b>
+        <span>родословное бюро</span>
+        <p class="cap">Работаем онлайн по&nbsp;всей России и&nbsp;за&nbsp;рубежом, исследователи работают в&nbsp;архивах России.</p>
+      </div>
+      <nav class="foot__col" aria-label="Летопись">
+        <p class="foot__h">Летопись</p>
+        <a href="#g1917">1917</a>
+        <a href="#g1897">1897</a>
+        <a href="#g1848">1848</a>
+        <a href="#g1767">1767</a>
+        <a href="#g1699">1699</a>
+        <a href="#g1615">1615</a>
+      </nav>
+      <nav class="foot__col" aria-label="Бюро">
+        <p class="foot__h">Бюро</p>
+        <a href="#kniga">Отчёт-книга</a>
+        <a href="#kak">Как работаем</a>
+        <a href="#ceny">Цены</a>
+        <a href="letopis-podarok.html">Подарок</a>
+        <a href="#voprosy">Вопросы</a>
+      </nav>
+      <div class="foot__col foot__col--wide">
+        <p class="foot__h">Связь</p>
+        <a href="tel:+79220089761">+7&nbsp;922&nbsp;008-97-61</a>
+        <p>Пн-Сб, 10:00-20:00</p>
+        <a href="https://t.me/+79220089761">Telegram</a>
+        <a href="#zayavka">Бесплатная оценка</a>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 Родословное бюро «Исток»</p>
+      <p class="foot__docs"><a href="../politika.html">Политика конфиденциальности</a><a href="../soglasie.html">Согласие на&nbsp;обработку данных</a></p>
+      <a href="../varianty.html">Все варианты</a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" data-dock>
+  <a class="btn" href="#zayavka">Бесплатная оценка</a>
+  <a class="btn btn--line" href="https://t.me/+79220089761">Telegram</a>
+</div>
+
+<dialog class="dlg" id="viewer" aria-labelledby="viewer-cap">
+  <div class="dlg__bar"><p id="viewer-cap"></p><button class="btn btn--line" type="button" data-close>Закрыть</button></div>
+  <div class="dlg__body" data-viewer-body></div>
+</dialog>
+
+<script src="letopis.js?v=2"></script>
+</body>
+</html>
