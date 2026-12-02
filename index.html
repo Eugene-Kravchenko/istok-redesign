@@ -130,6 +130,22 @@ html:not(.touch) .hint-touch{display:none}
 .a-finds__head{padding:0 clamp(16px,6vw,96px);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 34px}
 .a-finds__head h2{width:100%;margin-top:4px;font:var(--dw) calc(clamp(32px,4vw,60px) * var(--hs,1))/1 var(--fd);color:var(--ink)}
 .a-note{font-size:14px;color:var(--dim)}
+.a-lead b{font-weight:500;color:var(--acc)}
+.a-try{width:100%;margin-top:4px}
+.a-try a{font:italic 400 clamp(18px,1.6vw,22px)/1.4 var(--fd);color:var(--acc);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--acc) 45%,transparent);padding-bottom:2px;transition:border-color .3s}
+.a-try a:hover{border-bottom-color:var(--acc)}
+.a-war{display:grid;gap:34px 72px;align-items:center;max-width:1200px;margin:0 auto;padding:clamp(90px,13vh,150px) clamp(16px,6vw,96px) 0}
+.a-war figure{width:min(290px,64vw)}
+.a-war img{display:block;width:100%;height:auto;box-shadow:0 34px 70px -34px rgba(0,0,0,.85)}
+.a-war figcaption{margin-top:14px;font:400 11px/1.5 var(--fl);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.a-war h2{font:var(--dw) calc(clamp(30px,3.8vw,56px) * var(--hs,1))/1.06 var(--fd);color:var(--ink)}
+.a-war h2 em{font-style:italic;color:var(--acc)}
+.a-war p{margin:18px 0 28px;font-size:16px;line-height:1.65;color:var(--dim);max-width:52ch}
+.a-war__go{font:italic var(--dw) clamp(22px,2vw,28px)/1.2 var(--fd);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:6px;transition:color .3s}
+.a-war__go:hover{color:var(--acc)}
+@media(min-width:880px){.a-war{grid-template-columns:290px minmax(0,1fr)}}
+.a-anchor{margin-top:22px;font-size:15px;line-height:1.6;color:var(--dim)}
+.a-anchor b{color:var(--ink);font-weight:500}
 .a-track{display:flex;gap:clamp(28px,4vw,72px);width:max-content;padding:clamp(28px,5vh,50px) calc(50vw - clamp(115px,12vw,170px)) 6px;will-change:transform}
 .a-track > a{display:block;flex:0 0 auto;color:inherit;text-decoration:none}
 .a-track > a figcaption span{color:var(--acc)}
@@ -610,7 +626,7 @@ html:not(.touch) .hint-touch{display:none}
       </header>
       <div class="a-copy">
         <h1 class="a-h1">Где-то в&nbsp;архиве <em>ваша фамилия</em> ждёт уже триста&nbsp;лет</h1>
-        <p class="a-lead">Новогодний подарок родителям: найдём их предков в&nbsp;архивах России, а&nbsp;именной сертификат пришлём в&nbsp;день заказа.</p>
+        <p class="a-lead">Новогодний подарок родителям: найдём их предков в&nbsp;архивах России, а&nbsp;именной сертификат пришлём в&nbsp;день заказа. <b>Заказы к&nbsp;празднику — до&nbsp;25&nbsp;декабря.</b></p>
         <p class="a-act"><a class="a-go" href="#a-make">Собрать подарок <span>от 390&nbsp;€</span></a><span class="a-hint"><span class="hint-desk">Ведите мышью по&nbsp;темноте</span><span class="hint-touch">Коснитесь экрана</span> и&nbsp;листайте</span></p>
       </div>
       <p class="a-found">Отписка 1698 года. Мы&nbsp;прочитали её&nbsp;строка в&nbsp;строку — и&nbsp;нашли <b>три поколения одного рода</b>.</p>
@@ -621,7 +637,7 @@ html:not(.touch) .hint-touch{display:none}
     <h2 class="a-words">Подарите родителям <em>историю их&nbsp;рода.</em> Мы&nbsp;найдём её в&nbsp;архивах России, а&nbsp;к&nbsp;празднику пришлём именной сертификат.</h2>
     <ol class="a-rows">
       <li><span class="a-rule" aria-hidden="true"></span><span class="a-mono">Сегодня</span><h3>Именной сертификат</h3><p>Присылаем в&nbsp;день заказа — PDF для печати. В&nbsp;рамку, в&nbsp;конверт или на&nbsp;экран во&nbsp;время видеозвонка.</p></li>
-      <li><span class="a-rule" aria-hidden="true"></span><span class="a-mono">После праздников</span><h3>Поиск в&nbsp;архивах России</h3><p>Работаем с&nbsp;подлинниками: метрические книги, ревизские сказки, переписи. Родители рассказывают, что помнят, — остальное находим мы.</p></li>
+      <li><span class="a-rule" aria-hidden="true"></span><span class="a-mono">После праздников</span><h3>Поиск в&nbsp;архивах России</h3><p>Работаем с&nbsp;подлинниками: метрические книги, ревизские сказки, переписи. Родители рассказывают, что помнят, — остальное находим мы. Ехать в&nbsp;Россию не&nbsp;нужно: всё присылаем онлайн.</p></li>
       <li><span class="a-rule" aria-hidden="true"></span><span class="a-mono">Результат</span><h3>Отчёт-книга и&nbsp;древо</h3><p>История рода с&nbsp;картами, документами и&nbsp;расшифровками. Родителям — в&nbsp;руки, вам — онлайн.</p></li>
     </ol>
   </section>
@@ -631,6 +647,7 @@ html:not(.touch) .hint-touch{display:none}
       <div class="a-finds__head">
         <h2>Вот что мы&nbsp;находим</h2>
         <p class="a-note">Настоящие страницы наших отчётов. Имена скрыты: работаем по&nbsp;соглашению о&nbsp;конфиденциальности.</p>
+        <p class="a-try"><a href="delo-zudilova.html#poisk">Попробуйте сами: есть&nbsp;ли ваша фамилия в&nbsp;деле 1767&nbsp;года? <span aria-hidden="true">→</span></a></p>
       </div>
       <div class="a-track">
         <a class="a-doclink" href="delo-zudilova.html"><figure><img src="img/zudilov/list-1-t.webp" width="320" height="540" loading="lazy" alt="Опись жалоб прихожан на священника Зудилова, 1767–1769"><figcaption><b>Жалобы на&nbsp;попа, 1767</b>Нажмите — прочитать дело целиком <span aria-hidden="true">→</span></figcaption></figure></a>
@@ -645,6 +662,15 @@ html:not(.touch) .hint-touch{display:none}
         <figure><img src="img/otchet-glava.webp" width="1000" height="1415" loading="lazy" alt="Глава отчёта о предке"><figcaption><b>Глава о&nbsp;каждом предке</b>Документ, расшифровка, рассказ</figcaption></figure>
       </div>
       <p class="a-swipe" aria-hidden="true">Листайте вбок →</p>
+    </div>
+  </section>
+
+  <section class="a-war">
+    <figure><img src="img/krest-1917-goluboj.webp" width="1000" height="1866" loading="lazy" alt="Карточка Красного Креста на раненого рядового из Казанской волости Тобольской губернии, март 1917"><figcaption>Тобольская губерния, Казанская волость · лазарет, март 1917</figcaption></figure>
+    <div>
+      <h2>Прадед воевал в&nbsp;<em>Первую мировую?</em></h2>
+      <p>Ищем солдат по&nbsp;наградным спискам, документам полков и&nbsp;карточкам Красного Креста: где служил, был&nbsp;ли ранен, чем награждён. Вот такая карточка заведена на&nbsp;двадцатилетнего рядового, когда в&nbsp;марте 1917-го его привезли в&nbsp;лазарет.</p>
+      <a class="a-war__go" href="https://t.me/+79220089761" target="_blank" rel="noopener">Спросить про поиск прадеда <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -672,7 +698,7 @@ html:not(.touch) .hint-touch{display:none}
 
   <section class="a-opis">
     <h2>Выберите размер подарка</h2>
-    <p class="a-sub">Точный объём уточним бесплатно, до&nbsp;оплаты. Платить можно частями.</p>
+    <p class="a-sub">Сначала бесплатно оценим, что можно найти по&nbsp;вашей семье, — и&nbsp;только потом счёт. Платить можно частями.</p>
     <table class="a-table">
       <thead><tr><th>№</th><th>Что ищем</th><th>Срок</th><th>Цена</th></tr></thead>
       <tbody>
@@ -681,6 +707,7 @@ html:not(.touch) .hint-touch{display:none}
         <tr><td>03</td><td><b>Род</b><span>Несколько фамильных линий, 5–7 поколений, оформленное древо, подробный отчёт-книга</span></td><td class="term">3–6 месяцев</td><td class="sum">от 1 290 €</td></tr>
       </tbody>
     </table>
+    <p class="a-anchor">Для сравнения: в&nbsp;крупных московских бюро исследование рода стоит <b>от&nbsp;240&nbsp;000&nbsp;₽</b>.</p>
     <p class="a-pay"><span>Евро или динары — на&nbsp;счёт в&nbsp;Сербии</span><span>Рубли — российской картой</span><span>Тенге — через Kaspi</span></p>
     <div class="a-bonus">
       <span class="a-bonus__word">СЕРБИЯ</span>

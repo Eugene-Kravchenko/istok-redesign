@@ -396,6 +396,11 @@ button,input{font:inherit;color:inherit}
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i; });
   }
   tabs.forEach(function (t, i) { t.addEventListener('click', function () { tab(i); }); });
+  /* ссылка с лендинга «есть ли ваша фамилия?» (#poisk): сразу открыть полный текст и поиск */
+  if (location.hash === '#poisk') {
+    tab(1);
+    setTimeout(function () { var s = document.getElementById('zSearch'); s.scrollIntoView({ block: 'center' }); s.focus({ preventScroll: true }); }, 80);
+  }
 
   /* «Лист N →» из сцен и из текста: показать лист (на телефоне — прокрутить к нему) */
   function goPage(n) {
