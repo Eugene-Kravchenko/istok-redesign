@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Golos+Text:wght@400..600&display=swap">
-<link rel="stylesheet" href="svet.css?v=8">
+<link rel="stylesheet" href="svet.css?v=10">
 </head>
 <body class="svet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -76,7 +76,6 @@
       </ol>
     </div>
     <div class="stage-dark" aria-hidden="true"></div>
-    <div class="stage-glow" aria-hidden="true"></div>
     <div class="stage-vig" aria-hidden="true"></div>
     <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -578,25 +577,25 @@
         <li><b>Семейный архив</b><span>Фотографии и&nbsp;документы, которые вы&nbsp;прислали, не&nbsp;потеряются в&nbsp;почте.</span></li>
       </ul>
       <p class="cab-price"><b>Подключается к&nbsp;любому пакету за&nbsp;доплату.</b> <span data-todo="Цена кабинета: вписать">Стоимость скажем вместе с&nbsp;бесплатной оценкой.</span></p>
-      <a class="go" href="#zayavka" data-prefill="Интересует личный кабинет. ">Спросить про кабинет <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="cab-act"><a class="btn btn-lamp" href="svet-kabinet.html">Открыть демо-кабинет <svg class="ico ico-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="go" href="#zayavka" data-prefill="Интересует личный кабинет. ">Спросить про кабинет <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
-    <div class="cab-mock" role="img" aria-label="Пример экрана личного кабинета: этап 3 из 6, новые документы и сообщение исследователя">
+    <a class="cab-mock" href="svet-kabinet.html" aria-label="Открыть демо-кабинет семьи Казанцевых">
       <div class="cm" aria-hidden="true">
-        <p class="cm-stamp">пример</p>
         <div class="cm-top">
-          <div><b>Род Соколовых</b><span>пакет «Род»</span></div>
-          <span class="cm-stage">Этап 3 из&nbsp;6</span>
+          <div><b>Семья Казанцевых</b><span>демо-кабинет</span></div>
+          <span class="cm-stage">Этап 4 из&nbsp;6</span>
         </div>
-        <ol class="cm-steps"><li class="done"></li><li class="done"></li><li class="now"></li><li></li><li></li><li></li></ol>
-        <p class="cm-now">Сейчас: архивные изыскания</p>
+        <ol class="cm-steps"><li class="done"></li><li class="done"></li><li class="done"></li><li class="now"></li><li></li><li></li></ol>
+        <p class="cm-now">Сейчас: расшифровка</p>
+        <figure class="cm-find"><img src="img/kabinet/stroka-5.webp" width="564" height="121" loading="lazy" alt=""><figcaption>Прадед Семён, 8&nbsp;лет. Запись 1897&nbsp;года</figcaption></figure>
         <ul class="cm-docs">
-          <li><img src="img/stol/metrika-1905.webp" width="720" height="639" loading="lazy" alt=""><div><b>Метрическая книга, 1905</b><span>запись о&nbsp;рождении прадеда</span></div><em class="new">новое</em></li>
-          <li><img src="img/stol/reviziya-1858.webp" width="720" height="554" loading="lazy" alt=""><div><b>Ревизская сказка, 1858</b><span>расшифровка готова</span></div><em>готово</em></li>
-          <li><i class="cm-wait"></i><div><b>Исповедная ведомость, 1834</b><span>запрос в&nbsp;архив отправлен</span></div><em class="wait">в&nbsp;работе</em></li>
+          <li><img src="img/kabinet/list-1.webp" width="1000" height="743" loading="lazy" alt=""><div><b>Перепись 1897 года</b><span>вся семья на&nbsp;одном листе</span></div><em class="new">новое</em></li>
+          <li><i class="cm-wait"></i><div><b>Метрические книги 1870-х</b><span>запрос отправлен</span></div><em class="wait">ждём архив</em></li>
         </ul>
-        <div class="cm-msg"><b>Исследователь · сегодня</b><p>Нашли запись о&nbsp;рождении прадеда. В&nbsp;ней есть имя его отца&nbsp;— это ещё одно поколение. Расшифровку выложили в&nbsp;документы.</p></div>
+        <div class="cm-msg"><b>Исследователь</b><p>Нашли. Семёну восемь лет, он записан с&nbsp;родителями, братом и&nbsp;сёстрами.</p></div>
       </div>
-    </div>
+    </a>
   </div>
 </section>
 
@@ -721,7 +720,7 @@
       <details><summary>А&nbsp;если вы&nbsp;ничего не&nbsp;найдёте?<i><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><div class="a"><p>Поэтому мы&nbsp;и&nbsp;начинаем с&nbsp;бесплатной оценки: ещё до&nbsp;оплаты честно говорим, что реально найти по&nbsp;вашим данным. Если архивы не&nbsp;сохранились&nbsp;— предупредим заранее. А&nbsp;если в&nbsp;архивах ничего не&nbsp;найдётся, <b>вернём деньги полностью</b>.</p></div></details>
       <details><summary>С&nbsp;каких данных начинать?<i><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><div class="a"><p>Часто хватает имён бабушек и&nbsp;дедушек и&nbsp;места, откуда семья. Пригодится всё: старые документы, фотографии, семейные рассказы. Не&nbsp;страшно, если знаете немного&nbsp;— для этого и&nbsp;нужна оценка.</p></div></details>
       <details><summary>Я&nbsp;живу не&nbsp;в&nbsp;России. Это сложно?<i><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><div class="a"><p>Нет. Работаем онлайн: ехать в&nbsp;Россию не&nbsp;нужно, все материалы присылаем. Оплатить можно из&nbsp;любой страны&nbsp;— детали обсудим в&nbsp;переписке.</p><p>Исследование можно подарить родителям в&nbsp;Россию: мы&nbsp;сами с&nbsp;ними свяжемся и&nbsp;бережно расспросим о&nbsp;семье. Работаем и&nbsp;с&nbsp;архивами за&nbsp;пределами России&nbsp;— например, по&nbsp;Бессарабии.</p></div></details>
-      <details><summary>Что такое личный кабинет?<i><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><div class="a"><p>Это онлайн-доступ к&nbsp;ходу исследования: текущий этап, находки по&nbsp;мере поступления с&nbsp;расшифровкой и&nbsp;переписка с&nbsp;исследователем. Подключается к&nbsp;любому пакету за&nbsp;доплату&nbsp;— стоимость скажем вместе с&nbsp;оценкой.</p></div></details>
+      <details><summary>Что такое личный кабинет?<i><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><div class="a"><p>Это онлайн-доступ к&nbsp;ходу исследования: текущий этап, находки по&nbsp;мере поступления с&nbsp;расшифровкой и&nbsp;переписка с&nbsp;исследователем. Подключается к&nbsp;любому пакету за&nbsp;доплату&nbsp;— стоимость скажем вместе с&nbsp;оценкой. <a href="svet-kabinet.html">Посмотреть демо</a>.</p></div></details>
       <details><summary>Безопасны&nbsp;ли мои данные?<i><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><div class="a"><p>Фамилии клиентов мы&nbsp;не&nbsp;публикуем: даже на&nbsp;страницах отчётов на&nbsp;этом сайте они скрыты. По&nbsp;желанию подписываем соглашение о&nbsp;неразглашении (NDA). Как обрабатываем данные&nbsp;— в&nbsp;<a href="../politika.html">политике конфиденциальности</a>.</p></div></details>
       <details><summary>Что я&nbsp;получу в&nbsp;итоге?<i><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></i></summary><div class="a"><p>Зависит от&nbsp;пакета: от&nbsp;копий документов, краткого отчёта и&nbsp;схемы в&nbsp;PDF до&nbsp;подробного отчёта-книги с&nbsp;источниками, оформленного древа, а&nbsp;в&nbsp;«Летописи»&nbsp;— печатной книги в&nbsp;переплёте и&nbsp;большого настенного древа.</p></div></details>
     </div>
@@ -878,6 +877,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="page-lamp" aria-hidden="true"></div>
 
-<script src="svet.js?v=8"></script>
+<script src="svet.js?v=10"></script>
 </body>
 </html>

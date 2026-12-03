@@ -85,10 +85,17 @@
      ЛАМПА первого экрана
      ===================================================================== */
   function initLamp(sec) {
-    var stage = $('.stage', sec), docEl = $('.stage-doc', sec), dark = $('.stage-dark', sec), glow = $('.stage-glow', sec);
+    var stage = $('.stage', sec), docEl = $('.stage-doc', sec), dark = $('.stage-dark', sec);
     var lines = $$('.stage-lines li', sec), copy = $('.hero-copy', sec), hint = $('.hero-hint', sec), found = $('.found', sec);
     var scrimEl = $('.hero-scrim', sec);
     if (!stage || !dark) return;
+    /* темнота рисуется на холсте в 320 точек шириной: дёшево для видеокарты при любой прокрутке */
+    var cv = d.createElement('canvas'), cx = cv.getContext('2d'), desk = sec.classList.contains('desk-hero');
+    if (!cx) return;
+    dark.appendChild(cv);
+    var SH = desk ? [[0, 0], [.36, .06], [.7, .38], [1, .66]] : [[0, 0], [.3, .1], [.64, .62], [1, .955]];
+    var dim = null;
+    if (docEl && $('.stage-lines', docEl)) { dim = d.createElement('div'); dim.className = 'stage-dim'; docEl.insertBefore(dim, $('.stage-lines', docEl)); }
     var AR = parseFloat(docEl && docEl.getAttribute('data-ar')) || (1000 / 1044);
     /* на телефоне у «стола» своя раскладка — и своё соотношение сторон */
     var ARm = parseFloat(docEl && docEl.getAttribute('data-ar-m')) || 0;
@@ -121,18 +128,24 @@
         if (!scrollMode) docEl.style.transform = 'translate(-50%,-50%)';
       }
       R0 = Math.max(120, Math.min(Ws, Hs) * (mobile ? rM : rD));
-      stage.style.setProperty('--dr', Math.round(R0) + 'px');
-      stage.style.setProperty('--ds', Math.ceil(Math.hypot(Ws, Hs) * 2.3) + 'px');
-      stage.style.setProperty('--gs', Math.round(R0 * 2.5) + 'px');
+      cv.width = 320; cv.height = Math.max(1, Math.round(320 * Hs / Ws));
       if (!L.user) { var p = homeXY(); L.tx = p[0]; L.ty = p[1]; if (!L.x) { L.x = L.tx; L.y = L.ty; } }
       if (RM) paint(0);
     }
     function paint(t) {
       var fl = RM ? 1 : 1 + .02 * Math.sin(t * 8.3) + .012 * Math.sin(t * 21.7 + 1);
       var sc = fl * (1 + grow * 7);
-      var tr = 'translate3d(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
-      dark.style.transform = tr; if (glow) glow.style.transform = tr;
-      dark.style.opacity = (1 - grow).toFixed(3); if (glow) glow.style.opacity = (1 - grow * .9).toFixed(3);
+      var k = cv.width / Ws, x = L.x * k, y = L.y * k, r = R0 * sc * k, i, g, A = 1 - grow;
+      cx.clearRect(0, 0, cv.width, cv.height);
+      if (A > .004) {
+        g = cx.createRadialGradient(x, y, 0, x, y, r);
+        for (i = 0; i < SH.length; i++) g.addColorStop(SH[i][0], 'rgba(18,13,9,' + (SH[i][1] * A).toFixed(3) + ')');
+        cx.fillStyle = g; cx.fillRect(0, 0, cv.width, cv.height);
+      }
+      A = 1 - grow * .9;
+      g = cx.createRadialGradient(x, y, 0, x, y, r * 1.25);
+      g.addColorStop(0, 'rgba(255,196,120,' + (.16 * A).toFixed(3) + ')'); g.addColorStop(.55, 'rgba(255,196,120,' + (.05 * A).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,196,120,0)');
+      cx.fillStyle = g; cx.fillRect(0, 0, cv.width, cv.height);
       if (sec._onFrame) sec._onFrame(L.x, L.y, R0 * sc, grow, t);
     }
     size();
@@ -181,7 +194,7 @@
           var e = easeInOut(seg(p, .32, .58)), s = mobile ? 1 : cover + (1 - cover) * e;
           var up = mobile ? 0 : -.055 * Hs * e;
           docEl.style.transform = 'translate(-50%,-50%) translateY(' + up.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
-          docEl.style.setProperty('--dim', (1 - .68 * seg(p, .44, .64)).toFixed(3));
+          if (dim) dim.style.opacity = (.4 * seg(p, .44, .64)).toFixed(3);
         }
         for (var i = 0; i < lines.length; i++) {
           var a = .5 + i * .027, q = seg(p, a, a + .07), li = lines[i];
@@ -560,6 +573,7 @@
   })();
 
   /* ---------- предзаполнение заявки из ссылок ---------- */
+  if (/[?&]kabinet/.test(W.location.search) && $('#f-family')) $('#f-family').value = 'Интересует личный кабинет. ';
   on(d, 'click', function (e) {
     var a = e.target.closest && e.target.closest('[data-prefill]'); if (!a) return;
     var ta = $('#f-family'); if (!ta) return;

@@ -246,35 +246,23 @@ html { scrollbar-color: #5a4633 var(--night); }
 .stage {
   position: relative; height: 100vh; height: 100svh; min-height: 560px;
   overflow: hidden; background: var(--night); touch-action: pan-y;
-  --ds: 2400px; --gs: 520px; --dr: 220px;
 }
 .js.motion .lamp-hero[data-scroll] .stage { position: sticky; top: 0; }
 .stage-doc {
   position: absolute; left: 50%; top: 46%; width: 100vw; height: 100vh;
   container-type: size; transform: translate(-50%, -50%);
-  --dim: 1;
+  will-change: transform;
 }
 .stage-doc img {
   width: 100%; height: 100%; object-fit: cover;
-  filter: grayscale(1) contrast(1.12) brightness(calc(.92 * var(--dim)));
+  filter: grayscale(1) contrast(1.12) brightness(.92);
 }
-.stage-tint { position: absolute; inset: 0; background: #d99a4b; mix-blend-mode: multiply; opacity: .62; pointer-events: none; }
-/* темнота с окном лампы: готовый слой, который только двигается и масштабируется */
-.stage-dark {
-  position: absolute; left: 0; top: 0; width: var(--ds); height: var(--ds);
-  margin: calc(var(--ds) / -2) 0 0 calc(var(--ds) / -2);
-  pointer-events: none; will-change: transform, opacity;
-  transform: translate3d(64vw, 40vh, 0);
-  background: radial-gradient(circle var(--dr) at 50% 50%, rgba(18, 14, 10, 0) 0, rgba(18, 14, 10, .1) 30%, rgba(18, 14, 10, .62) 64%, rgba(18, 14, 10, .955) 100%);
-}
-.stage-glow {
-  position: absolute; left: 0; top: 0; width: var(--gs); height: var(--gs);
-  margin: calc(var(--gs) / -2) 0 0 calc(var(--gs) / -2);
-  border-radius: 50%; pointer-events: none; will-change: transform, opacity;
-  transform: translate3d(64vw, 40vh, 0);
-  background: radial-gradient(closest-side, rgba(255, 196, 120, .26), rgba(255, 196, 120, .08) 55%, transparent);
-  mix-blend-mode: screen;
-}
+.stage-tint { display: none; }
+/* темнота с окном лампы: маленький холст, растянутый на экран (svet.js, initLamp).
+   Раньше это был слой в несколько экранов, и видеокарта теряла куски страницы */
+.stage-dark, .stage-dark canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.no-js .stage-dark { background: radial-gradient(circle 44vmin at 74% 40%, rgba(18, 14, 10, 0) 0, rgba(18, 14, 10, .1) 30%, rgba(18, 14, 10, .6) 64%, rgba(18, 14, 10, .9) 100%); }
+.stage-dim { position: absolute; inset: -60%; background: #0e0a07; opacity: 0; pointer-events: none; }
 .stage-vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 95% at 50% 45%, transparent 52%, rgba(0, 0, 0, .55)); }
 .stage-lines { position: absolute; inset: 0; }
 .stage-lines li {
@@ -347,13 +335,12 @@ html { scrollbar-color: #5a4633 var(--night); }
 .stage-doc.desk img {
   position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto; object-fit: initial;
   transform: rotate(var(--r, 0deg)); border-radius: 2px;
-  filter: grayscale(1) sepia(.5) contrast(1.08) brightness(calc(.42 + .5 * var(--dim))) drop-shadow(0 1.2cqw 1.3cqw rgba(0, 0, 0, .7));
+  filter: grayscale(1) sepia(.5) contrast(1.08) brightness(.92) drop-shadow(0 1.2cqw 1.3cqw rgba(0, 0, 0, .7));
 }
-.stage-doc.desk .d-foto { filter: sepia(.12) contrast(1.04) brightness(calc(.46 + .58 * var(--dim))) drop-shadow(0 1.2cqw 1.3cqw rgba(0, 0, 0, .7)); outline: .5cqw solid #d9c7a0; outline-offset: -1px; }
+.stage-doc.desk .d-foto { filter: sepia(.12) contrast(1.04) brightness(1.04) drop-shadow(0 1.2cqw 1.3cqw rgba(0, 0, 0, .7)); outline: .5cqw solid #d9c7a0; outline-offset: -1px; }
 .desk .stage-tint { display: none; }
 /* стол не тонет в темноте: общий тёплый полумрак, а лампа только добавляет свет */
 .desk-hero .stage { background: radial-gradient(90% 90% at 72% 40%, #4a3320, #21170f 62%, #150f0a); }
-.desk-hero .stage-dark { background: radial-gradient(circle var(--dr) at 50% 50%, rgba(18, 13, 9, 0) 0, rgba(18, 13, 9, .06) 36%, rgba(18, 13, 9, .38) 70%, rgba(18, 13, 9, .66) 100%); }
 .desk-tags li {
   left: var(--x); top: var(--y); right: auto; transform: none;
   padding: .5em .9em .55em; border-radius: 999px;
@@ -388,7 +375,7 @@ html { scrollbar-color: #5a4633 var(--night); }
   position: fixed; z-index: 30; left: 0; top: 0; width: 760px; height: 760px; margin: -380px 0 0 -380px;
   border-radius: 50%; pointer-events: none; opacity: 0;
   background: radial-gradient(closest-side, rgba(255, 200, 130, .085), rgba(255, 200, 130, .03) 55%, transparent);
-  mix-blend-mode: screen; transition: opacity .6s;
+  transition: opacity .6s;
   will-change: transform;
 }
 .page-lamp.on { opacity: 1; }
@@ -870,6 +857,12 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 .cab-list span { font-size: 16.5px; line-height: 1.5; color: var(--text-2); }
 .cab-price { margin: 24px 0 18px; max-width: 52ch; font: 400 16.5px/1.5 var(--sans); color: var(--text-2); }
 .cab-price b { font-weight: 500; color: var(--lamp-hot); }
+.cab-act { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
+a.cab-mock { display: block; color: inherit; text-decoration: none; transition: transform .5s var(--ease); }
+a.cab-mock:hover { transform: translateY(-6px); }
+.cm-find { margin-top: 16px; }
+.cm-find img { width: 100%; border-radius: 3px; box-shadow: 0 10px 18px -10px rgba(38, 27, 18, .7); }
+.cm-find figcaption { margin-top: 8px; font: 400 14px/1.35 var(--sans); color: var(--ink-2); }
 .cm {
   position: relative; padding: clamp(20px, 2.6vw, 32px); border-radius: 16px;
   background: radial-gradient(120% 90% at 30% 0%, var(--paper-hi), var(--paper) 60%, var(--paper-2)); color: var(--ink);
@@ -1131,7 +1124,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 /* =====================================================================
    ОТКРЫТКА: конструктор, конверт, письмо
    ===================================================================== */
-.gift-stage .stage-doc img { filter: grayscale(1) contrast(1.05) brightness(calc(.62 * var(--dim))); }
+.gift-stage .stage-doc img { filter: grayscale(1) sepia(.5) contrast(1.05) brightness(.5); }
 .hero-cert { position: absolute; z-index: 3; right: clamp(16px, 7vw, 120px); top: 50%; width: min(520px, 40vw); transform: translateY(-50%) rotate(-3deg); pointer-events: none; }
 .hero-cert .cert { box-shadow: 0 60px 100px -40px rgba(0, 0, 0, 1), 0 20px 36px -16px rgba(0, 0, 0, .8); }
 .hero-cert .cert-wrap::before { display: none; }
