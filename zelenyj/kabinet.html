@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет — Исток</title>
+<meta name="description" content="Личный кабинет клиента бюро «Исток»: этапы работы, хронология находок, документы с расшифровкой и интерактивное древо рода.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.2">
+<style>
+.kab-hero .lead{ max-width:720px; }
+.kab-access{ margin-top:26px; background:var(--card); border:1px solid var(--line-gold); border-radius:var(--radius-lg); padding:18px 22px; max-width:640px; }
+.kab-access b{ display:block; color:var(--ink); font-size:15px; margin-bottom:2px; } .kab-access span{ font-size:14px; color:var(--text-soft); }
+.kab-demo-label{ display:inline-block; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-ink); background:rgba(176,136,64,.12); border:1px solid var(--line-gold); padding:6px 12px; border-radius:100px; margin-bottom:18px; }
+.kab{ display:grid; gap:20px; background:#efe8d8; border:1px solid var(--line); border-radius:18px; padding:clamp(10px,2vw,22px); box-shadow:var(--shadow-lg); }
+@media(min-width:960px){ .kab{ grid-template-columns:250px minmax(0,1fr); } }
+.kab__side{ background:var(--green); color:#e7e0d0; border-radius:14px; padding:22px; display:flex; flex-direction:column; gap:18px; align-self:start; min-width:0; }
+@media(min-width:960px){ .kab__side{ position:sticky; top:96px; } }
+.kab__fam{ font-family:var(--serif); font-size:22px; color:#f4eee0; line-height:1.2; }
+.kab__fam small{ display:block; font-family:var(--sans); font-size:12.5px; color:var(--gold-soft); margin-top:6px; }
+.kab__nav{ display:flex; flex-direction:column; gap:2px; }
+.kab__nav a{ display:flex; justify-content:space-between; align-items:center; padding:9px 12px; border-radius:8px; font-size:14px; font-weight:600; color:#cdc3ad; }
+.kab__nav a:hover, .kab__nav a.on{ background:rgba(247,241,227,.09); color:#f4eee0; }
+.kab__nav i{ font-style:normal; font-size:11.5px; background:var(--gold); color:#fff; border-radius:100px; padding:1px 8px; margin-left:8px; }
+@media(max-width:959px){ .kab__nav{ flex-direction:row; overflow-x:auto; gap:6px; scrollbar-width:none; } .kab__nav a{ white-space:nowrap; background:rgba(247,241,227,.06); } }
+.kab__researcher{ display:flex; gap:10px; align-items:center; padding-top:16px; border-top:1px solid var(--line-on-green); }
+.kab .av{ width:38px; height:38px; border-radius:50%; background:var(--gold); color:#fff; display:grid; place-items:center; font-weight:700; font-size:13px; flex-shrink:0; }
+.kab__researcher b{ display:block; font-size:14px; color:#f4eee0; } .kab__researcher small{ font-size:12px; color:#cdc3ad; }
+.kab__main{ display:grid; gap:16px; min-width:0; }
+.kab__card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:clamp(18px,2.4vw,28px); scroll-margin-top:96px; min-width:0; }
+.kab__head{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
+.kab__head h3{ font-family:var(--serif); font-size:22px; color:var(--ink); }
+.kab__pill{ font-size:12.5px; font-weight:700; color:var(--green); background:rgba(31,58,46,.08); padding:5px 12px; border-radius:100px; }
+.kab__muted{ font-size:12.5px; color:var(--muted); }
+.kab__stages{ list-style:none; display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+.kab__stages li{ padding-top:12px; border-top:4px solid var(--line-strong); }
+.kab__stages li.done{ border-color:var(--green); } .kab__stages li.now{ border-color:var(--gold); }
+.kab__stages b{ display:block; color:var(--ink); font-size:13px; line-height:1.3; } .kab__stages small{ color:var(--text-soft); font-size:12px; }
+.kab__stages li.now small{ color:var(--gold-ink); font-weight:700; }
+@media(max-width:700px){ .kab__stages{ grid-template-columns:repeat(3,1fr); row-gap:16px; } }
+.kab__tl{ list-style:none; }
+.kab__tl li{ display:grid; grid-template-columns:62px 1fr; gap:14px; padding:14px 0; border-top:1px solid var(--line); }
+.kab__tl li:first-child{ border-top:0; padding-top:0; }
+.kab__tl time{ font-size:12.5px; font-weight:700; color:var(--gold-ink); padding-top:2px; }
+.kab__tl b{ display:block; color:var(--ink); font-size:15px; } .kab__tl span{ font-size:14px; color:var(--text-soft); }
+.kab__tl li.new b::after{ content:"новое"; margin-left:8px; font-size:11px; font-weight:700; color:#fff; background:var(--gold); padding:2px 8px; border-radius:100px; vertical-align:2px; }
+.kab__docs{ display:grid; gap:10px; } @media(min-width:640px){ .kab__docs{ grid-template-columns:1fr 1fr; } }
+.kab__doc{ display:flex; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--paper); min-width:0; }
+.kab__doc svg{ flex-shrink:0; color:var(--green); }
+.kab__doc b{ display:block; font-size:14px; color:var(--ink); } .kab__doc span{ font-size:12.5px; color:var(--text-soft); }
+.kab__doc em{ margin-left:auto; font-style:normal; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:100px; background:rgba(31,58,46,.08); color:var(--green); white-space:nowrap; }
+.kab__doc em.wait{ background:rgba(176,136,64,.14); color:var(--gold-ink); }
+.kab__tree{ display:grid; gap:18px; align-items:center; } @media(min-width:760px){ .kab__tree{ grid-template-columns:1fr auto; } }
+.kab__tree p{ font-size:14.5px; color:var(--text-soft); }
+.kab__meter{ height:8px; background:var(--line); border-radius:100px; overflow:hidden; margin:14px 0 8px; } .kab__meter i{ display:block; height:100%; width:62%; background:linear-gradient(90deg,var(--green),var(--gold)); }
+.kab__next{ display:grid; gap:12px; } @media(min-width:760px){ .kab__next{ grid-template-columns:repeat(3,1fr); } }
+.kab__offer{ display:flex; flex-direction:column; gap:8px; padding:18px; border:1px solid var(--line-gold); border-radius:12px; background:linear-gradient(180deg,#fdfaf2,#f7efdd); }
+.kab__offer .tag{ align-self:flex-start; font-size:11.5px; font-weight:700; color:var(--green); background:rgba(31,58,46,.08); padding:3px 10px; border-radius:100px; }
+.kab__offer b{ font-family:var(--serif); font-size:18px; color:var(--ink); line-height:1.25; }
+.kab__offer p{ font-size:13.5px; color:var(--text-soft); flex:1; }
+.kab__offer .price{ font-size:13px; font-weight:700; color:var(--gold-ink); }
+.kab__archive{ background:var(--green); color:#cdc3ad; border-color:transparent; display:grid; gap:16px; } @media(min-width:760px){ .kab__archive{ grid-template-columns:1fr auto; align-items:center; } }
+.kab__archive h3{ font-family:var(--serif); font-size:22px; color:#f4eee0; margin-bottom:6px; }
+.kab__archive p{ font-size:14.5px; }
+.kab-model{ display:grid; gap:18px; margin-top:clamp(32px,4vw,48px); } @media(min-width:820px){ .kab-model{ grid-template-columns:1fr 1fr; } }
+.kab-model .card{ padding:clamp(22px,3vw,34px); }
+.kab-model h3{ font-family:var(--serif); font-size:24px; color:var(--ink); margin-bottom:6px; }
+.kab-model .sub{ font-size:14px; color:var(--text-soft); }
+.kab-model ul{ list-style:none; display:grid; gap:10px; margin-top:18px; }
+.kab-model li{ display:flex; gap:10px; font-size:15px; color:var(--text); }
+.kab-model li::before{ content:"✓"; color:var(--green); font-weight:800; }
+.kab-model .paid li::before{ content:"+"; color:var(--gold-ink); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__bar">
+    <a href="index.html" class="brand" aria-label="Исток — на главную">
+      <span class="brand__name">Исток<small>Родословное бюро</small></span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="index.html#services">Услуги</a>
+      <a href="index.html#process">Как работаем</a>
+      <a href="portfolio.html">Примеры</a>
+      <a href="kabinet.html">Личный кабинет</a>
+      <a href="o-byuro.html">О бюро</a>
+      <a href="kontakty.html">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <a href="tel:+79220089761" class="header__phone">+7 922 008-97-61<small>Пн–Сб, 10:00–20:00</small></a>
+      <a href="index.html#quiz" class="btn btn--primary">Узнать о своём роде</a>
+    </div>
+    <a href="index.html#quiz" class="btn btn--primary header__cta-sm">Оценить род</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer">
+  <div class="drawer__scrim"></div>
+  <nav class="drawer__panel" aria-label="Мобильное меню">
+    <a href="index.html#services">Услуги</a>
+    <a href="index.html#process">Как работаем</a>
+    <a href="portfolio.html">Примеры</a>
+    <a href="kabinet.html">Личный кабинет</a>
+    <a href="o-byuro.html">О бюро</a>
+    <a href="kontakty.html">Контакты</a>
+    <a href="index.html#quiz" class="btn btn--primary btn--block">Узнать о своём роде</a>
+  </nav>
+</div>
+
+
+<section class="pagehero kab-hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span class="sep">→</span><span>Личный кабинет</span></div>
+    <h1>Ваше исследование —<br>на виду с первого дня</h1>
+    <p class="lead">Кабинет получает каждый клиент, бесплатно и в любом пакете. Ниже — демонстрация на условном проекте: так выглядит ход работы изнутри.</p>
+    <div class="kab-access"><b>Уже наш клиент?</b><span>Личную ссылку на кабинет присылает ваш исследователь — в Telegram, MAX или на почту. Пароль не нужен.</span></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="wrap">
+    <div class="kab-demo-label">Демо · условный проект, данные вымышлены</div>
+    <div class="kab">
+      <aside class="kab__side">
+        <div class="kab__fam">Род Ивановых<small>Пакет «Род» · в работе с 12 августа</small></div>
+        <nav class="kab__nav" aria-label="Разделы кабинета">
+          <a href="#k-progress" class="on">Ход работы</a>
+          <a href="#k-timeline">Хронология</a>
+          <a href="#k-docs">Документы <i>12</i></a>
+          <a href="#k-tree">Древо рода</a>
+          <a href="#k-next">Что дальше</a>
+          <a href="#k-archive">Семейный архив</a>
+        </nav>
+        <div class="kab__researcher"><span class="av">ИС</span><div><b>Ваш исследователь</b><small>на связи в Telegram и MAX</small></div></div>
+      </aside>
+
+      <div class="kab__main">
+        <div class="kab__card" id="k-progress">
+          <div class="kab__head"><h3>Ход исследования</h3><span class="kab__pill">Этап 4 из 6</span></div>
+          <ol class="kab__stages">
+            <li class="done"><b>Заявка и оценка</b><small>12 авг</small></li>
+            <li class="done"><b>Анализ данных</b><small>19 авг</small></li>
+            <li class="done"><b>Архивный поиск</b><small>сен — окт</small></li>
+            <li class="now"><b>Расшифровка</b><small>идёт сейчас</small></li>
+            <li><b>Древо и отчёт</b><small>ноябрь</small></li>
+            <li><b>Передача</b><small>декабрь</small></li>
+          </ol>
+        </div>
+
+        <div class="kab__card" id="k-timeline">
+          <div class="kab__head"><h3>Хронология исследования</h3><span class="kab__muted">новое сверху</span></div>
+          <ul class="kab__tl">
+            <li class="new"><time>14 ноя</time><div><b>Готова расшифровка ревизской сказки 1858 г.</b><span>Нашлись имена ещё двух поколений по линии Ивановых.</span></div></li>
+            <li><time>6 ноя</time><div><b>Найдена запись о рождении прадеда, 1887 г.</b><span>Метрическая книга сельской церкви. Копия и расшифровка — в документах.</span></div></li>
+            <li><time>21 окт</time><div><b>Пришёл ответ из областного архива</b><span>Подтверждено, где семья жила в 1890-х годах.</span></div></li>
+            <li><time>30 сен</time><div><b>Отправлены запросы в три архива</b><span>Обычный срок ответа — 3–5 недель. Сообщим, как только придёт.</span></div></li>
+            <li><time>19 авг</time><div><b>Составлен план поиска</b><span>Определены два уезда и нужные архивные фонды.</span></div></li>
+          </ul>
+        </div>
+
+        <div class="kab__card" id="k-docs">
+          <div class="kab__head"><h3>Документы</h3><span class="kab__muted">12 файлов · копии в высоком разрешении</span></div>
+          <div class="kab__docs">
+            <div class="kab__doc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v4h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><b>Ревизская сказка, 1858 г.</b><span>оригинал + расшифровка</span></div><em>новое</em></div>
+            <div class="kab__doc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v4h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><b>Метрическая книга, 1887 г.</b><span>запись о рождении</span></div><em>готово</em></div>
+            <div class="kab__doc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v4h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><b>Справка областного архива</b><span>место жительства, 1890-е</span></div><em>готово</em></div>
+            <div class="kab__doc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v4h4M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div><b>Исповедная ведомость, 1872 г.</b><span>ждём копию из архива</span></div><em class="wait">в работе</em></div>
+          </div>
+        </div>
+
+        <div class="kab__card kab__tree" id="k-tree">
+          <div>
+            <div class="kab__head" style="margin-bottom:6px"><h3>Древо рода</h3></div>
+            <p>Сейчас в древе 31 человек и 5 поколений. Древо растёт по мере находок — каждое новое имя появляется здесь вместе с источником.</p>
+            <div class="kab__meter"><i></i></div>
+            <span class="kab__muted">Заполнено около 60% запланированного</span>
+          </div>
+        </div>
+
+        <div class="kab__card" id="k-next">
+          <div class="kab__head"><h3>Что можно исследовать дальше</h3><span class="kab__muted">подсказки исследователя</span></div>
+          <div class="kab__next">
+            <div class="kab__offer"><span class="tag">Перспектива: высокая</span><b>Линия Смирновых — по маме</b><p>В древе белое пятно: о предках по материнской линии пока ничего не известно. Метрические книги этого уезда уже оцифрованы.</p><a href="index.html#quiz" class="textlink">Оценить бесплатно <span class="ar">→</span></a></div>
+            <div class="kab__offer"><span class="tag">Найдена зацепка</span><b>Прадед Иван — участник Первой мировой</b><p>В документах упомянут полк. Можно восстановить боевой путь и награды.</p><span class="price">Военный поиск · от 30 000 ₽</span><a href="kontakty.html" class="textlink">Узнать подробнее <span class="ar">→</span></a></div>
+            <div class="kab__offer"><span class="tag">К семейному празднику</span><b>Книга-летопись рода</b><p>Соберём найденное в книгу в переплёте — с древом, документами и историями семьи.</p><span class="price">от 100 000 ₽</span><a href="usluga.html" class="textlink">Как это выглядит <span class="ar">→</span></a></div>
+          </div>
+        </div>
+
+        <div class="kab__card kab__archive" id="k-archive">
+          <div><h3>Семейный архив</h3><p>Пригласите родственников: они увидят древо, смогут добавить фото и воспоминания. Мы храним архив и дополняем древо, когда появляются новые находки.</p></div>
+          <a href="kontakty.html" class="btn btn--on-green">Подключить <span class="ar">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Что входит</div>
+      <h2 class="h-xl">Основное — бесплатно. Дополнительное — по желанию</h2>
+    </div>
+    <div class="kab-model">
+      <div class="card" data-reveal>
+        <h3>В любом пакете</h3><div class="sub">без доплат, навсегда</div>
+        <ul><li>Этапы работы и что будет дальше</li><li>Хронология находок с датами</li><li>Копии документов с расшифровкой</li><li>Интерактивное древо рода</li><li>Все материалы остаются у вас</li></ul>
+      </div>
+      <div class="card paid" data-reveal data-reveal-delay="1">
+        <h3>По желанию</h3><div class="sub">когда захотите продолжить</div>
+        <ul><li>Семейный доступ для родственников</li><li>Хранение архива и пополнение древа</li><li>Поиск по другим линиям рода</li><li>Книга, древо на холсте, военный поиск</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--green finalcta">
+  <div class="wrap finalcta__inner" data-reveal>
+    <div class="eyebrow eyebrow--center">Хотите так же?</div>
+    <h2 class="h-xl" style="margin:18px 0">Начните с бесплатной оценки — кабинет откроем с первого дня работы</h2>
+    <p class="lead" style="color:#cdc3ad">Расскажите, что знаете о роде. Ответим в течение рабочего дня.</p>
+    <div class="finalcta__cta"><a href="index.html#quiz" class="btn btn--on-green btn--lg">Бесплатно оценить перспективы <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+<script src="image-slot.js?v=4"></script>
+<script src="footer.js?v=8"></script>
+<script src="app.js?v=4.5"></script>
+<script>
+/* подсветка текущего раздела в меню демо-кабинета */
+(function(){
+  var links = document.querySelectorAll('.kab__nav a');
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin:'-40% 0px -55% 0px' });
+  document.querySelectorAll('.kab__card[id]').forEach(function(c){ io.observe(c); });
+})();
+</script>
+</body>
+</html>

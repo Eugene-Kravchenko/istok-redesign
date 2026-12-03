@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Примеры работ — Исток</title>
+<meta name="description" content="Примеры работ родословного бюро «Исток»: книги-летописи, оформленные древа, отчёты, расшифровки документов и реальные истории семей.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.2">
+<style>
+.filters{ display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(28px,4vw,40px); }
+.filters button{ font-family:var(--sans); font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:100px; border:1px solid var(--line-strong); background:var(--card); color:var(--text); transition:.25s; }
+.filters button:hover{ border-color:var(--gold); }
+.filters button.active{ background:var(--green); color:#f4eee0; border-color:var(--green); }
+.pf-grid{ display:grid; gap:18px; margin-top:clamp(28px,4vw,40px); grid-template-columns:repeat(2,1fr); }
+@media(min-width:760px){ .pf-grid{ grid-template-columns:repeat(3,1fr); } }
+.pf-tile{ position:relative; border-radius:var(--radius-lg); overflow:hidden; cursor:pointer; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow-sm); transition:.4s var(--ease); }
+.pf-tile.hide{ display:none; }
+.pf-tile:hover{ transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.pf-tile image-slot{ width:100%; height:260px; background:#efe7d6; }
+.pf-tile__body{ padding:18px 20px 20px; }
+.pf-tile__cat{ font-size:11.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-ink); }
+.pf-tile__body b{ font-family:var(--serif); font-size:19px; color:var(--ink); display:block; margin-top:6px; }
+.pf-tile__body span{ font-size:13.5px; color:var(--text-soft); }
+.pf-tile__view{ position:absolute; top:14px; right:14px; width:38px; height:38px; border-radius:50%; background:rgba(247,241,227,.92); display:flex; align-items:center; justify-content:center; color:var(--green); opacity:0; transform:scale(.85); transition:.35s var(--ease); }
+.pf-tile:hover .pf-tile__view{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__bar">
+    <a href="index.html" class="brand" aria-label="Исток — на главную">
+      <span class="brand__name">Исток<small>Родословное бюро</small></span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="index.html#services">Услуги</a>
+      <a href="index.html#process">Как работаем</a>
+      <a href="portfolio.html" aria-current="page">Примеры</a>
+      <a href="kabinet.html">Личный кабинет</a>
+      <a href="o-byuro.html">О бюро</a>
+      <a href="kontakty.html">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <a href="tel:+79220089761" class="header__phone">+7 922 008-97-61<small>Пн–Сб, 10:00–20:00</small></a>
+      <a href="index.html#quiz" class="btn btn--primary">Узнать о своём роде</a>
+    </div>
+    <a href="index.html#quiz" class="btn btn--primary header__cta-sm">Оценить род</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer">
+  <div class="drawer__scrim"></div>
+  <nav class="drawer__panel" aria-label="Мобильное меню">
+    <a href="index.html#services">Услуги</a>
+    <a href="index.html#process">Как работаем</a>
+    <a href="portfolio.html">Примеры</a>
+    <a href="kabinet.html">Личный кабинет</a>
+    <a href="o-byuro.html">О бюро</a>
+    <a href="kontakty.html">Контакты</a>
+    <a href="index.html#quiz" class="btn btn--primary btn--block">Узнать о своём роде</a>
+  </nav>
+</div>
+
+<section class="pagehero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span class="sep">→</span><span>Примеры работ</span></div>
+    <h1>Что мы передаём семьям</h1>
+    <p class="lead">Страницы настоящего отчёта-книги, древо, расшифровки и архивные находки. Имена и фамилии клиентов скрыты: мы работаем по соглашению о конфиденциальности.</p>
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">Все</button>
+      <button data-filter="report">Отчёт-книга</button>
+      <button data-filter="decode">Расшифровки</button>
+      <button data-filter="docs">Документы</button>
+      <button data-filter="story">Истории из архива</button>
+      <button data-filter="tree">Древо</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:clamp(32px,4vw,56px)">
+  <div class="wrap">
+    <div class="pf-grid" id="pfGrid">
+      <div class="pf-tile" data-type="report" data-lb data-slot="p1" data-full="img/docs/otchet-oblozhka.webp" data-cat="Отчёт-книга" data-title="Хроника семьи на 102 страницы" data-desc="Отчёт оформлен как книга: обложка, главы по поколениям, карты, документы и расшифровки. Фамилия скрыта — мы работаем по соглашению о конфиденциальности.">
+        <image-slot id="pf-1" src="img/docs/thumb/otchet-oblozhka.webp" shape="rect" placeholder="Хроника семьи на 102 страницы"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Отчёт-книга</div><b>Хроника семьи на 102 страницы</b><span>13 поколений · 2026</span></div>
+      </div>
+      <div class="pf-tile" data-type="report" data-lb data-slot="p2" data-full="img/docs/otchet-v-cifrah.webp" data-cat="Отчёт-книга" data-title="Род в цифрах" data-desc="13 поколений, больше 100 человек в росписи, больше 100 изученных архивных страниц и самый ранний предок — около 1615 года.">
+        <image-slot id="pf-2" src="img/docs/thumb/otchet-v-cifrah.webp" shape="rect" placeholder="Род в цифрах"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Отчёт-книга</div><b>Род в цифрах</b><span>Главное — на одной странице</span></div>
+      </div>
+      <div class="pf-tile" data-type="report" data-lb data-slot="p3" data-full="img/docs/otchet-otkuda-prishli.webp" data-cat="Отчёт-книга" data-title="Откуда пришли" data-desc="Старая карта с отмеченной деревней, откуда предок в 1675 году ушёл в Сибирь.">
+        <image-slot id="pf-3" src="img/docs/thumb/otchet-otkuda-prishli.webp" shape="rect" placeholder="Откуда пришли"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Отчёт-книга</div><b>Откуда пришли</b><span>Карта Пермской губернии, 1796</span></div>
+      </div>
+      <div class="pf-tile" data-type="report" data-lb data-slot="p4" data-full="img/docs/otchet-gde-oseli.webp" data-cat="Отчёт-книга" data-title="Где осели" data-desc="Деревни, где род прожил почти два с половиной века, — на карте XVIII века.">
+        <image-slot id="pf-4" src="img/docs/thumb/otchet-gde-oseli.webp" shape="rect" placeholder="Где осели"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Отчёт-книга</div><b>Где осели</b><span>Карта Ялуторовского уезда, 1784</span></div>
+      </div>
+      <div class="pf-tile" data-type="report" data-lb data-slot="p5" data-full="img/docs/otchet-glava.webp" data-cat="Отчёт-книга" data-title="Глава о каждом поколении" data-desc="У каждого предка своя глава: подлинный документ, расшифровка и рассказ о том, как жила семья.">
+        <image-slot id="pf-5" src="img/docs/thumb/otchet-glava.webp" shape="rect" placeholder="Глава о каждом поколении"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Отчёт-книга</div><b>Глава о каждом поколении</b><span>Ревизская сказка 1762 года</span></div>
+      </div>
+      <div class="pf-tile" data-type="report" data-lb data-slot="p6" data-full="img/docs/otchet-hronologiya.webp" data-cat="Отчёт-книга" data-title="Хронология рода" data-desc="События семьи на фоне истории страны и края.">
+        <image-slot id="pf-6" src="img/docs/thumb/otchet-hronologiya.webp" shape="rect" placeholder="Хронология рода"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Отчёт-книга</div><b>Хронология рода</b><span>С 1610-х годов до XX века</span></div>
+      </div>
+      <div class="pf-tile" data-type="tree" data-lb data-slot="p7" data-full="img/docs/drevo-nda.webp" data-cat="Родословное древо" data-title="Древо рода: 1615 — 1974" data-desc="Девять поколений по двум родам, гербы губернии и уезда. Имена размыты — мы работаем по соглашению о конфиденциальности.">
+        <image-slot id="pf-7" src="img/docs/thumb/drevo-nda.webp" shape="rect" placeholder="Древо рода: 1615 — 1974"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Родословное древо</div><b>Древо рода: 1615 — 1974</b><span>Постер для печати</span></div>
+      </div>
+      <div class="pf-tile" data-type="decode" data-lb data-slot="p8" data-full="img/docs/perepis-1897.webp" data-cat="Расшифровка" data-title="Перепись 1897 года" data-desc="Переписной лист и расшифровка строка в строку. Сравнить подлинник и расшифровку можно на главной, в блоке «Было → стало».">
+        <image-slot id="pf-8" src="img/docs/thumb/perepis-1897.webp" shape="rect" placeholder="Перепись 1897 года"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Расшифровка</div><b>Перепись 1897 года</b><span>Вся семья на одном листе</span></div>
+      </div>
+      <div class="pf-tile" data-type="decode" data-lb data-slot="p9" data-full="img/docs/chelobitnaya-1699.webp" data-cat="Расшифровка" data-title="Челобитная 1699 года" data-desc="Документ тюменской воеводской канцелярии: три поколения рода и место, откуда он пришёл.">
+        <image-slot id="pf-9" src="img/docs/thumb/chelobitnaya-1699.webp" shape="rect" placeholder="Челобитная 1699 года"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Расшифровка</div><b>Челобитная 1699 года</b><span>Скоропись XVII века</span></div>
+      </div>
+      <div class="pf-tile" data-type="story" data-lb data-slot="p13" data-full="img/docs/delo-1883.webp" data-cat="История из архива" data-title="Дело 1883 года: сын и отец" data-desc="Дело Тобольского губернского правления, 1883–1884 годы. Шестнадцатилетний крестьянский парень ударил отца топором — по его словам, его подговорил ссыльный. Отец выжил, а Сенат из-за несовершеннолетия сократил каторгу с шести лет до четырёх. Такие дела рассказывают о предках больше любой метрики. Фамилия скрыта.">
+        <image-slot id="pf-13" src="img/docs/thumb/delo-1883.webp" shape="rect" placeholder="Дело 1883 года"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">История из архива</div><b>Дело 1883 года: сын и отец</b><span>Тобольское губернское правление</span></div>
+      </div>
+      <div class="pf-tile" data-type="docs" data-lb data-slot="p10" data-full="img/docs/piscovaya-xvii.webp" data-cat="Подлинный документ" data-title="Перепись XVII века" data-desc="Кто где живёт, сколько пашни и сенокоса. Читаем и такие почерки.">
+        <image-slot id="pf-10" src="img/docs/thumb/piscovaya-xvii.webp" shape="rect" placeholder="Перепись XVII века"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Подлинный документ</div><b>Перепись XVII века</b><span>Скоропись · читаем</span></div>
+      </div>
+      <div class="pf-tile" data-type="docs" data-lb data-slot="p11" data-full="img/docs/revizskaya-1858.webp" data-cat="Подлинный документ" data-title="Ревизская сказка, 1858" data-desc="Перепись податного населения по дворам: возраст, кто умер, кто отдан в рекруты.">
+        <image-slot id="pf-11" src="img/docs/thumb/revizskaya-1858.webp" shape="rect" placeholder="Ревизская сказка, 1858"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Подлинный документ</div><b>Ревизская сказка, 1858</b><span>Три поколения на одном листе</span></div>
+      </div>
+      <div class="pf-tile" data-type="docs" data-lb data-slot="p12" data-full="img/docs/plan-viselka.webp" data-cat="Подлинный документ" data-title="План выселка, XIX век" data-desc="Описание земельного участка с цветным чертежом. Показывает, где именно жила семья.">
+        <image-slot id="pf-12" src="img/docs/thumb/plan-viselka.webp" shape="rect" placeholder="План выселка, XIX век"></image-slot>
+        <div class="pf-tile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="pf-tile__body"><div class="pf-tile__cat">Подлинный документ</div><b>План выселка, XIX век</b><span>С печатью волостного головы</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- lightbox -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+  <button class="lightbox__close" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <button class="lightbox__nav prev" aria-label="Предыдущая"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lightbox__nav next" aria-label="Следующая"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="lightbox__inner">
+    <div class="lightbox__img"><image-slot id="pf-lb-view" shape="rect" fit="contain" placeholder="Изображение работы"></image-slot></div>
+    <div class="lightbox__meta">
+      <div class="eyebrow" data-lb-cat>Категория</div>
+      <h3 data-lb-title>Название</h3>
+      <p data-lb-desc>Описание</p>
+      <a href="index.html#quiz" class="textlink">Хочу так же для своей семьи <span class="ar">→</span></a>
+    </div>
+  </div>
+</div>
+
+<section class="section section--green finalcta">
+  <div class="wrap finalcta__inner" data-reveal>
+    <div class="eyebrow eyebrow--center">Ваша история — следующая</div>
+    <h2 class="h-xl" style="margin:18px 0">Хотите такой же отчёт о своём роде?</h2>
+    <p class="lead" style="color:#cdc3ad">Начнём с бесплатной оценки перспектив. Покажем, что реально найти именно по вашей семье.</p>
+    <div class="finalcta__cta"><a href="index.html#quiz" class="btn btn--on-green btn--lg">Бесплатно оценить перспективы <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+<script src="image-slot.js?v=4"></script>
+<script src="footer.js?v=8"></script>
+<script src="app.js?v=4.5"></script>
+<script>
+(function(){
+  var filters=document.getElementById('filters');
+  if(!filters) return;
+  filters.addEventListener('click', function(e){
+    var btn=e.target.closest('button'); if(!btn) return;
+    filters.querySelectorAll('button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f=btn.getAttribute('data-filter');
+    document.querySelectorAll('.pf-tile').forEach(function(t){
+      t.classList.toggle('hide', f!=='all' && t.getAttribute('data-type')!==f);
+    });
+  });
+})();
+</script>
+</body>
+</html>

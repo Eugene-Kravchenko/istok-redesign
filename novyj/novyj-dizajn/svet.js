@@ -399,33 +399,6 @@
 
   function plural(n, one, few, many) { var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
 
-  /* =====================================================================
-     Мельница на Ашлыке: бегунок лет между планами 1848 и 1868
-     ===================================================================== */
-  (function () {
-    var r = $('#millRange'), plans = $('#plans'), yearEl = $('#millYear');
-    if (!r || !plans) return;
-    var steps = $$('.mill-steps li');
-    function upd() {
-      var v = +r.value, t = (v - 1848) / 20;
-      plans.style.setProperty('--t', t.toFixed(3));
-      r.style.setProperty('--fill', (t * 100).toFixed(1) + '%');
-      if (yearEl) yearEl.textContent = v;
-      r.setAttribute('aria-valuetext', v + ' год');
-      steps.forEach(function (s) { var at = +s.getAttribute('data-at'); s.classList.toggle('dim', at === 0 ? t > .5 : t <= .5); });
-    }
-    on(r, 'input', upd); upd();
-    /* план можно рассмотреть крупно: открывается тот год, что сейчас на бегунке */
-    var zb = $('#plansZoom');
-    function openPlan() {
-      var late = +r.value >= 1858, im = $(late ? '.p68' : '.p48', plans);
-      openViewer(im.getAttribute('src'), late ? 'План 1868 года: на месте выселка — село' : 'План 1848 года: мельница на реке Ашлык и выселок',
-        'Нажмите на план, чтобы увеличить. Фамилию семьи не называем: это история наших клиентов.');
-    }
-    on(zb, 'click', openPlan);
-    on(plans, 'click', function (e) { if (!zb || !zb.contains(e.target)) openPlan(); });
-  })();
-
   /* ---------- карточки Красного Креста: выбранная выходит на свет ---------- */
   (function () {
     var fan = $('#fan'); if (!fan) return;
@@ -442,7 +415,7 @@
   $$('.drawer').forEach(function (dr) {
     var track = $('.track', dr), figs = $$('figure', track), nav = $$('.track-nav button', dr);
     if (!track) return;
-    var pinned = false, dist = 0;
+    var pinned = false, dist = 0, pace = parseFloat(dr.getAttribute('data-pin')) || 1; /* pace < 1: полоска едет быстрее прокрутки */
     function lit() {
       var cx = W.innerWidth / 2;
       figs.forEach(function (f) {
@@ -456,7 +429,7 @@
       if (want) {
         track.style.transform = '';
         dist = Math.max(0, track.scrollWidth - W.innerWidth);
-        dr.style.height = (dist + W.innerHeight) + 'px';
+        dr.style.height = (dist * pace + W.innerHeight) + 'px';
       } else { dr.style.height = ''; track.style.transform = ''; }
       move();
     }
@@ -572,6 +545,31 @@
     var saved = store('istok_cur'); if (saved === 'eur' || saved === 'rub') set(saved);
   })();
 
+  /* =====================================================================
+     Фильм о семье: кадры диафильма. Если у .proj заполнен data-video,
+     поверх кадра появляется кнопка. Файл грузится только после нажатия,
+     играет всегда один ролик.
+     ===================================================================== */
+  $$('.proj').forEach(function (p) {
+    var light = $('.proj-light', p), fr = $$('.fr', p), next = $('.proj-next', p), at = 0, src = p.getAttribute('data-video');
+    on(next, 'click', function () {
+      at = (at + 1) % fr.length;
+      light.style.setProperty('--at', at);
+      $('span', next).textContent = at === fr.length - 1 ? 'Сначала' : 'Следующий кадр';
+    });
+    if (!src) return;
+    var b = d.createElement('button');
+    b.type = 'button'; b.className = 'btn proj-play';
+    b.textContent = 'Смотреть' + (p.getAttribute('data-len') ? ', ' + p.getAttribute('data-len') : '');
+    light.appendChild(b);
+    on(b, 'click', function () {
+      var v = d.createElement('video');
+      v.controls = true; v.setAttribute('playsinline', ''); v.src = src;
+      on(v, 'play', function () { $$('.proj video').forEach(function (o) { if (o !== v) o.pause(); }); });
+      b.remove(); light.appendChild(v); v.focus(); v.play();
+    });
+  });
+
   /* ---------- предзаполнение заявки из ссылок ---------- */
   if (/[?&]kabinet/.test(W.location.search) && $('#f-family')) $('#f-family').value = 'Интересует личный кабинет. ';
   on(d, 'click', function (e) {
@@ -603,10 +601,10 @@
         return;
       }
       err.hidden = true;
-      var txt = 'Здравствуйте! Заявка на бесплатную оценку с сайта «Исток».\n' +
+      var txt = 'Здравствуйте! ' + (form.getAttribute('data-subject') || 'Заявка на бесплатную оценку') + ' с сайта «Исток».\n' +
         'Имя: ' + name + '\n' + 'Как связаться: ' + contact + '\n' +
         (goals.length ? 'Что хочу найти: ' + goals.join(', ') + '\n' : '') +
-        (fam ? 'Что известно о семье: ' + fam + '\n' : '') +
+        (fam ? (form.getAttribute('data-about') || 'Что известно о семье') + ': ' + fam + '\n' : '') +
         'Согласие на обработку персональных данных: да';
       ta.value = txt;
       form.hidden = true; fb.hidden = false; fb.focus({ preventScroll: true });
@@ -664,10 +662,13 @@
     fc.innerHTML = '<b>' + esc(cap || '') + '</b>' + (ref ? esc(ref) : '');
     /* пояснение к документу: «что это, как читать, что даёт семье» */
     var tpl = ex ? d.getElementById(ex) : null;
-    if (vNote) { vNote.innerHTML = ''; if (tpl && tpl.content) vNote.appendChild(tpl.content.cloneNode(true)); vNote.hidden = !tpl; }
+    /* другой лист того же дела: рассказ остаётся на месте, меняется только картинка */
+    var same = viewer.open && tpl && vNote && vNote.getAttribute('data-ex') === ex;
+    if (vNote && !same) { vNote.innerHTML = ''; if (tpl && tpl.content) vNote.appendChild(tpl.content.cloneNode(true)); vNote.hidden = !tpl; vNote.setAttribute('data-ex', ex || ''); }
+    if (vNote) $$('.vn-leaves a', vNote).forEach(function (l) { if (l.getAttribute('href') === src) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
     viewer.classList.toggle('has-note', !!tpl);
-    viewer.showModal();
-    if (vNote) vNote.scrollTop = 0;
+    if (!viewer.open) viewer.showModal();
+    if (vNote && !same) vNote.scrollTop = 0;
   }
   if (viewer) {
     on($('[data-close]', viewer), 'click', function () { viewer.close(); });

@@ -185,6 +185,8 @@ html { scrollbar-color: #5a4633 var(--night); }
 }
 .nav a:not(.btn):hover { opacity: 1; color: var(--lamp-hot); border-bottom-color: rgba(242, 180, 94, .5); }
 .nav .btn { min-height: 46px; padding: 0 20px; font-size: 15px; }
+.nav a, .brand span { white-space: nowrap; }
+@media (max-width: 1159px) { .nav a[href="#voprosy"], .nav a[href="#rod"] { display: none; } }
 .top-tel { font: 400 15px/1 var(--sans); color: var(--text-2); text-decoration: none; white-space: nowrap; }
 .top-tel:hover { color: var(--lamp-hot); }
 
@@ -596,10 +598,6 @@ html { scrollbar-color: #5a4633 var(--night); }
 /* =====================================================================
    НАХОДКИ
    ===================================================================== */
-/* дело Зудилова: лист на свету */
-.zud { display: grid; gap: clamp(36px, 5vw, 72px); }
-@media (min-width: 1000px) { .zud { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
-.zud-leaves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); margin-top: 30px; }
 .leaf {
   display: block; padding: 0; border: 0; background: none; text-align: left; text-decoration: none; color: inherit;
 }
@@ -612,27 +610,7 @@ html { scrollbar-color: #5a4633 var(--night); }
 .leaf:nth-child(even) img { transform: rotate(.9deg) translateY(6px); }
 .leaf:hover img, .leaf:focus-visible img { transform: translateY(-6px) rotate(0); box-shadow: 0 30px 44px -22px rgba(38, 27, 18, .85), 0 2px 5px rgba(38, 27, 18, .25); }
 .leaf span { display: block; margin-top: 12px; font: 400 14px/1.35 var(--sans); color: var(--ink-2); }
-.scenes { margin-top: 34px; display: grid; gap: 0; border-top: 1px solid var(--line-p2); }
-.scenes li { padding: 18px 0; border-bottom: 1px solid var(--line-p); display: grid; gap: 6px; }
-.scenes b { font: 600 19px/1.25 var(--serif); }
-.scenes q { font-style: italic; color: var(--ink-2); quotes: "«" "»"; }
-.scenes q mark { background: none; color: var(--ink); box-shadow: inset 0 -.12em 0 rgba(168, 50, 28, .6); }
-.scenes .ref { margin-top: 2px; }
 
-/* что даёт семье такое дело (вместо поиска фамилии) */
-.zud-value { align-self: start; }
-.zv { margin-top: 22px; display: grid; border-top: 1.5px solid var(--ink); }
-.zv > li { padding: 20px 0; border-bottom: 1px solid var(--line-p2); }
-.zv b { font: 600 19.5px/1.3 var(--serif); }
-.zv p { margin-top: 6px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
-.treby { margin-top: 12px; }
-.treby > div { display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); gap: 2px 18px; padding: 10px 0; border-top: 1px dashed var(--line-p2); }
-.treby dt { font: 500 15px/1.45 var(--sans); color: var(--ink); }
-.treby dd { margin: 0; font: 400 italic 17.5px/1.4 var(--serif); color: var(--ink); }
-.treby small { display: block; margin-top: 2px; font: 400 normal 13.5px/1.3 var(--sans); color: var(--ink-2); }
-@media (max-width: 520px) { .treby > div { grid-template-columns: 1fr; } }
-.zud-cta { margin-top: 26px; display: grid; gap: 14px; justify-items: start; }
-.zud-cta p { font: 400 clamp(21px, 1.9vw, 26px)/1.3 var(--serif); text-wrap: balance; }
 
 .opis-wrap { margin-top: 22px; border-top: 1px solid var(--line-p2); }
 .opis-wrap summary {
@@ -649,36 +627,6 @@ html { scrollbar-color: #5a4633 var(--night); }
 .opis p { font-size: 16px; line-height: 1.55; color: var(--ink); }
 .opis p + p { margin-top: 8px; }
 
-/* мельница на Ашлыке: два плана и бегунок лет */
-.mill { display: grid; gap: clamp(30px, 4.5vw, 72px); align-items: center; }
-@media (min-width: 1000px) { .mill { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
-.mill-year {
-  margin-top: clamp(18px, 2vw, 28px);
-  font: 300 clamp(84px, 13vw, 190px)/.9 var(--serif); letter-spacing: -.035em; color: var(--lamp);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.mill-steps { margin-top: 28px; display: grid; gap: 14px; }
-.mill-steps li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; align-items: baseline; transition: opacity .4s; }
-.mill-steps b { font: 500 17px/1.3 var(--sans); color: var(--lamp); }
-.mill-steps span { font-size: 18px; line-height: 1.5; }
-.mill-steps li.dim { opacity: .62; }
-.plans {
-  position: relative; aspect-ratio: 1377 / 1800; width: min(100%, 560px); margin-inline: auto;
-  border-radius: 6px; overflow: hidden; background: #2a2119;
-  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .95);
-}
-.plans img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .2s linear; }
-.plans .p68 { opacity: var(--t, 0); }
-.plans::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 70% at 50% 40%, transparent 55%, rgba(0, 0, 0, .45)); }
-.js .plans { cursor: zoom-in; }
-.plans-zoom {
-  position: absolute; z-index: 2; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(242, 180, 94, .5);
-  background: rgba(18, 14, 10, .88); color: var(--text); font: 500 14.5px/1 var(--sans); transition: border-color .25s, color .25s;
-}
-.plans-zoom:hover { border-color: var(--lamp); color: var(--lamp-hot); }
-.plans-zoom .ico { width: 18px; height: 18px; color: var(--lamp); }
-.no-js .plans-zoom { display: none; }
 .range { margin-top: 22px; width: min(100%, 560px); margin-inline: auto; }
 .range-ends { display: flex; justify-content: space-between; margin-top: 8px; font: 400 14px/1 var(--sans); color: var(--text-2); }
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
@@ -689,10 +637,6 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28p
 input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--lamp); box-shadow: 0 3px 10px rgba(0, 0, 0, .65); }
 input[type="range"]:focus-visible { outline: none; }
 input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--night), 0 0 0 5px var(--lamp); }
-.mill-cover { display: flex; gap: 16px; align-items: center; margin-top: 30px; }
-.mill-cover .leaf { width: 74px; flex: none; }
-.mill-cover .leaf img { aspect-ratio: 1147 / 1800; box-shadow: 0 16px 26px -14px rgba(0, 0, 0, .9); }
-.mill-cover p { font: 400 15px/1.45 var(--sans); color: var(--text-2); }
 
 /* Первая мировая: карточки Красного Креста веером на столе */
 .war { display: grid; gap: clamp(36px, 5vw, 80px); align-items: center; }
@@ -749,6 +693,42 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 .track figcaption { position: relative; margin-top: 18px; max-width: 300px; font: 400 15px/1.45 var(--sans); color: var(--text-2); opacity: calc(.55 + .45 * var(--lit)); }
 .track figcaption b { display: block; margin-bottom: 4px; font: 500 21px/1.2 var(--serif); color: var(--text); }
 .track figcaption .has-ex { display: block; margin-top: 8px; font: 400 italic 16px/1.3 var(--serif); color: var(--lamp); }
+/* «Что ещё лежит в делах»: поверх листа лежит увеличенная строка из него же */
+#yaschik .track { padding-top: clamp(22px, 3.4vh, 48px); }
+#yaschik .leaf { display: inline-block; vertical-align: top; }
+#yaschik .leaf img:not(.line) { height: min(39vh, 420px); }
+#yaschik .leaf .line {
+  position: absolute; left: 50%; bottom: -22px; height: auto; width: clamp(270px, 70%, 340px); max-height: none;
+  transform: translateX(-50%) rotate(-1.4deg); box-shadow: 0 14px 26px -8px rgba(0, 0, 0, .8);
+  transition: transform .5s var(--ease);
+}
+#yaschik figure:nth-child(even) .line { transform: translateX(-50%) rotate(1.2deg); }
+#yaschik .leaf:hover .line { transform: translateX(-50%) translateY(-8px); }
+#yaschik.is-pinned .drawer-pin { padding-top: 64px; }
+#yaschik figcaption { margin-top: 38px; max-width: 340px; }
+#yaschik figcaption b { margin-bottom: 8px; font-size: 25px; line-height: 1.15; text-wrap: balance; }
+@media (max-width: 759px) {
+  #yaschik .track { align-items: flex-start; }
+  #yaschik .leaf img:not(.line) { height: auto; max-height: min(48vh, 380px); }
+}
+/* цены лежат вторым листом поверх отчёта */
+#ceny { box-shadow: 0 -26px 44px -30px rgba(38, 27, 18, .75); }
+/* этапы на бумаге: те же детали, но чернилами */
+#etapy { --text: var(--ink); --text-2: var(--ink-2); --lamp: var(--pencil); --line-d2: var(--line-p2); --night: var(--paper-hi); --lamp-hot: var(--pencil); }
+#etapy .steps li.is-lit .n { color: var(--paper-hi); }
+/* вырезка из старого снимка: выходит за край листа */
+#yaschik figure:has(.face) { margin-left: clamp(40px, 6vw, 96px); }
+#yaschik .leaf img.face {
+  position: absolute; left: 0; top: -16px; height: 92%; max-height: none; width: auto;
+  transform: translateX(-42%) rotate(-3deg); box-shadow: none;
+  filter: brightness(calc(.3 + .7 * var(--lit))) drop-shadow(0 16px 18px rgba(0, 0, 0, .6));
+  transition: transform .5s var(--ease);
+}
+#yaschik .leaf:hover img.face { transform: translateX(-42%) translateY(-6px) rotate(-1deg); }
+@media (max-width: 759px) {
+  #yaschik figure:has(.face) { margin-left: 0; }
+  #yaschik .leaf img.face, #yaschik .leaf:hover img.face { height: 88%; transform: translateX(-7%) rotate(-3deg); }
+}
 .track-nav { display: flex; gap: 10px; padding: 0 var(--gut); margin-top: 18px; }
 .track-nav button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line-d2); background: transparent; color: var(--text); display: grid; place-items: center; }
 .track-nav button:hover { border-color: var(--lamp); color: var(--lamp); }
@@ -901,6 +881,38 @@ a.cab-mock:hover { transform: translateY(-6px); }
   .cm-docs img, .cm-wait { width: 44px; height: 34px; }
   .cm-docs em { grid-column: 2; justify-self: start; }
 }
+
+/* =====================================================================
+   ФИЛЬМ О СЕМЬЕ: кадр диафильма на стене. Сюда же встаёт видео (data-video)
+   ===================================================================== */
+.proj { position: relative; }
+.proj-light {
+  position: relative; container-type: inline-size; overflow: hidden;
+  aspect-ratio: 16 / 10; border-radius: 16px;
+  color: var(--ink); color-scheme: light;
+  background: radial-gradient(74% 84% at 50% 45%, #fff3d8 0%, #f7e0b1 46%, #dcb677 80%, #a97d46 100%);
+  box-shadow: 0 0 70px rgba(242, 180, 94, .24), 0 0 190px 24px rgba(242, 180, 94, .11);
+}
+.fr {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2.4cqw;
+  padding: 6cqw 9cqw; text-align: center; text-wrap: balance;
+  font: 500 7.4cqw/1.12 var(--serif); letter-spacing: -.01em;
+  transform: translateY(calc((var(--i, 0) - var(--at, 0)) * 108%));
+  transition: transform .55s cubic-bezier(.6, .05, .2, 1);
+}
+.fr::before { content: ""; position: absolute; inset: -8% 0 auto; height: 8%; background: #1a120a; }
+.fr b { font-weight: 500; font-size: 22cqw; line-height: .9; font-variant-numeric: lining-nums; }
+.fr small { font: 400 max(15px, 2.9cqw)/1.35 var(--sans); letter-spacing: 0; color: #4b3520; }
+.rm .fr { transition: none; }
+.no-js .proj-light .fr + .fr { display: none; }
+.no-js .proj-next { display: none; }
+.proj-ctl { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.proj video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b0704; }
+.proj-play { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); min-height: 48px; background: var(--ink); color: var(--paper-hi); cursor: pointer; }
+.proj-play:hover { background: #3b2b1d; }
+.film-sec { display: grid; gap: clamp(40px, 4.4vw, 64px); align-items: center; }
+@media (min-width: 1000px) { .film-sec { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); } }
+@media (max-width: 699px) { .film-sec .proj-light { aspect-ratio: 1.15; } .film-sec .fr { font-size: 9.4cqw; } }
 
 /* =====================================================================
    ЦЕНЫ: опись на листе, переключатель ₽ / €
@@ -1094,6 +1106,12 @@ a.cab-mock:hover { transform: translateY(-6px); }
 .vw-cap b { display: block; font: 500 19px/1.25 var(--serif); color: var(--text); }
 .vw-note { padding: 68px 28px 28px; overflow: auto; background: radial-gradient(120% 80% at 30% 0%, var(--paper-hi), var(--paper) 60%, var(--paper-2)); color: var(--ink); color-scheme: light; }
 .vw-note h3 { font: 400 28px/1.1 var(--serif); }
+.vn-leaves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+.vn-leaves .leaf img, .vn-leaves .leaf:hover img { aspect-ratio: 3 / 4; object-position: top; transform: none; box-shadow: 0 0 0 1px var(--line-p2); }
+.vn-leaves .leaf[aria-current] img { box-shadow: 0 0 0 2px var(--pencil); }
+.vn-leaves .leaf span { margin-top: 6px; }
+.vn-leaves .leaf[aria-current] span { color: var(--pencil); }
+.vw-note .opis { max-height: none; overflow: visible; }
 .vw-note dl { margin: 18px 0 0; }
 .vw-note dt { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-p2); font: 500 14px/1.3 var(--sans); color: var(--pencil); }
 .vw-note dt:first-child { margin-top: 0; }

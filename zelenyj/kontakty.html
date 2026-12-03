@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — Исток</title>
+<meta name="description" content="Контакты родословного бюро «Исток»: телефон, мессенджеры, адрес и форма заявки. Бесплатная оценка перспектив, ответим в течение рабочего дня.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.2">
+<style>
+.ct-grid{ display:grid; gap:clamp(32px,4vw,64px); align-items:start; }
+@media(min-width:920px){ .ct-grid{ grid-template-columns:.85fr 1.15fr; } }
+.ct-info{ display:grid; gap:22px; }
+.ct-item{ display:flex; gap:16px; align-items:flex-start; }
+.ct-item .ic{ width:46px; height:46px; flex-shrink:0; border-radius:10px; background:rgba(31,58,46,.06); display:flex; align-items:center; justify-content:center; color:var(--green); }
+.ct-item .lbl{ font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+.ct-item b{ font-size:19px; color:var(--ink); display:block; margin-top:2px; }
+.ct-item b.serif{ font-family:var(--serif); font-size:23px; }
+.ct-item span{ font-size:14.5px; color:var(--text-soft); }
+.ct-msgr{ display:flex; gap:12px; margin-top:6px; }
+.ct-msgr a[hidden]{ display:none; }
+.ct-msgr a{ display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--line-strong); border-radius:100px; font-size:14px; font-weight:600; color:var(--green); transition:.25s; }
+.ct-msgr a:hover{ border-color:var(--gold); background:var(--card-2); }
+.ct-form{ padding:clamp(30px,3vw,44px); }
+.ct-form h2{ font-size:28px; margin-bottom:8px; }
+.ct-form .sub{ color:var(--text-soft); margin-bottom:26px; }
+.ct-fields{ display:grid; gap:18px; }
+@media(min-width:560px){ .ct-fields .two{ display:grid; grid-template-columns:1fr 1fr; gap:18px; } }
+.ct-field label{ display:block; font-size:13.5px; font-weight:600; margin-bottom:7px; }
+.ct-field input,.ct-field textarea{ width:100%; padding:14px 16px; font-size:16px; font-family:var(--sans); background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius); color:var(--ink); transition:.25s; }
+.ct-field textarea{ resize:vertical; min-height:96px; }
+.ct-field input:focus,.ct-field textarea:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(176,136,64,.14); }
+.ct-msgrow{ display:flex; gap:10px; flex-wrap:wrap; }
+.ct-msgrow .chip{ cursor:pointer; }
+.ct-msgrow .chip.sel{ background:var(--green); color:#f4eee0; border-color:var(--green); }
+.ct-success{ display:none; text-align:center; padding:30px 10px; }
+.ct-success.show{ display:block; animation:quizIn .5s var(--ease); }
+.ct-success .seal{ width:64px;height:64px;color:var(--gold);margin:0 auto 18px; }
+.ct-success h3{ font-size:26px; margin-bottom:10px; }
+.ct-success p{ color:var(--text-soft); max-width:40ch; margin:0 auto; }
+.ct-map{ margin-top:1px; }
+.ct-map image-slot{ width:100%; height:clamp(260px,32vw,380px); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__bar">
+    <a href="index.html" class="brand" aria-label="Исток — на главную">
+      <span class="brand__name">Исток<small>Родословное бюро</small></span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="index.html#services">Услуги</a>
+      <a href="index.html#process">Как работаем</a>
+      <a href="portfolio.html">Примеры</a>
+      <a href="kabinet.html">Личный кабинет</a>
+      <a href="o-byuro.html">О бюро</a>
+      <a href="kontakty.html" aria-current="page">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <a href="tel:+79220089761" class="header__phone">+7 922 008-97-61<small>Пн–Сб, 10:00–20:00</small></a>
+      <a href="#ct-form" class="btn btn--primary">Узнать о своём роде</a>
+    </div>
+    <a href="#ct-form" class="btn btn--primary header__cta-sm">Оценить род</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer">
+  <div class="drawer__scrim"></div>
+  <nav class="drawer__panel" aria-label="Мобильное меню">
+    <a href="index.html#services">Услуги</a>
+    <a href="index.html#process">Как работаем</a>
+    <a href="portfolio.html">Примеры</a>
+    <a href="kabinet.html">Личный кабинет</a>
+    <a href="o-byuro.html">О бюро</a>
+    <a href="kontakty.html">Контакты</a>
+    <a href="#ct-form" class="btn btn--primary btn--block">Узнать о своём роде</a>
+  </nav>
+</div>
+
+<section class="pagehero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span class="sep">→</span><span>Контакты</span></div>
+    <h1>Давайте познакомимся</h1>
+    <p class="lead">Расскажите о своём роде — мы бесплатно оценим перспективы поиска и пришлём план. Без обязательств, ответим в течение рабочего дня.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap ct-grid">
+    <div class="ct-info" data-reveal>
+      <div class="ct-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 22 2 14 2 6c0-1 1-2 3-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div><div class="lbl">Телефон</div><b class="serif"><a href="tel:+79220089761">+7 922 008-97-61</a></b><span>Пн–Сб, 10:00–20:00</span></div>
+      </div>
+      <div class="ct-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div><div class="lbl">Почта</div><b style="font-size:18px">hello@istok-bureau.ru</b><span>Отвечаем в течение дня</span></div>
+      </div>
+      <div class="ct-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div><div class="lbl">Где мы работаем</div><b style="font-size:18px">Онлайн — где бы вы ни жили</b><span>Исследователи работают в архивах России, встречи — по видеосвязи</span></div>
+      </div>
+      <div class="ct-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div><div class="lbl">Мессенджеры</div>
+          <div class="ct-msgr">
+            <a href="https://t.me/+79220089761" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21 5L3 12l5 2 2 5 3-4 4 3z"/></svg>Telegram</a>
+            <a href="#" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 19l1.5-4A8 8 0 1112 20a8 8 0 01-4-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div style="padding:18px 20px;background:var(--card-2);border:1px solid var(--line-gold);border-radius:var(--radius-lg);display:flex;gap:13px;align-items:flex-start">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;color:var(--gold-ink)"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span style="font-size:14.5px;color:var(--text)"><b style="color:var(--ink)">Оценка перспектив — бесплатно.</b> Сначала честно скажем, что реально найти, и только потом обсуждаем стоимость.</span>
+      </div>
+    </div>
+
+    <div class="card ct-form" id="ct-form" data-reveal data-reveal-delay="1">
+      <form id="contactForm">
+        <h2>Оставить заявку</h2>
+        <p class="sub">Заполните форму — свяжемся с вами и бесплатно оценим перспективы поиска.</p>
+        <div class="ct-fields">
+          <div class="two">
+            <div class="ct-field"><label for="c-name">Ваше имя</label><input id="c-name" type="text" placeholder="Имя" autocomplete="name"></div>
+            <div class="ct-field"><label for="c-phone">Телефон</label><input id="c-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
+          </div>
+          <div class="ct-field"><label for="c-about">Что вы уже знаете о роде?</label><textarea id="c-about" placeholder="Например: знаю имена бабушек, семья из Тульской области…"></textarea></div>
+          <div class="ct-field"><label>Удобный способ связи</label>
+            <div class="ct-msgrow">
+              <span class="chip">Telegram</span><span class="chip">WhatsApp</span><span class="chip">Звонок</span><span class="chip">Email</span>
+            </div>
+          </div>
+        </div>
+        <label class="consent" style="margin-top:22px"><input type="checkbox" name="consent"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="politika.html" target="_blank">политику конфиденциальности</a></span></label>
+        <button type="submit" class="btn btn--primary btn--block btn--lg" style="margin-top:16px">Получить бесплатную оценку <span class="ar">→</span></button>
+      </form>
+      <div class="ct-success" id="ctSuccess"><div class="lead-fallback" hidden>Похоже, заявка не дошла до нас автоматически. Пожалуйста, продублируйте её: <a href="https://t.me/+79220089761">написать в Telegram</a> или позвонить <a href="tel:+79220089761">+7 922 008-97-61</a>.</div>
+        <svg class="seal" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.6"/><path d="M22 32l7 7 14-15" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Спасибо! Заявка принята</h3>
+        <p>Свяжемся с вами в течение рабочего дня и бесплатно оценим перспективы поиска по вашему роду.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div id="footer-root"></div>
+<script src="image-slot.js?v=4"></script>
+<script src="footer.js?v=8"></script>
+<script src="app.js?v=4.5"></script>
+<script src="lead.js?v=5"></script>
+<script>
+(function(){
+  document.querySelectorAll('.ct-msgrow .chip').forEach(function(c){ c.addEventListener('click', function(){ c.classList.toggle('sel'); }); });
+  var form=document.getElementById('contactForm'), ok=document.getElementById('ctSuccess');
+  if(form) form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name=document.getElementById('c-name'), phone=document.getElementById('c-phone'), valid=true;
+    [name,phone].forEach(function(f){ if(!f.value.trim()){ f.style.borderColor='#b4452f'; valid=false; } else f.style.borderColor=''; });
+    if(!valid) return;
+    form.style.display='none'; ok.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

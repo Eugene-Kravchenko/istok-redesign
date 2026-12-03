@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead4"></stop><stop offset="1" stop-color="#e6d7ba"></stop></linearGradient>
+<radialGradient id="vg" cx="50%" cy="40%" r="78%"><stop offset="52%" stop-color="#2a1f0c" stop-opacity="0"></stop><stop offset="100%" stop-color="#2a1f0c" stop-opacity="0.18"></stop></radialGradient>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+</defs>
+<rect width="1000" height="720" fill="url(#pg)"></rect>
+
+<g>
+<path d="M500 220 C414 188 320 188 248 214 L248 512 C320 486 414 486 500 518 Z" fill="#fbf6ea" stroke="#8a6a30" stroke-width="2.4"></path>
+<path d="M500 220 C586 188 680 188 752 214 L752 512 C680 486 586 486 500 518 Z" fill="#fbf6ea" stroke="#8a6a30" stroke-width="2.4"></path>
+<path d="M500 220 V518" stroke="#8a6a30" stroke-width="2.4"></path>
+<path d="M248 214 C320 188 414 188 500 220 C586 188 680 188 752 214 L752 200 C680 176 586 176 500 206 C414 176 320 176 248 200 Z" fill="#efe3c8" stroke="#8a6a30" stroke-width="1.5" opacity="0.7"></path>
+<rect x="300" y="262" width="120" height="86" fill="none" stroke="#1f3a2e" stroke-width="2.4"></rect>
+<circle cx="338" cy="296" r="13" fill="none" stroke="#1f3a2e" stroke-width="2"></circle><path d="M315 338 c8 -20 40 -20 48 0" fill="none" stroke="#1f3a2e" stroke-width="2"></path>
+<g stroke="#52473a" stroke-width="3" stroke-linecap="round" opacity="0.5"><line x1="300" y1="380" x2="435" y2="380"></line><line x1="300" y1="406" x2="435" y2="406"></line><line x1="300" y1="432" x2="435" y2="432"></line><line x1="300" y1="458" x2="382.5" y2="458"></line><line x1="300" y1="484" x2="435" y2="484"></line><line x1="300" y1="510" x2="435" y2="510"></line><line x1="300" y1="536" x2="435" y2="536"></line><line x1="540" y1="380" x2="675" y2="380"></line><line x1="540" y1="406" x2="675" y2="406"></line><line x1="540" y1="432" x2="675" y2="432"></line><line x1="540" y1="458" x2="622.5" y2="458"></line><line x1="540" y1="484" x2="675" y2="484"></line><line x1="540" y1="510" x2="675" y2="510"></line><line x1="540" y1="536" x2="675" y2="536"></line></g>
+<path d="M500 220 V470 l-16 -22 l16 9 l16 -9 Z" fill="#b08840" stroke="#8a6a30" stroke-width="1.5"></path>
+</g>
+<rect width="1000" height="720" fill="url(#vg)"></rect>
+<rect width="1000" height="720" filter="url(#gr)" opacity="0.045"></rect>
+<rect x="26" y="26" width="948" height="668" fill="none" stroke="#8a6a30" stroke-opacity="0.55" stroke-width="1.5"></rect>
+<rect x="34" y="34" width="932" height="652" fill="none" stroke="#8a6a30" stroke-opacity="0.28" stroke-width="1"></rect>
+</svg>

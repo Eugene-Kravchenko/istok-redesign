@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Исток — родословное бюро. Найдём ваших предков, сохраним память рода</title>
+<meta name="description" content="Родословное бюро «Исток»: архивный поиск, родословное древо, книга-летопись. Честные цены, бесплатная оценка перспектив и личный кабинет, где виден каждый шаг исследования.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.2">
+</head>
+<body>
+
+<!-- ============================= HEADER ============================= -->
+<header class="header" data-screen-label="Шапка">
+  <div class="wrap header__bar">
+    <a href="#top" class="brand" aria-label="Исток — на главную">
+      <span class="brand__name">Исток<small>Родословное бюро</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Главное меню">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как работаем</a>
+      <a href="#portfolio">Примеры</a>
+      <a href="kabinet.html">Личный кабинет</a>
+      <a href="o-byuro.html">О бюро</a>
+      <a href="kontakty.html">Контакты</a>
+    </nav>
+
+    <div class="header__actions">
+      <a href="tel:+79220089761" class="header__phone">+7 922 008-97-61<small>Пн–Сб, 10:00–20:00</small></a>
+      <a href="#quiz" class="btn btn--primary">Узнать о своём роде</a>
+    </div>
+
+    <a href="#quiz" class="btn btn--primary header__cta-sm">Оценить род</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer">
+  <div class="drawer__scrim"></div>
+  <nav class="drawer__panel" aria-label="Мобильное меню">
+    <a href="#services">Услуги</a>
+    <a href="#process">Как работаем</a>
+    <a href="#portfolio">Примеры</a>
+    <a href="kabinet.html">Личный кабинет</a>
+    <a href="o-byuro.html">О бюро</a>
+    <a href="kontakty.html">Контакты</a>
+    <a href="#quiz" class="btn btn--primary btn--block">Узнать о своём роде</a>
+    <div class="drawer__phone"><a href="tel:+79220089761">+7 922 008-97-61</a><br><span style="font-weight:500;color:var(--text-soft);font-size:13px">Пн–Сб, 10:00–20:00</span></div>
+  </nav>
+</div>
+
+<span id="top"></span>
+
+<!-- ============================= HERO — «обложка дела» ============================= -->
+<section class="hero" data-screen-label="Hero" data-hero-mode="cover">
+  <div class="hero__crest" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <div class="hero__file" data-reveal>Дело рода · фонд · опись · хранится бережно</div>
+      <h1 class="display" data-reveal data-reveal-delay="1">У каждой семьи есть<br>история. <span class="ink-italic">Найдём вашу.</span></h1>
+      <p class="lead hero__promise" data-reveal data-reveal-delay="2">Находим предков в государственных архивах и сохраняем память рода для детей и внуков. Честно покажем перспективы поиска <b>до</b> оплаты и каждый шаг исследования — онлайн.</p>
+
+      <div class="hero__cta" data-reveal data-reveal-delay="3">
+        <a href="#quiz" class="btn btn--gold btn--lg">Бесплатно оценить перспективы <span class="ar">→</span></a>
+        <a href="#portfolio" class="btn btn--ghost btn--lg">Посмотреть примеры работ</a>
+      </div>
+
+      <div class="hero__free" data-reveal data-reveal-delay="3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#cdab68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#cdab68" stroke-width="1.5"/></svg>
+        Оценка перспектив поиска — бесплатно и без обязательств
+      </div>
+
+      <div class="hero__stats stats" data-reveal data-reveal-delay="4">
+        <div class="stat"><div class="num">1615</div><div class="lbl">год — самая ранняя запись в одном из наших родов</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">исследователей в команде</div></div>
+        <div class="stat"><div class="num">90<span class="plus">+</span></div><div class="lbl">семейных проектов с 2023 года</div></div>
+      </div>
+    </div>
+
+    <div class="hero__fan" data-reveal data-reveal-delay="1">
+      <svg id="heroFan" class="fan" viewBox="-330 -330 660 660" role="img" aria-label="Веерное родословное древо: в центре вы, вокруг семь поколений предков — 254 человека; прямая линия уходит к 1615 году"></svg>
+      <div class="fan__legend">
+        <div class="fan__count"><b id="fanCount">0</b>из 254 предков найдено</div>
+        <div class="fan__keys"><span><i class="k-found"></i>найден в архивах</span><span><i class="k-blank"></i>белое пятно</span><span><i class="k-line"></i>прямая линия до 1615 г.</span></div>
+        <p class="fan__hint">Пример исследования на семь поколений. Наведите на любого предка — покажем, где его ищут.</p>
+      </div>
+      <div class="hero__seal">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#b08840" stroke-width="1.3"/><path d="M20 11v18M14 16l6-5 6 5" stroke="#1f3a2e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>Договор и NDA</b><span>Работаем официально, ваши семейные данные под защитой</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PAIN / DESIRE ============================= -->
+<section class="section section--paper2" data-screen-label="Боль/желание">
+  <div class="wrap">
+    <div class="desire__inner" data-reveal>
+      <div class="eyebrow eyebrow--center">Зачем это вам</div>
+      <h2 class="h-xl" style="margin-top:18px">Хотите узнать, кем были ваши предки — <span class="ink-italic">пока есть у кого спросить?</span></h2>
+    </div>
+    <div class="desire-cards">
+      <div class="card desire-card" data-reveal data-reveal-delay="1">
+        <svg class="ic" viewBox="0 0 48 48" fill="none"><path d="M24 6C15 6 8 12 8 21c0 8 7 13 12 16 1.5 1 3 2 4 5 1-3 2.5-4 4-5 5-3 12-8 12-16 0-9-7-15-16-15z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 18v9M19 22h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Найти корни</h3>
+        <p>Узнать имена, лица и судьбы предков на 5–9 поколений вглубь — кем они были, где жили, что пережили.</p>
+      </div>
+      <div class="card desire-card" data-reveal data-reveal-delay="2">
+        <svg class="ic" viewBox="0 0 48 48" fill="none"><rect x="9" y="8" width="30" height="32" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M16 17h16M16 24h16M16 31h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Успеть записать старших</h3>
+        <p>Пока живы бабушки и дедушки — собрать их воспоминания и подкрепить документами из архивов. Потом будет поздно.</p>
+      </div>
+      <div class="card desire-card" data-reveal data-reveal-delay="3">
+        <svg class="ic" viewBox="0 0 48 48" fill="none"><path d="M12 10h20l4 4v24H12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M32 10v4h4M18 24h12M18 30h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Оставить летопись детям</h3>
+        <p>Передать роду не вещи, а память: родословное древо и книгу, которую будут хранить и продолжать ваши потомки.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= БЫЛО → СТАЛО (v4.2) ============================= -->
+<section class="section rd" id="read" data-screen-label="Было → стало">
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <div class="eyebrow eyebrow--center">Было → стало</div>
+      <h2 class="h-xl">Читаем то, что&nbsp;не&nbsp;прочесть</h2>
+      <p class="lead">Писари торопились, чернила выцвели, половина букв давно ушла из алфавита. Потяните ползунок: слева подлинник, справа наша расшифровка строка в строку. А рядом — что этот лист рассказал о семье.</p>
+    </div>
+
+    <div class="rd__tabs" role="tablist" aria-label="Документы для сравнения" data-reveal>
+      <button class="rd__tab" type="button" role="tab" id="rdTab1" aria-controls="rdDoc1" aria-selected="true"><b>Перепись 1897 года</b><small>вся семья на одном листе</small></button>
+      <button class="rd__tab" type="button" role="tab" id="rdTab2" aria-controls="rdDoc2" aria-selected="false" tabindex="-1"><b>Челобитная 1699 года</b><small>скоропись XVII века</small></button>
+    </div>
+
+    <!-- Документ 1: переписной лист 1897 года (левая страница, графы 1–8). Сетка .cz повторяет линии таблицы на скане. -->
+    <div class="rd__doc" id="rdDoc1" role="tabpanel" aria-labelledby="rdTab1">
+      <div class="rd__stage" data-reveal>
+        <div class="rd__caps" aria-hidden="true"><span class="rd__tag rd__tag--l">Подлинник · 1897</span><span class="rd__tag rd__tag--r">Расшифровка «Истока»</span></div>
+        <div class="rd__compare rd__compare--census">
+          <img class="rd__img" src="img/docs/perepis-1897.webp" width="1200" height="1628" loading="lazy" alt="Подлинник: переписной лист 1897 года, семья Казанцевых из 10 человек, записи от руки в печатной таблице">
+          <div class="rd__clip">
+            <div class="rd__paper">
+              <div class="cz" role="table" aria-label="Расшифровка переписного листа 1897 года">
+                <div class="cz__r cz__h" role="row"><span role="columnheader"><i>1</i>Фамилия, имя, отчество</span><span role="columnheader"><i>2</i>Пол</span><span role="columnheader"><i>3</i>Кем приходится главе семьи</span><span role="columnheader"><i>4</i>Лет</span><span role="columnheader"><i>5</i>Брак</span><span role="columnheader"><i>6</i>Сословие</span><span role="columnheader"><i>7</i>Где родился</span><span role="columnheader"><i>8</i>Где приписан</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>1</i>Казанцев Афонасий Арефьев</span><span role="cell">м.</span><span role="cell">хозяин</span><span role="cell">43</span><span role="cell">ж.</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>2</i>Казанцева Василиса Петрова</span><span role="cell">ж.</span><span role="cell">жена</span><span role="cell">33</span><span role="cell">з.</span><span role="cell">крест. из госуд.</span><span role="cell" class="sm">Ишимского округа Уктузской вол.</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>3</i>Казанцев Иван Афонасьев</span><span role="cell">м.</span><span role="cell">сын</span><span role="cell">24</span><span role="cell">ж.</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>4</i>Казанцева Авдотия Еремеева</span><span role="cell">ж.</span><span role="cell">дочь<sup>*</sup></span><span role="cell">23</span><span role="cell">з.</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>5</i>Казанцев Семен Афонасьев</span><span role="cell">м.</span><span role="cell">сын</span><span role="cell">8</span><span role="cell">—</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>6</i>Казанцева Феодосия Афонасьева</span><span role="cell">ж.</span><span role="cell">дочь</span><span role="cell">12</span><span role="cell">д.</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>7</i>Казанцева Агриппия Афонасьева</span><span role="cell">ж.</span><span role="cell">дочь</span><span role="cell">11</span><span role="cell">д.</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>8</i>Казанцева Авдотия Афонасьевна</span><span role="cell">ж.</span><span role="cell">дочь</span><span role="cell">2</span><span role="cell">—</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>9</i>Казанцева Степанида Иванова, вдова с&nbsp;1879&nbsp;г.</span><span role="cell">ж.</span><span role="cell">сноха</span><span role="cell">50</span><span role="cell">вд.</span><span role="cell">крест. из госуд.</span><span role="cell" class="sm">Ишимского округа Ильинской вол.</span><span role="cell">здесь</span></div>
+                <div class="cz__r cz__b" role="row"><span role="cell"><i>10</i>Казанцев Михаил Федоров</span><span role="cell">м.</span><span role="cell">племянник, сын №&nbsp;9</span><span role="cell">19</span><span role="cell">ж.</span><span role="cell">крест. из госуд.</span><span role="cell">здесь</span><span role="cell">здесь</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="rd__handle" role="slider" tabindex="0" aria-label="Сдвиньте, чтобы сравнить подлинник и расшифровку" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+        </div>
+        <p class="rd__legend"><sup>*</sup>&nbsp;Так записал переписчик. Авдотья Еремеевна — жена Ивана (№&nbsp;3): отчество у&nbsp;неё другое, она замужем и&nbsp;живёт с&nbsp;ним в&nbsp;городе.</p>
+      </div>
+      <aside class="rd__result" data-reveal data-reveal-delay="1" aria-label="Что дал переписной лист">
+        <div class="eyebrow">Что дал один лист</div>
+        <h3 class="rd__rtitle">Три поколения Казанцевых и&nbsp;две новые ниточки поиска</h3>
+        <div class="rd__facts"><div><b>10</b><span>человек в&nbsp;одной семье</span></div><div><b>3</b><span>поколения</span></div><div><b>2</b><span>волости для поиска</span></div></div>
+        <ol class="rd__gens">
+          <li><span class="rd__gen">I</span><div><b>Арефий Казанцев</b><p>В переписи его нет, но он виден по отчеству сыновей. Это уже шаг в первую половину XIX века.</p></div></li>
+          <li><span class="rd__gen">II</span><div><b>Афонасий Арефьевич, 43&nbsp;года</b><p>Хозяин двора, земледелец. Его брат Фёдор умер в&nbsp;1879 году: вдова Степанида и&nbsp;сын Михаил живут в&nbsp;доме Афонасия.</p></div></li>
+          <li><span class="rd__gen">III</span><div><b>Пятеро детей и&nbsp;племянник</b><p>Старший, Иван, — ратник ополчения 1-го разряда, с&nbsp;женой Авдотьей живёт в&nbsp;городе. Дома Феодосия, Агриппия, Семён, маленькая Авдотья и&nbsp;19-летний Михаил.</p></div></li>
+        </ol>
+        <div class="rd__next"><b>Куда дальше</b><p>Жена Василиса — из&nbsp;Уктузской волости, Степанида — из&nbsp;Ильинской. Метрические книги этих волостей откроют новые роды по&nbsp;женским линиям.</p></div>
+      </aside>
+    </div>
+
+    <!-- Документ 2: отписка по челобитью Шмурыгиных, 1699 год (начало первого листа, над водяным знаком архива).
+         Расшифровка — из отчёта бюро; --y = высота строки на скане в процентах. -->
+    <div class="rd__doc rd__doc--chel" id="rdDoc2" role="tabpanel" aria-labelledby="rdTab2" hidden>
+      <div class="rd__stage" data-reveal>
+        <div class="rd__caps" aria-hidden="true"><span class="rd__tag rd__tag--l">Подлинник · 1699</span><span class="rd__tag rd__tag--r">Расшифровка «Истока»</span></div>
+        <div class="rd__compare rd__compare--chel">
+          <img class="rd__img" src="img/docs/chelobitnaya-1699.webp" width="1000" height="1044" loading="lazy" alt="Подлинник: начало отписки 1699 года по челобитью Шмурыгиных, скоропись XVII века на столбце">
+          <div class="rd__clip">
+            <div class="rd__paper">
+              <ol class="ch" aria-label="Расшифровка, строка в строку">
+                <li style="--y:14.7%">Господинам князю Михайлу Яковлевичю князю Пе-</li>
+                <li style="--y:23.2%">тру Михайловичю Тит Раевской челом</li>
+                <li style="--y:30.5%">бьет. В нынешнем 206-м <span class="ed">(1698)</span> году апреля</li>
+                <li style="--y:37.8%">в 7 день по вашей господа отписке велено</li>
+                <li style="--y:45.3%">на Тюмени в приказной избе против</li>
+                <li style="--y:53.7%">челобитья Тюменских казачьих детей</li>
+                <li style="--y:62.5%">Митки да Ларки да Ивашка <mark>Шмуры-</mark></li>
+                <li style="--y:68.9%"><mark>гиных</mark> с племянники из окладных имя-</li>
+                <li style="--y:75.7%">нных книг выписать и спра-</li>
+                <li style="--y:82.0%">витца подлинно — дед их Федка</li>
+                <li style="--y:88.4%">Шмурыгин на Тюмени в стрельцах</li>
+                <li style="--y:94.6%">служил ли, и дядя их родной Антипка…</li>
+              </ol>
+            </div>
+          </div>
+          <div class="rd__handle" role="slider" tabindex="0" aria-label="Сдвиньте, чтобы сравнить подлинник и расшифровку" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+        </div>
+        <p class="rd__legend">Начало документа. Орфография XVII века сохранена, серым — наши пояснения.</p>
+      </div>
+      <aside class="rd__result" data-reveal data-reveal-delay="1" aria-label="Что дала челобитная">
+        <div class="eyebrow">Что дал один лист</div>
+        <h3 class="rd__rtitle">Три поколения рода и&nbsp;место, откуда он&nbsp;пришёл</h3>
+        <div class="rd__facts"><div><b>1699</b><span>год документа</span></div><div><b>3</b><span>поколения</span></div><div><b class="w">Холмогоры</b><span>откуда пришёл род</span></div></div>
+        <ol class="rd__gens">
+          <li><span class="rd__gen">I</span><div><b>Федка Шмурыгин</b><p>Стрелец. Пришёл в&nbsp;Тюмень с&nbsp;холмогорскими стрельцами — с&nbsp;Русского Севера, из-под Архангельска.</p></div></li>
+          <li><span class="rd__gen">II</span><div><b>Ивашко Федоров сын и&nbsp;его брат Антипка</b><p>Ивашко записан крестьянином Тюменского Спасо-Преображенского монастыря в&nbsp;переписных книгах 1668 и&nbsp;1682 годов. Антипку взяли из&nbsp;Тюмени в&nbsp;Тобольск, в&nbsp;солдатский строй.</p></div></li>
+          <li><span class="rd__gen">III</span><div><b>Митка, Ларка и&nbsp;Ивашко</b><p>Тюменские казачьи дети. В&nbsp;1698 году они подали челобитную, и&nbsp;воеводы велели проверить по&nbsp;старым книгам, служил&nbsp;ли их дед стрельцом. Двоюродный брат Ивашко Яковлев — стрелец.</p></div></li>
+        </ol>
+        <div class="rd__next"><b>В отчёте к документу</b><p>Полная расшифровка двух листов и&nbsp;справки: кто такие воеводы Черкасские и&nbsp;Тит Раевский, что стало с&nbsp;монастырём, почему в&nbsp;1635 году в&nbsp;Тюмень перевели 500 стрельцов из&nbsp;Холмогор.</p></div>
+        <p class="rd__src">Государственный архив Тюменской области, ф.&nbsp;И-47, оп.&nbsp;1, д.&nbsp;27</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PROCESS ============================= -->
+<section class="section process" id="process" data-screen-label="Как работаем">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Как мы работаем</div>
+      <h2 class="h-xl">Понятный путь — от первого вопроса<br>до книги, которую держишь в руках</h2>
+      <p class="lead">Шесть спокойных этапов. Вы заранее знаете, что происходит на каждом, и видите ход работы в личном кабинете.</p>
+    </div>
+
+    <div class="process-track">
+      <article class="step" data-reveal>
+        <div class="step__num">этап</div>
+        <svg class="step__ic" viewBox="0 0 34 34" fill="none"><path d="M6 27c0-5 4.5-8 11-8s11 3 11 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="17" cy="11" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <h3>Заявка и бесплатная оценка</h3>
+        <p>Вы рассказываете, что знаете о роде. Мы оцениваем перспективы поиска и присылаем честный план — бесплатно.</p>
+        <div class="free-tag">→ БЕЗ ОПЛАТЫ И ОБЯЗАТЕЛЬСТВ</div>
+      </article>
+      <article class="step" data-reveal data-reveal-delay="1">
+        <div class="step__num">этап</div>
+        <svg class="step__ic" viewBox="0 0 34 34" fill="none"><circle cx="15" cy="15" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M21 21l7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Анализ исходных данных</h3>
+        <p>Изучаем ваши документы, фотографии и рассказы. Определяем географию поиска и нужные архивы.</p>
+      </article>
+      <article class="step" data-reveal data-reveal-delay="2">
+        <div class="step__num">этап</div>
+        <svg class="step__ic" viewBox="0 0 34 34" fill="none"><path d="M7 9h20v18H7z" stroke="currentColor" stroke-width="1.5"/><path d="M7 9l-2 18h24M13 14h8M13 19h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Архивные изыскания</h3>
+        <p>Работаем с метрическими книгами, ревизскими сказками, исповедными ведомостями в госархивах по всей стране.</p>
+      </article>
+      <article class="step" data-reveal data-reveal-delay="3">
+        <div class="step__num">этап</div>
+        <svg class="step__ic" viewBox="0 0 34 34" fill="none"><path d="M9 6h12l5 5v17H9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M21 6v5h5" stroke="currentColor" stroke-width="1.5"/><path d="M13 17c2-1.5 6-1.5 8 0M13 21c2-1.5 6-1.5 8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3>Расшифровка документов</h3>
+        <p>Читаем дореволюционную скоропись и старые почерки, переводим находки на понятный современный язык.</p>
+      </article>
+      <article class="step" data-reveal data-reveal-delay="4">
+        <div class="step__num">этап</div>
+        <svg class="step__ic" viewBox="0 0 34 34" fill="none"><path d="M17 5v8M11 11c0-2 2.5-3.5 6-3M23 11c0-2-2.5-3.5-6-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="17" cy="22" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+        <h3>Родословная и отчёт</h3>
+        <p>Выстраиваем дерево, оформляем исследовательский отчёт со ссылками на источники и копиями документов.</p>
+      </article>
+      <article class="step" data-reveal data-reveal-delay="5">
+        <div class="step__num">этап</div>
+        <svg class="step__ic" viewBox="0 0 34 34" fill="none"><path d="M6 8h16v20H6z" stroke="currentColor" stroke-width="1.5"/><path d="M22 11h6v17H10" stroke="currentColor" stroke-width="1.5"/><path d="M11 14h6M11 19h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3>Передача и сопровождение</h3>
+        <p>Вручаем книгу-летопись и материалы, объясняем находки и остаёмся на связи, если захотите продолжить поиск.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CABINET (отстройка) ============================= -->
+<section class="section section--green" id="cabinet" data-screen-label="Личный кабинет">
+  <div class="wrap cabinet__grid">
+    <div data-reveal>
+      <div class="eyebrow">Прозрачность</div>
+      <h2 class="h-xl" style="margin-top:18px">Вы видите каждый шаг исследования</h2>
+      <p class="lead" style="color:#cdc3ad;margin-top:18px">В личном кабинете виден текущий этап, найденные документы по мере поступления и переписка с вашим исследователем. Никакого «чёрного ящика».</p>
+
+      <div class="cabinet__vs">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="#cdc3ad" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Обычно в генеалогии — <b>долгое молчание</b> и отчёт только в самом конце.</span>
+      </div>
+
+      <div class="cabinet__feats">
+        <div class="cabinet__feat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div><b>Этап в реальном времени</b><span>Понимаете, на какой стадии работа и что будет дальше.</span></div>
+        </div>
+        <div class="cabinet__feat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 4h7l4 4v12H7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 4v4h4" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><b>Находки по мере поступления</b><span>Каждый найденный документ — сразу в кабинете, с расшифровкой.</span></div>
+        </div>
+        <div class="cabinet__feat">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div><b>Прямая связь с исследователем</b><span>Задаёте вопросы и делитесь воспоминаниями прямо в переписке.</span></div>
+        </div>
+      </div>
+
+      <a href="kabinet.html" class="btn btn--on-green mt-l">Заглянуть в кабинет <span class="ar">→</span></a>
+    </div>
+
+    <div data-reveal data-reveal-delay="2">
+      <div class="mock" aria-hidden="true">
+        <div class="mock__bar">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="mock__url">istok-bureau.ru/кабинет</span>
+        </div>
+        <div class="mock__body">
+          <aside class="mock__side">
+            <div class="logo"><svg width="20" height="20" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#b08840" stroke-width="1.4"/><path d="M20 9v22" stroke="#f4eee0" stroke-width="1.6"/></svg> Исток</div>
+            <nav class="mock__nav">
+              <a class="active"><span class="mi">◷</span>Ход исследования</a>
+              <a><span class="mi">▤</span>Документы <span style="margin-left:auto;font-size:11px;opacity:.7">12</span></a>
+              <a><span class="mi">⌘</span>Древо рода</a>
+              <a><span class="mi">✉</span>Сообщения <span style="margin-left:auto;font-size:11px;opacity:.7">2</span></a>
+              <a><span class="mi">▦</span>Договор и оплата</a>
+            </nav>
+          </aside>
+          <div class="mock__main">
+            <div class="mock__h">
+              <div><h4>Род Соколовых</h4><div class="sub">Пакет «Род» · ваш исследователь</div></div>
+              <div class="mock__progress">Этап 3 из 6</div>
+            </div>
+            <div class="mock__steps">
+              <span class="s done"></span><span class="s done"></span><span class="s now"></span><span class="s"></span><span class="s"></span><span class="s"></span>
+            </div>
+            <div class="mock__docs">
+              <div class="mock__doc">
+                <svg class="fi" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.4"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="1.4"/></svg>
+                <div><b>Метрическая книга, 1887 г.</b><span>с. Никольское · запись о рождении</span></div>
+                <span class="tag">Новое</span>
+              </div>
+              <div class="mock__doc">
+                <svg class="fi" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" stroke="currentColor" stroke-width="1.4"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="1.4"/></svg>
+                <div><b>Ревизская сказка, 1858 г.</b><span>расшифровка готова</span></div>
+                <span class="tag">Готово</span>
+              </div>
+            </div>
+            <div class="mock__chat">
+              <div class="av">АЛ</div>
+              <div class="msg"><b>Исследователь «Истока»</b><p>Нашла прадеда Ивана в метрике 1887 года! Уточните, помните ли вы отчество его жены?</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PRICING ============================= -->
+<section class="section" id="pricing" data-screen-label="Пакеты и цены">
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <div class="eyebrow eyebrow--center">Пакеты и цены</div>
+      <h2 class="h-xl">Прозрачно. Без скрытых смет</h2>
+      <p class="lead">Понятный состав, срок и вилка стоимости. Точную цену называем после бесплатной оценки — когда видно реальный объём работы.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="card plan" data-reveal>
+        <div class="plan__name"><h3>Первый шаг</h3><span class="plan__for">для старта</span></div>
+        <div class="plan__price"><span class="from">от</span><br><b><span class="cur">₽</span>35 000</b></div>
+        <div class="plan__term">Срок: 3–4 недели</div>
+        <ul class="plan__list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Поиск по одной фамильной линии</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>2–3 поколения вглубь</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Копии найденных документов</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Доступ в личный кабинет</li>
+        </ul>
+        <div class="plan__out">На выходе: краткий отчёт и схема линии в PDF.</div>
+        <a href="#quiz" class="btn btn--ghost btn--block">Выбрать пакет</a>
+      </article>
+
+      <article class="card plan" data-reveal data-reveal-delay="1">
+        <div class="plan__name"><h3>Линия</h3><span class="plan__for">одна фамилия вглубь</span></div>
+        <div class="plan__price"><span class="from">от</span><br><b><span class="cur">₽</span>70 000</b></div>
+        <div class="plan__term">Срок: 2–3 месяца</div>
+        <div class="plan__split">можно частями по этапам</div>
+        <ul class="plan__list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Одна фамильная линия вглубь</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>4–6 поколений, до XIX века</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Расшифровка найденных документов</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Доступ в личный кабинет</li>
+        </ul>
+        <div class="plan__out">На выходе: отчёт со ссылками на архивы и схема линии. Можно расширить до «Рода».</div>
+        <a href="#quiz" class="btn btn--ghost btn--block">Выбрать пакет</a>
+      </article>
+
+      <article class="card plan plan--feature" data-reveal data-reveal-delay="2">
+        <span class="plan__tag">Выбирают чаще</span>
+        <div class="plan__name"><h3>Род</h3><span class="plan__for">оптимально</span></div>
+        <div class="plan__price"><span class="from">от</span><br><b><span class="cur">₽</span>120 000</b></div>
+        <div class="plan__term">Срок: 3–6 месяцев</div>
+        <div class="plan__split">можно частями по этапам</div>
+        <ul class="plan__list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Несколько фамильных линий</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>5–7 поколений, до XVIII–XIX вв.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Оформленное родословное древо</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Подробный отчёт с источниками</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Расшифровка ключевых документов</li>
+        </ul>
+        <div class="plan__out">На выходе: древо, отчёт и архив документов. Книгу можно добавить.</div>
+        <a href="#quiz" class="btn btn--on-green btn--block">Выбрать пакет</a>
+      </article>
+
+      <article class="card plan" data-reveal data-reveal-delay="3">
+        <div class="plan__name"><h3>Летопись</h3><span class="plan__for">наследие рода</span></div>
+        <div class="plan__price"><span class="from">от</span><br><b><span class="cur">₽</span>290 000</b></div>
+        <div class="plan__term">Срок: 6–12 месяцев</div>
+        <div class="plan__split">можно частями по этапам</div>
+        <ul class="plan__list">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Глубокое исследование всех линий</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Восстановление судеб и биографий</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Печатная книга-летопись в переплёте</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Большое настенное древо</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Личное сопровождение и консультации</li>
+        </ul>
+        <div class="plan__out">На выходе: книга, древо, цифровой архив рода.</div>
+        <a href="#quiz" class="btn btn--ghost btn--block">Выбрать пакет</a>
+      </article>
+    </div>
+
+    <div class="pricing-note" data-reveal>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span><b>Бесплатная оценка перспектив до оплаты.</b> Сначала честно скажем, что реально найти по вашим данным — и только потом обсуждаем стоимость.</span>
+    </div>
+    <p class="pricing-sub">Платите частями — по мере того, как идёт работа. Личный кабинет входит в любой пакет бесплатно. Цена зависит от сохранности архивов и объёма поиска — финальную смету фиксируем в договоре.</p>
+    <p class="pricing-sub pricing-pay"><b>Оплата из любой страны:</b> в&nbsp;рублях, тенге или евро.</p>
+  </div>
+</section>
+
+<!-- ============================= ПОДАРОК (v4.4) ============================= -->
+<section class="section gift" id="gift" data-screen-label="Подарок">
+  <div class="wrap gift__grid">
+    <div class="gift__card" data-reveal aria-hidden="true">
+      <div class="gift__cert">
+        <div class="gift__brand">Исток<small>родословное бюро</small></div>
+        <div class="gift__kicker">Подарочный сертификат</div>
+        <div class="gift__title">История вашего рода</div>
+        <div class="gift__orn"><span></span>◆<span></span></div>
+        <div class="gift__for">для <i>самых близких</i></div>
+        <div class="gift__meta"><span>Пакет «Линия»</span><span>№&nbsp;0001</span></div>
+      </div>
+      <div class="gift__seal">И</div>
+    </div>
+    <div class="gift__text" data-reveal data-reveal-delay="1">
+      <div class="eyebrow">Подарок</div>
+      <h2 class="h-xl">Родословная в&nbsp;подарок</h2>
+      <p class="lead">Для родителей, бабушек и&nbsp;дедушек — к&nbsp;Новому году, юбилею или годовщине свадьбы. Такой подарок не&nbsp;уберут на&nbsp;полку: его читают всей семьёй и&nbsp;передают детям.</p>
+      <p class="gift__abroad">Живёте в&nbsp;другой стране? Подарите родителям в&nbsp;Россию: оплатите в&nbsp;евро или через Kaspi, а&nbsp;мы свяжемся с&nbsp;ними и&nbsp;начнём поиск.</p>
+      <ol class="gift__steps">
+        <li><b>Выбираете пакет</b><span>Любой, от&nbsp;«Первого шага» за&nbsp;35&nbsp;000&nbsp;₽. Оплата частями — как у&nbsp;обычного заказа.</span></li>
+        <li><b>Получаете именной сертификат</b><span>В тот же день: PDF для печати или открытка, которую можно вручить лично.</span></li>
+        <li><b>Близкий человек начинает, когда удобно</b><span>Сертификат действует 12&nbsp;месяцев. Мы сами свяжемся и&nbsp;бережно расспросим о&nbsp;семье.</span></li>
+      </ol>
+      <div class="gift__cta">
+        <a href="https://t.me/+79220089761" class="btn btn--primary btn--lg" target="_blank" rel="noopener">Подарить родословную</a>
+        <a href="#quiz" class="btn btn--ghost btn--lg">Подобрать пакет</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SERVICES ============================= -->
+<section class="section section--paper2" id="services" data-screen-label="Услуги">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Услуги</div>
+      <h2 class="h-xl">Чем мы можем быть полезны вашему роду</h2>
+    </div>
+
+    <div class="services-grid">
+      <article class="service" data-reveal>
+        <svg class="service__ic" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="14" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M12 38c0-7 5.5-11 12-11s12 4 12 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M24 20v7" stroke="currentColor" stroke-width="1.4"/></svg>
+        <h3>Родословное исследование</h3>
+        <p>Полное изучение происхождения семьи по архивным источникам — основа всех наших работ.</p>
+        <a href="usluga.html" class="textlink">Подробнее <span class="ar">→</span></a>
+      </article>
+      <article class="service" data-reveal data-reveal-delay="1">
+        <svg class="service__ic" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="10" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="26" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="35" cy="26" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="40" r="3.4" stroke="currentColor" stroke-width="1.5"/><circle cx="35" cy="40" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M24 14v6m0 0H13v2m11-2h11v2M13 30v6M35 30v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Генеалогическое древо</h3>
+        <p>Наглядное оформленное древо рода — в цифровом виде и большим форматом для печати на стену.</p>
+        <a href="usluga.html" class="textlink">Подробнее <span class="ar">→</span></a>
+      </article>
+      <article class="service" data-reveal data-reveal-delay="2">
+        <svg class="service__ic" viewBox="0 0 48 48" fill="none"><rect x="10" y="9" width="22" height="30" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M32 14h6v30H16M16 17h10M16 23h10M16 29h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Архивный поиск</h3>
+        <p>Целевой поиск конкретных документов в государственных и ведомственных архивах России и зарубежья.</p>
+        <a href="usluga.html" class="textlink">Подробнее <span class="ar">→</span></a>
+      </article>
+      <article class="service" data-reveal>
+        <svg class="service__ic" viewBox="0 0 48 48" fill="none"><path d="M12 8h17l7 7v25H12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M29 8v7h7" stroke="currentColor" stroke-width="1.6"/><path d="M17 23c3-2 8-2 11 0M17 29c3-2 8-2 11 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3>Расшифровка документов</h3>
+        <p>Чтение дореволюционной скорописи и старых почерков, перевод на современный понятный язык.</p>
+        <a href="usluga.html" class="textlink">Подробнее <span class="ar">→</span></a>
+      </article>
+      <article class="service" data-reveal data-reveal-delay="1">
+        <svg class="service__ic" viewBox="0 0 48 48" fill="none"><path d="M24 6l3.5 7 7.5 1-5.5 5.3 1.3 7.7L24 30l-6.8 4 1.3-7.7L13 21l7.5-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 38h16M19 43h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Восстановление судьбы</h3>
+        <p>Поиск участников войн, репрессированных и пропавших родственников по специализированным фондам.</p>
+        <a href="usluga.html" class="textlink">Подробнее <span class="ar">→</span></a>
+      </article>
+      <article class="service" data-reveal data-reveal-delay="2">
+        <svg class="service__ic" viewBox="0 0 48 48" fill="none"><path d="M11 10h18v28H11z" stroke="currentColor" stroke-width="1.6"/><path d="M29 14h8v24H15" stroke="currentColor" stroke-width="1.6"/><path d="M16 18h8M16 24h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <h3>Книга-летопись</h3>
+        <p>Авторская вёрстка и печать родовой книги в переплёте — с древом, биографиями и документами.</p>
+        <a href="usluga.html" class="textlink">Подробнее <span class="ar">→</span></a>
+      </article>
+      <article class="service" data-reveal data-reveal-delay="3">
+        <svg class="service__ic" viewBox="0 0 48 48" fill="none"><rect x="9" y="16" width="30" height="22" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 23h30M24 16v22" stroke="currentColor" stroke-width="1.5"/><path d="M24 16c-4-7-12-5-12 0zM24 16c4-7 12-5 12 0z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <h3>Подарочный сертификат</h3>
+        <p>Исследование рода как подарок на юбилей, свадьбу или рождение ребёнка — с красивым оформлением.</p>
+        <a href="usluga.html" class="textlink">Подробнее <span class="ar">→</span></a>
+      </article>
+      <article class="service service--cta" data-reveal data-reveal-delay="3">
+        <h3 class="h-md">Не знаете, с чего начать?</h3>
+        <p style="margin-top:10px">Пройдите короткий опрос — подскажем подходящую услугу и бесплатно оценим перспективы.</p>
+        <a href="#quiz" class="btn btn--primary" style="align-self:flex-start">Подобрать услугу <span class="ar">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PORTFOLIO ============================= -->
+<section class="section" id="portfolio" data-screen-label="Примеры работ">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Примеры работ</div>
+      <h2 class="h-xl">Что мы находим в архивах</h2>
+      <p class="lead">Подлинные документы из наших исследований — от скорописи XVII века до записей ЗАГС. Нажмите на карточку, чтобы рассмотреть.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="gtile t-wide" data-lb data-slot="drevo" data-cat="Родословное древо" data-title="Древо рода: 1615 — 1974" data-desc="Реальный проект бюро: девять поколений по двум родам, гербы губернии и уезда. Имена размыты — мы работаем по соглашению о конфиденциальности.">
+        <image-slot id="g-drevo" src="img/docs/drevo-nda.webp" shape="rect" placeholder="Древо рода: 1615 — 1974"></image-slot>
+        <div class="gtile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="gtile__cap"><b>Древо рода · 1615 — 1974</b><span>Имена скрыты — работаем по NDA</span></div>
+      </div>
+      <div class="gtile t-tall" data-lb data-slot="rospisanie" data-cat="Подлинный документ" data-title="Росписание родства, XVIII век" data-desc="Так родство записывали два с половиной века назад: имена в кружках, связи подписаны словами «родила» и «поняли». Находим такие документы и переводим их в понятное древо.">
+        <image-slot id="g-rospisanie" src="img/docs/rospisanie-rodstva.webp" shape="rect" placeholder="Росписание родства, XVIII век"></image-slot>
+        <div class="gtile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="gtile__cap"><b>Росписание родства</b><span>XVIII век · подлинник</span></div>
+      </div>
+      <div class="gtile t-sm" data-lb data-slot="piscovaya" data-cat="Скоропись" data-title="Перепись XVII века" data-desc="Скоропись XVII века: кто где живёт, сколько пашни и сенокоса. Читаем и такие почерки.">
+        <image-slot id="g-piscovaya" src="img/docs/piscovaya-xvii.webp" shape="rect" placeholder="Перепись XVII века"></image-slot>
+        <div class="gtile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="gtile__cap"><b>Перепись XVII века</b><span>Скоропись · читаем</span></div>
+      </div>
+      <div class="gtile t-sm" data-lb data-slot="revizskaya" data-cat="Ревизская сказка" data-title="Ревизская сказка, 1858" data-desc="Перепись податного населения по дворам: возраст, кто умер, кто отдан в рекруты. Один лист — сразу три поколения семьи.">
+        <image-slot id="g-revizskaya" src="img/docs/revizskaya-1858.webp" shape="rect" placeholder="Ревизская сказка, 1858"></image-slot>
+        <div class="gtile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="gtile__cap"><b>Ревизская сказка, 1858</b><span>Три поколения на одном листе</span></div>
+      </div>
+      <div class="gtile t-sq" data-lb data-slot="plan" data-cat="Земельные документы" data-title="План выселка с печатью" data-desc="Описание земельного участка с цветным чертежом и печатью волостного головы. Показывает, где именно жила семья.">
+        <image-slot id="g-plan" src="img/docs/plan-viselka.webp" shape="rect" placeholder="План выселка с печатью"></image-slot>
+        <div class="gtile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="gtile__cap"><b>План выселка, XIX век</b><span>С печатью волостного головы</span></div>
+      </div>
+      <div class="gtile t-sq" data-lb data-slot="gerb" data-cat="Геральдика" data-title="Герб рода «Лебедь»" data-desc="Рисунок шляхетского герба из документов 1830-х годов. Находим гербы родов и оформляем их для книги.">
+        <image-slot id="g-gerb" src="img/docs/gerb.webp" shape="rect" placeholder="Герб рода «Лебедь»"></image-slot>
+        <div class="gtile__view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="gtile__cap"><b>Герб «Лебедь»</b><span>Документы 1830-х</span></div>
+      </div>
+    </div>
+    <div class="center mt-l" data-reveal><a href="portfolio.html" class="btn btn--ghost btn--lg">Все примеры работ <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<!-- lightbox -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+  <button class="lightbox__close" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  <button class="lightbox__nav prev" aria-label="Предыдущая"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lightbox__nav next" aria-label="Следующая"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="lightbox__inner">
+    <div class="lightbox__img"><image-slot id="lb-view" fit="contain" shape="rect" placeholder="Изображение работы"></image-slot></div>
+    <div class="lightbox__meta">
+      <div class="eyebrow" data-lb-cat>Категория</div>
+      <h3 data-lb-title>Название работы</h3>
+      <p data-lb-desc>Описание</p>
+      <a href="#quiz" class="textlink">Хочу так же для своей семьи <span class="ar">→</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= LIVE CASE (v4) ============================= -->
+<section class="section section--green case" id="case" data-screen-label="Живой кейс">
+  <div class="wrap case__grid">
+    <div data-reveal>
+      <div class="eyebrow">Живой пример</div>
+      <h2 class="h-xl" style="margin-top:18px">Один род: 299 человек и&nbsp;350 лет истории</h2>
+      <p class="lead" style="color:#cdc3ad;margin-top:18px">Так выглядит готовый результат в личном кабинете. Древо можно листать, искать человека, открыть его карточку и переключаться между предками и потомками прямо в браузере.</p>
+      <div class="case__stats">
+        <div><b>299</b><span>человек в древе</span></div>
+        <div><b>113</b><span>семей</span></div>
+        <div><b>1655</b><span>самая ранняя запись</span></div>
+      </div>
+      <div class="case__cta">
+        <a href="#quiz" class="btn btn--ghost btn--lg case__ghost">Хочу такое для своей семьи</a>
+      </div>
+    </div>
+    <a class="case__preview" data-reveal data-reveal-delay="2">
+      <div class="case__bar"><span></span><span></span><span></span><em>Древо рода · 5 поколений из 11</em></div>
+      <svg viewBox="0 0 650 290" class="case__svg" role="img" aria-label="Схема: пять поколений рода от 2012 до 1655 года"><path d="M280.0 250 V233.0 H140.0 V216" class="cl"/><path d="M280.0 250 V233.0 H420.0 V216" class="cl"/><path d="M140.0 190 V173.0 H70.0 V156" class="cl"/><path d="M140.0 190 V173.0 H210.0 V156" class="cl"/><path d="M420.0 190 V173.0 H350.0 V156" class="cl"/><path d="M420.0 190 V173.0 H490.0 V156" class="cl"/><path d="M70.0 130 V113.0 H35.0 V96" class="cl"/><path d="M70.0 130 V113.0 H105.0 V96" class="cl"/><path d="M210.0 130 V113.0 H175.0 V96" class="cl"/><path d="M210.0 130 V113.0 H245.0 V96" class="cl"/><path d="M350.0 130 V113.0 H315.0 V96" class="cl"/><path d="M350.0 130 V113.0 H385.0 V96" class="cl"/><path d="M490.0 130 V113.0 H455.0 V96" class="cl"/><path d="M490.0 130 V113.0 H525.0 V96" class="cl"/><path d="M35.0 70 V55.0 H17.5 V40" class="cl"/><path d="M35.0 70 V55.0 H52.5 V40" class="cl"/><path d="M105.0 70 V55.0 H87.5 V40" class="cl"/><path d="M105.0 70 V55.0 H122.5 V40" class="cl"/><path d="M175.0 70 V55.0 H157.5 V40" class="cl"/><path d="M175.0 70 V55.0 H192.5 V40" class="cl"/><path d="M245.0 70 V55.0 H227.5 V40" class="cl"/><path d="M245.0 70 V55.0 H262.5 V40" class="cl"/><path d="M315.0 70 V55.0 H297.5 V40" class="cl"/><path d="M315.0 70 V55.0 H332.5 V40" class="cl"/><path d="M385.0 70 V55.0 H367.5 V40" class="cl"/><path d="M385.0 70 V55.0 H402.5 V40" class="cl"/><path d="M455.0 70 V55.0 H437.5 V40" class="cl"/><path d="M455.0 70 V55.0 H472.5 V40" class="cl"/><path d="M525.0 70 V55.0 H507.5 V40" class="cl"/><path d="M525.0 70 V55.0 H542.5 V40" class="cl"/><rect x="220.0" y="250" width="120" height="26" rx="4" class="cn me"/><rect x="80.0" y="190" width="120" height="26" rx="4" class="cn "/><rect x="360.0" y="190" width="120" height="26" rx="4" class="cn "/><rect x="10.0" y="130" width="120" height="26" rx="4" class="cn "/><rect x="150.0" y="130" width="120" height="26" rx="4" class="cn "/><rect x="290.0" y="130" width="120" height="26" rx="4" class="cn "/><rect x="430.0" y="130" width="120" height="26" rx="4" class="cn "/><rect x="4.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="74.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="144.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="214.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="284.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="354.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="424.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="494.0" y="70" width="62.0" height="26" rx="4" class="cn old"/><rect x="4.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="39.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="74.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="109.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="144.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="179.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="214.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="249.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="284.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="319.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="354.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="389.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="424.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="459.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="494.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><rect x="529.0" y="14" width="27.0" height="26" rx="4" class="cn old2"/><text x="574" y="268" class="ct">2012</text><text x="574" y="208" class="ct">XX век</text><text x="574" y="148" class="ct">XIX век</text><text x="574" y="88" class="ct">XVIII век</text><text x="574" y="32" class="ct">1655</text></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================= WHY ============================= -->
+<section class="section section--paper2" id="why" data-screen-label="Почему Исток">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Почему «Исток»</div>
+      <h2 class="h-xl">Спокойно. Честно. По-человечески</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why" data-reveal>
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><path d="M14 18l3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.5"/></svg>
+        <h3>Честная оценка перспектив</h3>
+        <p>Сразу скажем, что реально найти по вашим данным. Без оплаты, без ложных обещаний.</p>
+      </div>
+      <div class="why" data-reveal data-reveal-delay="1">
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><path d="M7 14h22M9 14v15h18V14M14 14V9h8v5M16 21h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Прозрачные цены</h3>
+        <p>Понятные пакеты и состав работ. Никаких скрытых смет и неожиданных доплат.</p>
+      </div>
+      <div class="why" data-reveal data-reveal-delay="2">
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><rect x="7" y="9" width="22" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 15h22M12 21h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Личный кабинет</h3>
+        <p>Видите ход работы и находки онлайн — не нужно ждать конца проекта.</p>
+      </div>
+      <div class="why" data-reveal data-reveal-delay="3">
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><path d="M9 12h18v16H9z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l-2 16h22M15 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Работа с госархивами</h3>
+        <p>Официальные запросы в федеральные и региональные архивы по всей стране.</p>
+      </div>
+      <div class="why" data-reveal>
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><path d="M10 8h12l5 5v15H10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 8v5h5M14 19l2.5 2.5L22 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Договор</h3>
+        <p>Все обязательства, сроки и результат закреплены официальным договором.</p>
+      </div>
+      <div class="why" data-reveal data-reveal-delay="1">
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><path d="M18 6l11 4v8c0 7-5 11-11 13-6-2-11-6-11-13v-8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 18l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Конфиденциальность и NDA</h3>
+        <p>Ваши семейные данные защищены. По желанию подписываем соглашение о неразглашении.</p>
+      </div>
+      <div class="why" data-reveal data-reveal-delay="2">
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.5"/><path d="M18 11v7l5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h3>Честный результат</h3>
+        <p>Даже при скудных данных покажем, что удалось найти, и честно — где архивы не сохранились.</p>
+      </div>
+      <div class="why" data-reveal data-reveal-delay="3">
+        <svg class="why__ic" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="13" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 30c0-6 4.5-9 10-9s10 3 10 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <h3>Живые люди</h3>
+        <p>С вами работает конкретный исследователь, а не безликая «служба поддержки».</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Блок отзывов (#reviews) убран 01.12.2026: там были примерные, а не настоящие отзывы.
+     Вернуть, когда будут реальные отзывы с Avito (лучше скриншоты). -->
+
+<!-- ============================= QUIZ ============================= -->
+<section class="section" id="quiz" data-screen-label="Квиз-заявка">
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <div class="eyebrow eyebrow--center">Бесплатная оценка</div>
+      <h2 class="h-xl">Расскажите о своём роде</h2>
+      <p class="lead">Пять лёгких шагов. В конце бесплатно оценим перспективы поиска и пришлём план — без обязательств.</p>
+    </div>
+
+    <div class="quiz" data-reveal>
+      <div class="quiz__shell">
+        <div class="quiz__top">
+          <div class="quiz__bar"><i></i></div>
+          <div class="quiz__meta"><span>Шаг <b data-step-now>1</b> из <b data-step-total>5</b></span><span>≈ 1 минута</span></div>
+        </div>
+        <div class="quiz__body">
+
+          <!-- 1 -->
+          <div class="quiz__step active" data-type="single">
+            <h3 class="quiz__q">Кого вы хотите найти?</h3>
+            <p class="quiz__hint">Выберите главную цель — это поможет подобрать направление поиска.</p>
+            <div class="quiz__opts cols-2">
+              <button class="quiz__opt"><span class="ck"></span>Предков по всему роду</button>
+              <button class="quiz__opt"><span class="ck"></span>Одну конкретную фамильную линию</button>
+              <button class="quiz__opt"><span class="ck"></span>Пропавшего / репрессированного родственника</button>
+              <button class="quiz__opt"><span class="ck"></span>Участника войны</button>
+              <button class="quiz__opt" style="grid-column:1/-1"><span class="ck"></span>Родословную в подарок (сертификат)</button>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="quiz__step" data-type="single">
+            <h3 class="quiz__q">Что вы уже знаете?</h3>
+            <p class="quiz__hint">Честно — даже минимума бывает достаточно для старта.</p>
+            <div class="quiz__opts">
+              <button class="quiz__opt"><span class="ck"></span>Только имена родителей / бабушек</button>
+              <button class="quiz__opt"><span class="ck"></span>Знаю несколько поколений и место</button>
+              <button class="quiz__opt"><span class="ck"></span>Есть документы и фотографии</button>
+              <button class="quiz__opt"><span class="ck"></span>Почти ничего — хочу начать с нуля</button>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="quiz__step" data-type="single">
+            <h3 class="quiz__q">Какой повод?</h3>
+            <p class="quiz__hint">Чтобы мы лучше поняли, что для вас важнее всего.</p>
+            <div class="quiz__opts cols-2">
+              <button class="quiz__opt"><span class="ck"></span>Личный интерес к роду</button>
+              <button class="quiz__opt"><span class="ck"></span>Подарок близким</button>
+              <button class="quiz__opt"><span class="ck"></span>Юбилей или семейное событие</button>
+              <button class="quiz__opt"><span class="ck"></span>Успеть записать старших</button>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="quiz__step" data-type="single">
+            <h3 class="quiz__q">Откуда родом предки?</h3>
+            <p class="quiz__hint">Примерный регион — точные места уточним позже.</p>
+            <div class="quiz__opts cols-2">
+              <button class="quiz__opt"><span class="ck"></span>Центральная Россия</button>
+              <button class="quiz__opt"><span class="ck"></span>Юг / Поволжье</button>
+              <button class="quiz__opt"><span class="ck"></span>Сибирь / Урал</button>
+              <button class="quiz__opt"><span class="ck"></span>Зарубежье / не знаю точно</button>
+            </div>
+          </div>
+
+          <!-- 5 contacts -->
+          <div class="quiz__step" data-type="form">
+            <h3 class="quiz__q">Куда прислать оценку?</h3>
+            <p class="quiz__hint">Свяжемся в течение рабочего дня. Никакого спама.</p>
+            <div class="quiz__field">
+              <div><label for="q-name">Как к вам обращаться</label><input id="q-name" type="text" placeholder="Имя" autocomplete="name"></div>
+              <div><label for="q-phone">Телефон</label><input id="q-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
+              <div>
+                <label>Удобный мессенджер</label>
+                <div class="quiz__msgrow">
+                  <span class="chip">Telegram</span><span class="chip">WhatsApp</span><span class="chip">Звонок</span><span class="chip">Email</span>
+                </div>
+              </div>
+            </div>
+            <label class="consent" style="margin-top:24px"><input type="checkbox" name="consent"><span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> и принимаю <a href="politika.html" target="_blank">политику конфиденциальности</a></span></label>
+            <div style="margin-top:16px"><button class="btn btn--primary btn--block" data-quiz-submit type="button">Получить бесплатную оценку <span class="ar">→</span></button></div>
+          </div>
+
+          <!-- 6 final -->
+          <div class="quiz__step" data-type="final" data-final>
+            <div class="quiz__final">
+              <svg class="seal" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="1.6"/><path d="M22 32l7 7 14-15" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3>Спасибо! Заявка принята</h3>
+              <div class="lead-fallback" hidden>Похоже, заявка не дошла до нас автоматически. Пожалуйста, продублируйте её: <a href="https://t.me/+79220089761">написать в Telegram</a> или позвонить <a href="tel:+79220089761">+7 922 008-97-61</a>.</div>
+              <p>Бесплатно оценим перспективы поиска по вашему роду и пришлём план. Ответим в течение рабочего дня.</p>
+              <p style="color:var(--gold-ink);font-weight:600;margin-top:8px">А пока — посмотрите примеры наших работ.</p>
+              <div style="margin-top:24px"><a href="#portfolio" class="btn btn--ghost">Смотреть примеры работ</a></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- shared back for all steps -->
+      <div style="display:flex;justify-content:center;margin-top:18px">
+        <button class="quiz__back" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад</button>
+      </div>
+    </div>
+    <div class="quiz__alt" data-reveal><span>Удобнее написать сразу?</span><a href="https://t.me/+79220089761">Telegram</a><a href="#" hidden>MAX</a><a href="https://wa.me/79220089761">WhatsApp</a></div>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section class="section section--paper2" id="faq" data-screen-label="FAQ">
+  <div class="wrap">
+    <div class="section-head section-head--center" data-reveal>
+      <div class="eyebrow eyebrow--center">Частые вопросы</div>
+      <h2 class="h-xl">Отвечаем честно</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <div class="faq__item"><button class="faq__q"><span>Сколько это стоит?</span><span class="faq__icon"></span></button><div class="faq__a"><p>Зависит от глубины поиска и сохранности архивов. Базовые ориентиры — в блоке «Пакеты и цены»: «Первый шаг» от 35 000 ₽, «Линия» от 70 000 ₽, «Род» от 120 000 ₽, «Летопись» от 290 000 ₽. Точную смету называем после бесплатной оценки и фиксируем в договоре. Возможна оплата частями.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>Сколько ждать результат?</span><span class="faq__icon"></span></button><div class="faq__a"><p>От 3–4 недель за отдельный документ до 6–12 месяцев за глубокое исследование рода с книгой. Точный срок мы называем в плане. Всё это время вы видите ход работы в личном кабинете — а не ждёте молча.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>А вдруг вы ничего не найдёте?</span><span class="faq__icon"></span></button><div class="faq__a"><p>Поэтому мы и делаем бесплатную оценку перспектив до оплаты — честно говорим, что реально найти по вашим данным. Если архивы по вашему роду не сохранились, мы предупредим заранее, а не возьмём деньги за пустоту. Даже при скромных исходных данных результат чаще всего есть.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>С какими данными можно начинать?</span><span class="faq__icon"></span></button><div class="faq__a"><p>Достаточно имён родителей или бабушек с дедушками и примерного места, откуда родом семья. Документы и фотографии ускоряют работу, но не обязательны — многие наши клиенты начинали почти с нуля.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>Я живу не в России. Сможете помочь?</span><span class="faq__icon"></span></button><div class="faq__a"><p>Да. Вся работа идёт онлайн: в архивах России работают наши исследователи, связь — в Telegram и по видео, результат — в личном кабинете. Оплатить можно из любой страны: в рублях, тенге или евро. Исследование можно и подарить родителям в Россию.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>Безопасны ли мои семейные данные?</span><span class="faq__icon"></span></button><div class="faq__a"><p>Да. Мы работаем по договору, храним данные конфиденциально и по вашему желанию подписываем соглашение о неразглашении (NDA). Доступ к материалам исследования есть только у вас и вашего исследователя.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>Что я получу в итоге?</span><span class="faq__icon"></span></button><div class="faq__a"><p>В зависимости от пакета: исследовательский отчёт со ссылками на архивные источники, копии найденных документов, оформленное родословное древо и — по желанию — печатную книгу-летопись в переплёте. Все цифровые материалы остаются у вас навсегда.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>Работаете ли по всей стране и за рубежом?</span><span class="faq__icon"></span></button><div class="faq__a"><p>Да. Делаем официальные запросы в федеральные и региональные архивы России, а также работаем с зарубежными фондами стран ближнего и дальнего зарубежья. Личное присутствие клиента не требуется — всё дистанционно.</p></div></div>
+      <div class="faq__item"><button class="faq__q"><span>Что такое личный кабинет?</span><span class="faq__icon"></span></button><div class="faq__a"><p>Это ваш онлайн-доступ к ходу исследования: текущий этап, найденные документы по мере поступления и переписка с исследователем. Доступ получает каждый клиент бесплатно, в любом пакете. О новых находках сообщаем в удобный мессенджер.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FINAL CTA ============================= -->
+<section class="section section--green finalcta" data-screen-label="Финальный CTA">
+  <div class="wrap finalcta__inner" data-reveal>
+    <div class="eyebrow eyebrow--center">Начните сегодня</div>
+    <h2 class="display">Пока есть у кого спросить — <span class="ink-italic" style="color:var(--gold-soft)">начните искать</span></h2>
+    <p class="lead" style="color:#cdc3ad">Один короткий опрос — и мы бесплатно оценим перспективы поиска по вашему роду. Без обязательств и давления.</p>
+    <div class="finalcta__cta">
+      <a href="#quiz" class="btn btn--on-green btn--lg">Бесплатно оценить перспективы <span class="ar">→</span></a>
+      <a href="tel:+79220089761" class="btn btn--ghost btn--lg" style="color:#f4eee0;border-color:var(--line-on-green)">Позвонить нам</a>
+    </div>
+    <div class="finalcta__promise">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/></svg>
+      Ответим в течение рабочего дня · оценка перспектив бесплатна
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="footer" data-screen-label="Футер">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand__name">Исток<small style="color:var(--gold-soft)">Родословное бюро</small></span>
+        </a>
+        <p class="footer__about">Находим предков в архивах и сохраняем память рода — честно, бережно и прозрачно. Бюро для семьи, а не элитный клуб.</p>
+        <div class="footer__msgr">
+          <a href="https://t.me/+79220089761" aria-label="Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 5L3 12l5 2 2 5 3-4 4 3z"/></svg></a>
+          <a href="https://wa.me/79220089761" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 19l1.5-4A8 8 0 1112 20a8 8 0 01-4-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+          <a href="mailto:hello@istok-bureau.ru" aria-label="Email"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Услуги</h4>
+        <a href="usluga.html">Родословное исследование</a>
+        <a href="usluga.html">Генеалогическое древо</a>
+        <a href="usluga.html">Архивный поиск</a>
+        <a href="usluga.html">Расшифровка документов</a>
+        <a href="usluga.html">Книга-летопись</a>
+        <a href="usluga.html">Подарочный сертификат</a>
+      </div>
+      <div class="footer__col">
+        <h4>Бюро</h4>
+        <a href="o-byuro.html">О бюро</a>
+        <a href="#process">Как мы работаем</a>
+        <a href="portfolio.html">Примеры работ</a>
+        <a href="kabinet.html">Личный кабинет</a>
+        <a href="kontakty.html">Контакты</a>
+      </div>
+      <div class="footer__col footer__contact">
+        <h4>Контакты</h4>
+        <a href="tel:+79220089761" class="footer__tel"><b>+7 922 008-97-61</b></a>
+        <p>Пн–Сб, 10:00–20:00<br><span>hello@istok-bureau.ru</span></p>
+        <p>Работаем онлайн по всей России и за рубежом.<br>Исследователи — в архивах России.</p>
+        <a href="#quiz" class="btn btn--on-green" style="margin-top:18px">Оставить заявку</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Родословное бюро «Исток». <span>ИНН [—] · ОГРНИП [—]</span></span>
+      <span><a href="politika.html">Политика конфиденциальности</a> · <a href="soglasie.html">Согласие на обработку данных</a><span hidden> · <a href="#">Договор-оферта</a></span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js?v=4"></script>
+<script src="app.js?v=4.5"></script>
+<script src="lead.js?v=5"></script>
+<script src="wow.js?v=4"></script>
+</body>
+</html>

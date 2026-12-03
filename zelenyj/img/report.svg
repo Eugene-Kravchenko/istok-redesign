@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead4"></stop><stop offset="1" stop-color="#e6d7ba"></stop></linearGradient>
+<radialGradient id="vg" cx="50%" cy="40%" r="78%"><stop offset="52%" stop-color="#2a1f0c" stop-opacity="0"></stop><stop offset="100%" stop-color="#2a1f0c" stop-opacity="0.18"></stop></radialGradient>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+</defs>
+<rect width="1000" height="720" fill="url(#pg)"></rect>
+
+<g>
+<rect x="300" y="150" width="400" height="430" rx="3" fill="#fbf6ea" stroke="#8a6a30" stroke-width="2.4"></rect>
+<text x="500" y="206" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#1f3a2e" font-style="italic">Родословный отчётъ</text>
+<line x1="332" y1="228" x2="668" y2="228" stroke="#8a6a30" stroke-width="1.5"></line>
+<rect x="332" y="252" width="150" height="120" fill="none" stroke="#1f3a2e" stroke-width="2.4"></rect>
+<circle cx="407" cy="300" r="20" fill="none" stroke="#1f3a2e" stroke-width="2"></circle><path d="M375 360 c12 -30 52 -30 64 0" fill="none" stroke="#1f3a2e" stroke-width="2"></path>
+<g stroke="#52473a" stroke-width="2.6" stroke-linecap="round" opacity="0.5">
+<line x1="510" y1="266" x2="660" y2="266"></line><line x1="510" y1="292" x2="660" y2="292"></line><line x1="510" y1="318" x2="630" y2="318"></line><line x1="510" y1="344" x2="660" y2="344"></line>
+</g>
+<g stroke="#52473a" stroke-width="2.6" stroke-linecap="round"><line x1="332" y1="402" x2="470" y2="402"></line><line x1="332" y1="426" x2="470" y2="426"></line><line x1="332" y1="450" x2="470" y2="450"></line><line x1="332" y1="474" x2="470" y2="474"></line><line x1="332" y1="498" x2="407" y2="498"></line><line x1="332" y1="522" x2="470" y2="522"></line><line x1="332" y1="546" x2="470" y2="546"></line><line x1="332" y1="570" x2="470" y2="570"></line><line x1="332" y1="594" x2="470" y2="594"></line><line x1="332" y1="618" x2="407" y2="618"></line><line x1="528" y1="402" x2="666" y2="402"></line><line x1="528" y1="426" x2="666" y2="426"></line><line x1="528" y1="450" x2="666" y2="450"></line><line x1="528" y1="474" x2="666" y2="474"></line><line x1="528" y1="498" x2="603" y2="498"></line><line x1="528" y1="522" x2="666" y2="522"></line><line x1="528" y1="546" x2="666" y2="546"></line><line x1="528" y1="570" x2="666" y2="570"></line><line x1="528" y1="594" x2="666" y2="594"></line><line x1="528" y1="618" x2="603" y2="618"></line></g>
+<circle cx="620" cy="510" r="40" fill="none" stroke="#9a3b2c" stroke-width="2.4" opacity="0.7" transform="rotate(-12 620 510)"></circle>
+<circle cx="620" cy="510" r="30" fill="none" stroke="#9a3b2c" stroke-width="1.5" opacity="0.6" transform="rotate(-12 620 510)"></circle>
+<text x="620" y="516" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#9a3b2c" opacity="0.75" transform="rotate(-12 620 510)">АРХИВЪ</text>
+</g>
+<rect width="1000" height="720" fill="url(#vg)"></rect>
+<rect width="1000" height="720" filter="url(#gr)" opacity="0.045"></rect>
+<rect x="26" y="26" width="948" height="668" fill="none" stroke="#8a6a30" stroke-opacity="0.55" stroke-width="1.5"></rect>
+<rect x="34" y="34" width="932" height="652" fill="none" stroke="#8a6a30" stroke-opacity="0.28" stroke-width="1"></rect>
+</svg>

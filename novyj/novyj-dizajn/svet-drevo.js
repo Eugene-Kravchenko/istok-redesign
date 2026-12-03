@@ -593,7 +593,6 @@
       (t ? '<p class="txt-p">' + nb(t) + '</p>' : '') +
       (p.more ? '<div class="who-more">' + p.more.map(function (m) { return photo('', 'p-' + m[0], 't-' + m[0], m[1]); }).join('') + '</div>' : '') +
       (p.mem || []).map(function (o) { return '<blockquote class="who-mem">' + (o.img ? photo('', o.img, o.img, name(sel)) : '') + '<p>' + nb(o.t) + '</p><span>добавили вы</span></blockquote>'; }).join('') +
-      (p.sign ? '<img class="who-sign" src="' + K + 'h-sign.webp" alt="Подпись Андрея Тупикова">' : '') +
       (docs ? '<ul class="who-docs">' + docs + '</ul>' : '') +
       (p.ch != null && W.kab && W.kab.chapter(p.ch) ? '<button type="button" class="ask" data-ch="' + p.ch + '">Глава в книге рода</button>' : '') + rels(sel) +
       (role === 'look' || p.q ? '' : '<div class="who-add"><b>Добавить</b>' + chips(sel) + '<div class="who-b">' +

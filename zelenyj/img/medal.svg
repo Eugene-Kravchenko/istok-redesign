@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead4"></stop><stop offset="1" stop-color="#e6d7ba"></stop></linearGradient>
+<radialGradient id="vg" cx="50%" cy="40%" r="78%"><stop offset="52%" stop-color="#2a1f0c" stop-opacity="0"></stop><stop offset="100%" stop-color="#2a1f0c" stop-opacity="0.18"></stop></radialGradient>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+</defs>
+<rect width="1000" height="720" fill="url(#pg)"></rect>
+
+<g>
+<path d="M455 180 L455 350 L500 320 L545 350 L545 180Z" fill="#9a3b2c" opacity="0.85"></path>
+<path d="M455 180 L545 180 L545 230 L455 230Z" fill="#7d2f22" opacity="0.6"></path>
+<g transform="translate(500,430)">
+<g stroke="#8a6a30" stroke-width="2" fill="#b08840"><path d="M0 0 L96.0 0.0 L68.9 12.5Z" opacity="0.55"></path><path d="M0 0 L83.1 48.0 L53.4 45.3Z" opacity="0.55"></path><path d="M0 0 L48.0 83.1 L23.6 65.9Z" opacity="0.55"></path><path d="M0 0 L0.0 96.0 L-12.5 68.9Z" opacity="0.55"></path><path d="M0 0 L-48.0 83.1 L-45.3 53.4Z" opacity="0.55"></path><path d="M0 0 L-83.1 48.0 L-65.9 23.6Z" opacity="0.55"></path><path d="M0 0 L-96.0 0.0 L-68.9 -12.5Z" opacity="0.55"></path><path d="M0 0 L-83.1 -48.0 L-53.4 -45.3Z" opacity="0.55"></path><path d="M0 0 L-48.0 -83.1 L-23.6 -65.9Z" opacity="0.55"></path><path d="M0 0 L-0.0 -96.0 L12.5 -68.9Z" opacity="0.55"></path><path d="M0 0 L48.0 -83.1 L45.3 -53.4Z" opacity="0.55"></path><path d="M0 0 L83.1 -48.0 L65.9 -23.6Z" opacity="0.55"></path></g>
+<circle r="70" fill="#b08840" stroke="#8a6a30" stroke-width="3"></circle>
+<circle r="56" fill="none" stroke="#fbf6ea" stroke-width="1.5" opacity="0.6"></circle>
+<path d="M0 -40 l11 23 25 2 -19 17 6 25 -23 -13 -23 13 6 -25 -19 -17 25 -2Z" fill="#1f3a2e"></path>
+</g>
+</g>
+<rect width="1000" height="720" fill="url(#vg)"></rect>
+<rect width="1000" height="720" filter="url(#gr)" opacity="0.045"></rect>
+<rect x="26" y="26" width="948" height="668" fill="none" stroke="#8a6a30" stroke-opacity="0.55" stroke-width="1.5"></rect>
+<rect x="34" y="34" width="932" height="652" fill="none" stroke="#8a6a30" stroke-opacity="0.28" stroke-width="1"></rect>
+</svg>

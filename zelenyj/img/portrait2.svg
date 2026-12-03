@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead4"></stop><stop offset="1" stop-color="#e6d7ba"></stop></linearGradient>
+<radialGradient id="vg" cx="50%" cy="40%" r="78%"><stop offset="52%" stop-color="#2a1f0c" stop-opacity="0"></stop><stop offset="100%" stop-color="#2a1f0c" stop-opacity="0.18"></stop></radialGradient>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+</defs>
+<rect width="1000" height="720" fill="url(#pg)"></rect>
+
+<g>
+<ellipse cx="500" cy="360" rx="210" ry="262" fill="#fbf6ea" stroke="#8a6a30" stroke-width="3"></ellipse>
+<ellipse cx="500" cy="360" rx="194" ry="246" fill="none" stroke="#8a6a30" stroke-width="1.2" opacity="0.5"></ellipse>
+<g fill="#2d4a3c">
+<path d="M418 332 c-8 -70 42 -112 82 -112 c40 0 90 42 82 112 c-2 -16 -10 -28 -10 -28 l-8 22 c-18 -30 -50 -44 -64 -44 c-30 0 -66 22 -82 50Z"></path><path d="M420 360 c-14 30 -12 70 4 96 c-22 -40 -18 -78 -4 -96Z"></path>
+<path d="M500 250 c46 0 78 36 78 86 c0 54 -34 96 -78 96 c-44 0 -78 -42 -78 -96 c0 -50 32 -86 78 -86Z"></path>
+<path d="M388 600 c4 -86 50 -150 112 -150 c62 0 108 64 112 150Z"></path>
+</g>
+</g>
+<rect width="1000" height="720" fill="url(#vg)"></rect>
+<rect width="1000" height="720" filter="url(#gr)" opacity="0.045"></rect>
+<rect x="26" y="26" width="948" height="668" fill="none" stroke="#8a6a30" stroke-opacity="0.55" stroke-width="1.5"></rect>
+<rect x="34" y="34" width="932" height="652" fill="none" stroke="#8a6a30" stroke-opacity="0.28" stroke-width="1"></rect>
+</svg>

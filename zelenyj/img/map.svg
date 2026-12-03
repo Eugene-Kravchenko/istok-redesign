@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead4"></stop><stop offset="1" stop-color="#e6d7ba"></stop></linearGradient>
+<radialGradient id="vg" cx="50%" cy="40%" r="78%"><stop offset="52%" stop-color="#2a1f0c" stop-opacity="0"></stop><stop offset="100%" stop-color="#2a1f0c" stop-opacity="0.18"></stop></radialGradient>
+<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+</defs>
+<rect width="1000" height="720" fill="url(#pg)"></rect>
+
+<g>
+<path d="M250 300 C300 250 360 270 380 230 C410 175 470 190 500 165 C560 200 540 260 600 270 C660 280 700 240 740 290 C770 330 720 380 740 430 C760 480 700 520 640 510 C590 502 560 540 500 545 C430 552 410 510 350 510 C300 510 270 470 270 420 C272 380 230 350 250 300Z" fill="#efe2c5" stroke="#8a6a30" stroke-width="2.4" opacity="0.9"></path>
+<g stroke="#1f3a2e" stroke-width="2.6" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.75"><line x1="330" y1="470" x2="400" y2="430"></line><line x1="400" y1="430" x2="470" y2="400"></line><line x1="470" y1="400" x2="540" y2="330"></line><line x1="540" y1="330" x2="600" y2="280"></line><line x1="600" y1="280" x2="640" y2="230"></line></g>
+<circle cx="330" cy="470" r="4" fill="#1f3a2e"></circle><circle cx="400" cy="430" r="4" fill="#1f3a2e"></circle><circle cx="470" cy="400" r="4" fill="#1f3a2e"></circle><circle cx="540" cy="330" r="4" fill="#1f3a2e"></circle><circle cx="600" cy="280" r="4" fill="#1f3a2e"></circle><circle cx="640" cy="230" r="4" fill="#1f3a2e"></circle>
+<path d="M640 230 c0 -22 -34 -22 -34 0 c0 18 34 44 34 44 s0 -26 0 -44Z" fill="#b08840" stroke="#8a6a30" stroke-width="2"></path>
+<circle cx="623" cy="230" r="7" fill="#fbf6ea"></circle>
+<g transform="translate(710,190)" stroke="#1f3a2e" stroke-width="2" fill="none"><circle r="34"></circle><path d="M0 -30 L8 0 L0 30 L-8 0Z" fill="#b08840" stroke="#8a6a30"></path><path d="M-30 0 L0 -8 L30 0 L0 8Z" fill="#fbf6ea"></path><text x="0" y="-40" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#1f3a2e" stroke="none">N</text></g>
+</g>
+<rect width="1000" height="720" fill="url(#vg)"></rect>
+<rect width="1000" height="720" filter="url(#gr)" opacity="0.045"></rect>
+<rect x="26" y="26" width="948" height="668" fill="none" stroke="#8a6a30" stroke-opacity="0.55" stroke-width="1.5"></rect>
+<rect x="34" y="34" width="932" height="652" fill="none" stroke="#8a6a30" stroke-opacity="0.28" stroke-width="1"></rect>
+</svg>

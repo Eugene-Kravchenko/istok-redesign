@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О бюро — Исток</title>
+<meta name="description" content="Родословное бюро «Исток»: миссия, история, ценности и команда историков-архивистов, которые находят семейные истории честно и бережно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.2">
+<style>
+.about-mission{ display:grid; gap:clamp(32px,5vw,72px); align-items:center; }
+@media(min-width:900px){ .about-mission{ grid-template-columns:1.1fr .9fr; } }
+.about-mission .lead{ font-size:clamp(20px,2.2vw,26px); color:var(--ink); font-family:var(--serif); line-height:1.4; }
+.about-mission p+p{ margin-top:18px; }
+.about-figures{ display:flex; flex-wrap:wrap; gap:clamp(24px,4vw,56px); margin-top:40px; padding-top:32px; border-top:1px solid var(--line); }
+.hist{ display:grid; gap:0; margin-top:clamp(40px,5vw,56px); }
+.hist-row{ display:grid; grid-template-columns:120px 1fr; gap:clamp(20px,3vw,48px); padding:30px 0; border-top:1px solid var(--line); }
+@media(max-width:620px){ .hist-row{ grid-template-columns:1fr; gap:8px; } }
+.hist-year{ font-family:var(--serif); font-size:clamp(28px,3vw,38px); color:var(--gold-ink); }
+.hist-row h3{ font-size:21px; margin-bottom:8px; }
+.hist-row p{ color:var(--text-soft); font-size:16px; max-width:62ch; }
+.values-grid{ display:grid; gap:1px; margin-top:clamp(40px,5vw,56px); background:var(--line); border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; }
+@media(min-width:760px){ .values-grid{ grid-template-columns:repeat(3,1fr); } }
+.val{ background:var(--card); padding:34px 30px; }
+.val .n{ font-family:var(--serif); font-size:15px; color:var(--gold); }
+.val h3{ font-size:21px; margin:14px 0 9px; }
+.val p{ color:var(--text-soft); font-size:15.5px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__bar">
+    <a href="index.html" class="brand" aria-label="Исток — на главную">
+      <span class="brand__name">Исток<small>Родословное бюро</small></span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a href="index.html#services">Услуги</a>
+      <a href="index.html#process">Как работаем</a>
+      <a href="portfolio.html">Примеры</a>
+      <a href="kabinet.html">Личный кабинет</a>
+      <a href="o-byuro.html" aria-current="page">О бюро</a>
+      <a href="kontakty.html">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <a href="tel:+79220089761" class="header__phone">+7 922 008-97-61<small>Пн–Сб, 10:00–20:00</small></a>
+      <a href="index.html#quiz" class="btn btn--primary">Узнать о своём роде</a>
+    </div>
+    <a href="index.html#quiz" class="btn btn--primary header__cta-sm">Оценить род</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="drawer">
+  <div class="drawer__scrim"></div>
+  <nav class="drawer__panel" aria-label="Мобильное меню">
+    <a href="index.html#services">Услуги</a>
+    <a href="index.html#process">Как работаем</a>
+    <a href="portfolio.html">Примеры</a>
+    <a href="kabinet.html">Личный кабинет</a>
+    <a href="o-byuro.html">О бюро</a>
+    <a href="kontakty.html">Контакты</a>
+    <a href="index.html#quiz" class="btn btn--primary btn--block">Узнать о своём роде</a>
+  </nav>
+</div>
+
+<section class="pagehero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">Главная</a><span class="sep">→</span><span>О бюро</span></div>
+    <h1>Бюро для семьи,<br>а не элитный клуб</h1>
+    <p class="lead">Мы верим: история рода — не роскошь для избранных, а наследие, которое заслуживает каждая семья. И рассказываем её честно, тепло и без тумана.</p>
+  </div>
+</section>
+
+<!-- Mission -->
+<section class="section">
+  <div class="wrap about-mission">
+    <div data-reveal>
+      <div class="eyebrow">Наша миссия</div>
+      <p class="lead" style="margin-top:20px">Помочь людям почувствовать корни — и успеть сохранить память старших, пока есть у кого спросить.</p>
+      <p style="margin-top:18px;color:var(--text-soft)">«Исток» вырос из частного увлечения генеалогией в команду историков и архивистов. За годы работы мы поняли главное: людям важна не «услуга по архивам», а ощущение принадлежности к чему-то большему — к своему роду.</p>
+      <p style="color:var(--text-soft)">Поэтому мы делаем то, чего на рынке почти нет: показываем честную цену, бесплатно оцениваем перспективы до оплаты и даём клиенту видеть каждый шаг работы онлайн. Без пафоса и «чёрного ящика».</p>
+      <div class="about-figures stats">
+        <div class="stat"><div class="num">2023</div><div class="lbl">работаем как бюро</div></div>
+        <div class="stat"><div class="num">90<span class="plus">+</span></div><div class="lbl">семейных проектов</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">исследователей в команде</div></div>
+      </div>
+    </div>
+    <div data-reveal data-reveal-delay="2">
+      <div class="hero__art"><div class="frame" style="padding:10px"><image-slot id="about-hero" src="img/shelves.svg" shape="rect" style="width:100%;height:clamp(360px,42vw,500px)" placeholder="Тёплое фото: команда / архив / руки на документах"></image-slot></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- History -->
+<section class="section section--paper2">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">История бюро</div>
+      <h2 class="h-xl">Как мы пришли к этому</h2>
+    </div>
+    <div class="hist">
+      <div class="hist-row" data-reveal><div class="hist-year">2023</div><div><h3>Первые заказы</h3><p>«Исток» начал работать как бюро: частные исследования по метрическим книгам, ревизским сказкам и переписям Сибири и Урала.</p></div></div>
+      <div class="hist-row" data-reveal><div class="hist-year">2024</div><div><h3>Документы XVII века</h3><p>Читаем скоропись воеводских канцелярий, писцовые и переписные книги — документы старше трёхсот лет.</p></div></div>
+      <div class="hist-row" data-reveal><div class="hist-year">2026</div><div><h3>90+ родов и отчёт-книга</h3><p>Больше 90 семейных проектов. Каждый род получает отчёт-книгу с картами, документами и расшифровками, интерактивное древо и личный кабинет с ходом работы.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Ценности</div>
+      <h2 class="h-xl">Во что мы верим</h2>
+    </div>
+    <div class="values-grid">
+      <div class="val" data-reveal><div class="n">01</div><h3>Честность</h3><p>Говорим как есть — и про перспективы, и про цену, и про то, где архивы не сохранились. Лучше горькая правда, чем красивое обещание.</p></div>
+      <div class="val" data-reveal data-reveal-delay="1"><div class="n">02</div><h3>Тепло</h3><p>За каждым запросом — живые люди и их чувства. Мы относимся к семейным историям так же бережно, как к своим.</p></div>
+      <div class="val" data-reveal data-reveal-delay="2"><div class="n">03</div><h3>Прозрачность</h3><p>Никакого «чёрного ящика». Вы видите работу в реальном времени и всегда можете задать вопрос исследователю.</p></div>
+      <div class="val" data-reveal><div class="n">04</div><h3>Бережность</h3><p>Ваши данные под защитой. Работаем по договору и, по желанию, под соглашением о неразглашении.</p></div>
+      <div class="val" data-reveal data-reveal-delay="1"><div class="n">05</div><h3>Глубина</h3><p>Не ограничиваемся одной справкой. Ищем контекст: как жили, чем занимались, что пережили ваши предки.</p></div>
+      <div class="val" data-reveal data-reveal-delay="2"><div class="n">06</div><h3>Наследие</h3><p>Делаем результат таким, чтобы его хотелось хранить и продолжать — для детей и внуков.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--green finalcta">
+  <div class="wrap finalcta__inner" data-reveal>
+    <div class="eyebrow eyebrow--center">Познакомимся?</div>
+    <h2 class="h-xl" style="margin:18px 0">Расскажите о своём роде — а мы покажем, что можно найти</h2>
+    <p class="lead" style="color:#cdc3ad">Бесплатная оценка перспектив без обязательств. Ответим в течение рабочего дня.</p>
+    <div class="finalcta__cta"><a href="index.html#quiz" class="btn btn--on-green btn--lg">Бесплатно оценить перспективы <span class="ar">→</span></a></div>
+  </div>
+</section>
+
+<div id="footer-root"></div>
+<script src="image-slot.js?v=4"></script>
+<script src="footer.js?v=8"></script>
+<script src="app.js?v=4.5"></script>
+</body>
+</html>
