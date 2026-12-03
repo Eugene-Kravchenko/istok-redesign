@@ -1,8 +1,9 @@
 /* =====================================================================
    «Исток» · мир «Свет над архивом» — общий скрипт главной и открытки.
    Без библиотек. Всё содержимое видно и без скрипта; скрипт добавляет
-   лампу, лупу расшифровки, поиск фамилии, книгу, переключатель цен,
-   заявку и заказ через Telegram.
+   лампу над столом документов, лупу расшифровки, веер поколений, книгу,
+   просмотр с увеличением и пояснениями, конверт с сертификатом, заявку
+   и заказ через Telegram.
    ===================================================================== */
 (function () {
   'use strict';
@@ -86,8 +87,11 @@
   function initLamp(sec) {
     var stage = $('.stage', sec), docEl = $('.stage-doc', sec), dark = $('.stage-dark', sec), glow = $('.stage-glow', sec);
     var lines = $$('.stage-lines li', sec), copy = $('.hero-copy', sec), hint = $('.hero-hint', sec), found = $('.found', sec);
+    var scrimEl = $('.hero-scrim', sec);
     if (!stage || !dark) return;
     var AR = parseFloat(docEl && docEl.getAttribute('data-ar')) || (1000 / 1044);
+    /* на телефоне у «стола» своя раскладка — и своё соотношение сторон */
+    var ARm = parseFloat(docEl && docEl.getAttribute('data-ar-m')) || 0;
     var home = (sec.getAttribute('data-home') || '').split(',').map(parseFloat);
     var homeM = (sec.getAttribute('data-home-m') || '').split(',').map(parseFloat);
     var scrollMode = sec.hasAttribute('data-scroll') && !RM;
@@ -104,13 +108,13 @@
     function size() {
       Ws = stage.clientWidth; Hs = stage.clientHeight; mobile = Ws < 760;
       if (docEl) {
-        var dW, dH;
+        var dW, dH, ar = (mobile && ARm) ? ARm : AR;
         if (mobile || !scrollMode) {
-          if (Ws / Hs > AR) { dW = Ws; dH = Ws / AR; } else { dH = Hs; dW = Hs * AR; }
+          if (Ws / Hs > ar) { dW = Ws; dH = Ws / ar; } else { dH = Hs; dW = Hs * ar; }
           cover = 1;
         } else {
-          dH = Hs * .76; dW = dH * AR;
-          if (dW > Ws * .9) { dW = Ws * .9; dH = dW / AR; }
+          dH = Hs * .76; dW = dH * ar;
+          if (dW > Ws * .9) { dW = Ws * .9; dH = dW / ar; }
           cover = Math.max(Ws / dW, Hs / dH) * 1.04;
         }
         docEl.style.width = Math.round(dW) + 'px'; docEl.style.height = Math.round(dH) + 'px';
@@ -169,6 +173,8 @@
         var p = clamp(-r.top / total, 0, 1);
         var c = seg(p, 0, .18);
         if (copy) { copy.style.opacity = (1 - c).toFixed(3); copy.style.transform = 'translateY(' + (-46 * c).toFixed(1) + 'px)'; copy.style.visibility = c >= 1 ? 'hidden' : ''; }
+        /* затемнение под текстом уходит вместе с текстом: стол открывается целиком */
+        if (scrimEl) scrimEl.style.opacity = (1 - c).toFixed(3);
         if (hint) hint.style.opacity = (1 - seg(p, 0, .08)).toFixed(3);
         var g = seg(p, .04, .4); grow = g * g;
         if (docEl) {
@@ -211,6 +217,116 @@
       new IntersectionObserver(function (es) { heroIn = es[0].isIntersecting; lamp.classList.toggle('on', !heroIn); }, { threshold: .02 }).observe($('.stage', heroLamp));
     } else lamp.classList.add('on');
   })();
+
+  /* =====================================================================
+     Семь поколений: веерное древо-пример (перенесено с основного сайта)
+     ===================================================================== */
+  (function () {
+    var svg = $('#rodFan'); if (!svg) return;
+    var wrap = svg.parentNode, NS = 'http://www.w3.org/2000/svg';
+    var GENS = 7, START = 195, SPAN = 330;                /* веер на 330°, внизу просвет под годы */
+    var R = [40, 80, 117, 152, 185, 216, 245, 272];
+    var YEARS = ['', '1950', '1920', '1890', '1860', '1830', '1800', '1770'];
+    var ROLE = [null, ['Отец', 'Мать'], ['Дедушка', 'Бабушка'], ['Прадед', 'Прабабушка']];
+    var TIP = [null, ['Отец', 'Мать'], ['Дедушка', 'Бабушка'], ['Прадед', 'Прабабушка'], ['Прапрадед', 'Прапрабабушка']];
+    var SRC = ['', 'семейный архив', 'похозяйственная книга', 'метрическая книга', 'метрическая книга', 'ревизская сказка 1858 г.', 'ревизская сказка 1834 г.', 'исповедная ведомость'];
+    var FOUND = [0, 1, 1, 1, .94, .8, .62, .42];          /* доля найденных по поколениям — пример */
+    var LINE_END = 40;                                     /* предок 7-го поколения на прямой линии */
+    function el(tag, at, par) { var e = d.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
+    function pt(r, a) { var t = a * Math.PI / 180; return [Math.round(r * Math.sin(t) * 100) / 100, Math.round(-r * Math.cos(t) * 100) / 100]; }
+    function P(p) { return p[0] + ' ' + p[1]; }
+    function sector(r1, r2, a1, a2) {
+      var L = (a2 - a1) > 180 ? 1 : 0;
+      return 'M' + P(pt(r1, a1)) + 'L' + P(pt(r2, a1)) + 'A' + r2 + ' ' + r2 + ' 0 ' + L + ' 1 ' + P(pt(r2, a2)) + 'L' + P(pt(r1, a2)) + 'A' + r1 + ' ' + r1 + ' 0 ' + L + ' 0 ' + P(pt(r1, a1)) + 'Z';
+    }
+    function arc(r, a1, a2, rev) {
+      var L = (a2 - a1) > 180 ? 1 : 0;
+      return rev ? 'M' + P(pt(r, a2)) + 'A' + r + ' ' + r + ' 0 ' + L + ' 0 ' + P(pt(r, a1)) : 'M' + P(pt(r, a1)) + 'A' + r + ' ' + r + ' 0 ' + L + ' 1 ' + P(pt(r, a2));
+    }
+    function onLine(g, i) { return i === (LINE_END >> (GENS - g)); }
+    function isFound(g, i) { return onLine(g, i) || Math.floor((i + 1) * FOUND[g]) > Math.floor(i * FOUND[g]); }
+    var defs = el('defs', {}, svg), root = el('g', {}, svg), rings = el('g', {}, root);
+    var segs = el('g', { 'class': 'rf-segs' }, root), labels = el('g', { 'class': 'rf-labels' }, root);
+    var found = 0;
+    el('path', { d: arc(R[0], START, START + SPAN), 'class': 'rf-ring' }, rings);
+    for (var g = 1; g <= GENS; g++) {
+      var n = Math.pow(2, g), step = SPAN / n, gap = Math.min(.45, step * .08);
+      for (var i = 0; i < n; i++) {
+        var a1 = START + i * step, a2 = a1 + step, f = isFound(g, i), line = onLine(g, i);
+        if (f) found++;
+        var sg = el('path', { d: sector(R[g - 1] + .7, R[g] - .7, a1 + gap, a2 - gap), 'class': 'rf-seg ' + (f ? 'is-found' : 'is-blank') + (line ? ' is-line' : ''), 'data-g': g, 'data-i': i }, segs);
+        sg.style.setProperty('--d', (g * 90 + Math.round(i / n * 200)) + 'ms');
+        sg.style.setProperty('--g', g);
+        if (ROLE[g]) {
+          var mid = (R[g - 1] + R[g]) / 2, am = ((a1 + a2) / 2) % 360, bottom = am > 90 && am < 270, id = 'rf' + g + '_' + i;
+          el('path', { id: id, d: arc(mid, a1, a2, bottom) }, defs);
+          var t = el('text', { 'class': 'rf-role g' + g + (line ? ' on-line' : '') }, labels);
+          var tp = el('textPath', { href: '#' + id, startOffset: '50%', 'text-anchor': 'middle' }, t);
+          tp.textContent = ROLE[g][i % 2];
+        }
+      }
+      el('path', { d: arc(R[g], START, START + SPAN), 'class': 'rf-ring' }, rings);
+      var yr = el('text', { x: 0, y: (R[g - 1] + R[g]) / 2 + 4, 'class': 'rf-year' }, labels);
+      yr.textContent = YEARS[g];
+    }
+    /* нить прямой линии: от «Вы» через семь поколений к 1615 году */
+    var tpts = [pt(R[0], START + ((LINE_END >> (GENS - 1)) + .5) * SPAN / 2)];
+    for (var gg = 1; gg <= GENS; gg++) { var ii = LINE_END >> (GENS - gg); tpts.push(pt((R[gg - 1] + R[gg]) / 2, START + (ii + .5) * SPAN / Math.pow(2, gg))); }
+    tpts.push(pt(R[GENS], START + (LINE_END + .5) * SPAN / 128));
+    var td = 'M' + P(tpts[0]);
+    for (var k = 1; k < tpts.length - 1; k++) { var mm = [(tpts[k][0] + tpts[k + 1][0]) / 2, (tpts[k][1] + tpts[k + 1][1]) / 2]; td += 'Q' + P(tpts[k]) + ' ' + P(mm); }
+    td += 'L' + P(tpts[tpts.length - 1]);
+    el('path', { d: td, 'class': 'rf-thread', pathLength: '1' }, root);
+    el('circle', { r: R[0] - 4, 'class': 'rf-center' }, root);
+    var me = el('text', { 'class': 'rf-me', x: 0, y: 7 }, root); me.textContent = 'Вы';
+    var ang = START + (LINE_END + .5) * SPAN / 128, outer = R[GENS];
+    el('path', { d: 'M' + P(pt(outer + 2, ang)) + 'L' + P(pt(outer + 24, ang)), 'class': 'rf-ray' }, root);
+    var lp = pt(outer + 36, ang);
+    var anc = el('text', { 'class': 'rf-1615', x: lp[0], y: lp[1] + 6 }, root); anc.textContent = '1615';
+
+    /* подсказка: кто это и где его ищут */
+    var tip = d.createElement('div'); tip.className = 'rf-tip'; tip.setAttribute('aria-hidden', 'true'); wrap.appendChild(tip);
+    function describe(s) {
+      var g = +s.getAttribute('data-g'), i = +s.getAttribute('data-i'), n = Math.pow(2, g), male = i % 2 === 0;
+      var role = TIP[g] ? TIP[g][male ? 0 : 1] : (male ? 'Пращур' : 'Праматерь') + ' в ' + g + '-м колене';
+      var side = g === 1 ? '' : (i < n / 2 ? 'по линии отца · ' : 'по линии матери · ');
+      var year = 'род. около ' + (parseInt(YEARS[g], 10) - 2 + (i % 5)) + ' г.';
+      var isF = s.classList.contains('is-found'), isL = s.classList.contains('is-line');
+      return '<b>' + role + '</b><span>' + side + year + '</span>' +
+        (isF ? '<em>Найден: ' + SRC[g] + (isL ? '. Прямая линия к 1615 году' : '') + '</em>' : '<em class="blank">Белое пятно — перспектива поиска есть</em>');
+    }
+    function hot(s) { $$('.rf-seg.is-hot', segs).forEach(function (x) { if (x !== s) x.classList.remove('is-hot'); }); if (s) s.classList.add('is-hot'); }
+    function show(e, s) {
+      tip.innerHTML = describe(s);
+      var r = wrap.getBoundingClientRect(), x = e.clientX - r.left, yy = e.clientY - r.top, w = tip.offsetWidth || 230;
+      tip.style.left = Math.max(8, Math.min(r.width - w - 8, x + 16)) + 'px';
+      tip.style.top = Math.max(8, yy + 18) + 'px';
+      tip.classList.add('on'); hot(s);
+    }
+    function hide() { tip.classList.remove('on'); hot(null); }
+    on(segs, 'mousemove', function (e) { var s = e.target.closest('.rf-seg'); if (s) show(e, s); });
+    on(segs, 'mouseleave', hide);
+    on(segs, 'click', function (e) { var s = e.target.closest('.rf-seg'); if (s) show(e, s); });
+    on(d, 'click', function (e) { if (!e.target.closest || !e.target.closest('.rf-seg')) hide(); });
+
+    /* веер собирается, когда до него докрутили; счётчик бежит до числа найденных */
+    var cnt = $('#rodCount');
+    function setCount(v) { if (cnt) cnt.textContent = v; }
+    if (RM || !('IntersectionObserver' in W)) { svg.classList.add('is-on', 'no-anim'); setCount(found); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); svg.classList.add('is-on');
+      var t0 = performance.now() + 250, dur = 1500;
+      (function tick(now) { var p = clamp((now - t0) / dur, 0, 1); setCount(Math.round(found * easeOut(p))); if (p < 1) requestAnimationFrame(tick); })(performance.now());
+    }, { threshold: .3 });
+    io.observe(svg);
+  })();
+
+  /* цель из «С чего начнём?» сразу отмечается в заявке */
+  on(d, 'click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-goal]'); if (!a) return;
+    var box = $('#leadForm input[data-goal-key="' + a.getAttribute('data-goal') + '"]'); if (box) box.checked = true;
+  });
 
   /* =====================================================================
      Вкладки (документы, отчёты)
@@ -262,66 +378,12 @@
       else if (k === 'ArrowUp') ny = y - st; else if (k === 'ArrowDown') ny = y + st; else return;
       e.preventDefault(); nx = clamp(nx, 0, 100); ny = clamp(ny, 0, 100); put();
     });
-    var modes = doc.parentNode.querySelector('.lens-modes');
+    var modes = (doc.closest('.doc-panel') || doc.parentNode).querySelector('.lens-modes');
     if (modes) $$('input', modes).forEach(function (r) {
       on(r, 'change', function () { if (r.checked) doc.setAttribute('data-mode', r.value); });
     });
   });
 
-  /* =====================================================================
-     Дело Зудилова: поиск фамилии
-     ===================================================================== */
-  (function () {
-    var input = $('#zsearch'), opis = $('#zopis'), hits = $('#zhits'), line = $('#zfound'), nohit = $('#znohit');
-    if (!input || !opis) return;
-    var initial = line.innerHTML;
-    var items = [], village = '', leaf = '40';
-    $$('#zopis > *').forEach(function (el) {
-      if (el.classList.contains('leafmark')) { leaf = el.getAttribute('data-leaf'); return; }
-      if (el.tagName === 'H4') { village = el.textContent; return; }
-      if (el.tagName === 'P') items.push({ text: el.textContent, village: village, leaf: leaf });
-    });
-    function norm(s) { return s.toLowerCase().replace(/ё/g, 'е'); }
-    function find(q) {
-      q = q.trim();
-      hits.innerHTML = ''; nohit.hidden = true;
-      $$('.chips button').forEach(function (b) { b.setAttribute('aria-pressed', norm(b.textContent) === norm(q) ? 'true' : 'false'); });
-      if (q.length < 2) { line.innerHTML = initial; return; }
-      /* по основе слова: «Быков» найдёт и «Быкова», «Казанцев» — и «Казанцов» */
-      var stem = norm(q).replace(/(ова|ева|ёва|ина|ова|ов|ев|ин|ын|ой|ий|ая|ых|их)$/, '');
-      if (stem.length < 3) stem = norm(q);
-      var alt = stem.replace(/ев$/, 'ов');
-      var count = 0, out = [], leaves = {};
-      items.forEach(function (it) {
-        var low = norm(it.text), t = it.text, html = '', last = 0, found = false;
-        var re = new RegExp('(^|[^а-яa-z])(' + stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
-        var m;
-        while ((m = re.exec(low))) {
-          var s = m.index + m[1].length, e = s + m[2].length;
-          while (e < t.length && /[а-яёa-z]/i.test(t[e])) e++;
-          html += esc(t.slice(last, s)) + '<mark>' + esc(t.slice(s, e)) + '</mark>';
-          last = e; count++; found = true; re.lastIndex = e;
-        }
-        if (!found) return;
-        html += esc(t.slice(last));
-        leaves[it.leaf] = 1;
-        out.push('<li><span class="where">' + esc(it.village || 'Начало описи') + ' · л. ' + it.leaf + '</span><p>' + html + '</p></li>');
-      });
-      if (!count) {
-        line.innerHTML = 'По&nbsp;запросу «' + esc(q) + '» ничего не&nbsp;нашлось.';
-        var a = $('a', nohit); if (a) a.setAttribute('data-prefill', 'Хочу проверить фамилию: ' + q + '. ');
-        nohit.hidden = false; return;
-      }
-      var lv = Object.keys(leaves).map(function (k) { return 'л.&nbsp;' + k; }).join(', ');
-      line.innerHTML = 'Нашлось: <b>' + count + '</b> ' + plural(count, 'упоминание', 'упоминания', 'упоминаний') + ' · ' + lv;
-      hits.innerHTML = out.join('');
-    }
-    var t0 = 0;
-    on(input, 'input', function () { clearTimeout(t0); t0 = setTimeout(function () { find(input.value); }, 220); });
-    on(input, 'search', function () { find(input.value); });
-    $$('.chips button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); on(b, 'click', function () { input.value = b.textContent; find(input.value); }); });
-    if (location.hash === '#poisk') setTimeout(function () { input.focus({ preventScroll: true }); }, 200);
-  })();
   function plural(n, one, few, many) { var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return one; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few; return many; }
 
   /* =====================================================================
@@ -340,6 +402,15 @@
       steps.forEach(function (s) { var at = +s.getAttribute('data-at'); s.classList.toggle('dim', at === 0 ? t > .5 : t <= .5); });
     }
     on(r, 'input', upd); upd();
+    /* план можно рассмотреть крупно: открывается тот год, что сейчас на бегунке */
+    var zb = $('#plansZoom');
+    function openPlan() {
+      var late = +r.value >= 1858, im = $(late ? '.p68' : '.p48', plans);
+      openViewer(im.getAttribute('src'), late ? 'План 1868 года: на месте выселка — село' : 'План 1848 года: мельница на реке Ашлык и выселок',
+        'Нажмите на план, чтобы увеличить. Фамилию семьи не называем: это история наших клиентов.');
+    }
+    on(zb, 'click', openPlan);
+    on(plans, 'click', function (e) { if (!zb || !zb.contains(e.target)) openPlan(); });
   })();
 
   /* ---------- карточки Красного Креста: выбранная выходит на свет ---------- */
@@ -399,24 +470,43 @@
   (function () {
     var root = $('#bookRoot'); if (!root) return;
     var reports = $$('.book-report', root), ctrl = $('#bookCtrl'), pos = $('#bookPos'), tEl = $('#bookTitle'), xEl = $('#bookText');
-    var cur = 0, idx = [];
+    var cur = 0, idx = [], sub = 0, one = W.matchMedia('(max-width: 699px)');
     reports.forEach(function () { idx.push(0); });
+    function pagesOf(s) { return $$('.book-page:not(.book-blank)', s); }
     function show() {
-      var rep = reports[cur], book = $('.book', rep), sp = $$('.book-spread', rep), i = idx[cur], s = sp[i];
+      var rep = reports[cur], book = $('.book', rep), sp = $$('.book-spread', rep), i = idx[cur], s = sp[i], bs = ctrl ? $$('button', ctrl) : [];
       sp.forEach(function (x, k) { x.classList.toggle('is-on', k === i); });
+      /* на телефоне показываем по одной странице: разворот там нечитаемо мелкий */
+      book.classList.toggle('is-single', one.matches);
+      var pg = pagesOf(s); sub = clamp(sub, 0, pg.length - 1);
+      pg.forEach(function (x, k) { x.classList.toggle('is-off', one.matches && k !== sub); });
+      if (one.matches) {
+        var all = 0, at = 0;
+        sp.forEach(function (x, k) { var n = pagesOf(x).length; if (k < i) at += n; all += n; });
+        at += sub;
+        var al = $('img', pg[sub]).getAttribute('alt') || '', dot = al.indexOf('. ');
+        if (tEl) tEl.textContent = dot > 0 ? al.slice(0, dot) : al;
+        if (xEl) xEl.textContent = dot > 0 ? al.slice(dot + 2) : '';
+        if (pos) pos.textContent = (at + 1) + ' из ' + all;
+        if (bs[0]) { bs[0].disabled = at === 0; bs[1].disabled = at === all - 1; }
+        return;
+      }
       book.classList.toggle('is-cover', s.getAttribute('data-kind') === 'cover');
       book.classList.toggle('is-end', s.getAttribute('data-kind') === 'end');
       if (tEl) tEl.textContent = s.getAttribute('data-title');
       if (xEl) xEl.textContent = s.getAttribute('data-text');
       if (pos) pos.innerHTML = 'Разворот ' + (i + 1) + ' из ' + sp.length + '<span class="book-pages-n">' + s.getAttribute('data-pages') + '</span>';
-      var bs = $$('button', ctrl); bs[0].disabled = i === 0; bs[1].disabled = i === sp.length - 1;
+      if (bs[0]) { bs[0].disabled = i === 0; bs[1].disabled = i === sp.length - 1; }
     }
     function go(dir) {
-      var n = $$('.book-spread', reports[cur]).length;
-      idx[cur] = clamp(idx[cur] + dir, 0, n - 1); show();
+      var sp = $$('.book-spread', reports[cur]), k = idx[cur];
+      if (one.matches && sub + dir >= 0 && sub + dir < pagesOf(sp[k]).length) { sub += dir; show(); return; }
+      var to = clamp(k + dir, 0, sp.length - 1);
+      if (to !== k) sub = dir < 0 ? 9 : 0;
+      idx[cur] = to; show();
     }
     if (ctrl) { ctrl.hidden = false; $$('button', ctrl).forEach(function (b) { on(b, 'click', function () { go(+b.getAttribute('data-dir')); }); }); }
-    var tl = $('.book-tabs', root); if (tl) tabs(tl, function (i) { cur = i; show(); });
+    var tl = $('.book-tabs', root); if (tl) tabs(tl, function (i) { cur = i; sub = 0; show(); });
     /* листать пальцем */
     reports.forEach(function (rep) {
       var bk = $('.book', rep), sx = 0, sy = 0;
@@ -432,6 +522,7 @@
         });
       });
     });
+    if (one.addEventListener) one.addEventListener('change', show);
     show();
   })();
 
@@ -486,6 +577,7 @@
     on(form, 'submit', function (e) {
       e.preventDefault();
       var name = form.name.value.trim(), contact = form.contact.value.trim(), fam = form.family.value.trim(), ok = form.consent.checked;
+      var goals = $$('input[name="goal"]:checked', form).map(function (x) { return x.value; });
       var msgs = [];
       bad('f-name', !name); bad('f-contact', !contact);
       if (!name) msgs.push('впишите, как вас зовут');
@@ -499,6 +591,7 @@
       err.hidden = true;
       var txt = 'Здравствуйте! Заявка на бесплатную оценку с сайта «Исток».\n' +
         'Имя: ' + name + '\n' + 'Как связаться: ' + contact + '\n' +
+        (goals.length ? 'Что хочу найти: ' + goals.join(', ') + '\n' : '') +
         (fam ? 'Что известно о семье: ' + fam + '\n' : '') +
         'Согласие на обработку персональных данных: да';
       ta.value = txt;
@@ -519,25 +612,79 @@
      Просмотр документа крупно
      ===================================================================== */
   var viewer = $('#viewer');
-  function openViewer(src, cap, ref) {
+  var vPic = viewer && $('.vw-pic', viewer), vNote = viewer && $('.vw-note', viewer), vZoom = viewer && $('.vw-zoom', viewer);
+  var vImg = null, zoomed = false;
+  if (vPic) { vImg = d.createElement('img'); vImg.alt = ''; vImg.decoding = 'async'; vPic.appendChild(vImg); }
+  /* увеличение: нажатая точка листа встаёт в центр, дальше лист можно двигать */
+  function setZoom(z, cx, cy) {
+    if (!vPic || !vImg) return;
+    var r = vImg.getBoundingClientRect();
+    zoomed = z; vPic.classList.toggle('is-zoom', z);
+    if (vZoom) { vZoom.setAttribute('aria-pressed', z ? 'true' : 'false'); $('span', vZoom).textContent = z ? 'Уменьшить' : 'Увеличить'; }
+    if (z) {
+      var fx = cx == null ? .5 : clamp((cx - r.left) / r.width, 0, 1), fy = cy == null ? .3 : clamp((cy - r.top) / r.height, 0, 1);
+      vImg.style.width = Math.round(Math.max(r.width * 2.4, vPic.clientWidth * 1.6)) + 'px';
+      vPic.scrollLeft = fx * vImg.offsetWidth - vPic.clientWidth / 2;
+      vPic.scrollTop = fy * vImg.offsetHeight - vPic.clientHeight / 2;
+    } else { vImg.style.width = ''; vPic.scrollLeft = 0; vPic.scrollTop = 0; }
+  }
+  if (vPic) {
+    var drag = null, moved = false;
+    on(vPic, 'pointerdown', function (e) { moved = false; if (!zoomed || e.pointerType !== 'mouse' || e.button) return; e.preventDefault(); drag = { x: e.clientX, y: e.clientY, l: vPic.scrollLeft, t: vPic.scrollTop }; });
+    on(W, 'pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; vPic.classList.add('is-drag'); }
+      vPic.scrollLeft = drag.l - dx; vPic.scrollTop = drag.t - dy;
+    });
+    on(W, 'pointerup', function () { drag = null; vPic.classList.remove('is-drag'); });
+    on(vPic, 'click', function (e) { if (moved) { moved = false; return; } if (e.target === vImg) setZoom(!zoomed, e.clientX, e.clientY); });
+    on(vZoom, 'click', function () { setZoom(!zoomed); });
+  }
+  function openViewer(src, cap, ref, ex) {
     if (!viewer || typeof viewer.showModal !== 'function') { W.open(src, '_blank', 'noopener'); return; }
-    var img = $('img', viewer), fc = $('figcaption', viewer);
-    if (!img) { img = d.createElement('img'); fc.parentNode.insertBefore(img, fc); }
-    img.src = src; img.alt = cap || '';
+    var fc = $('figcaption', viewer);
+    if (!vImg) { vImg = $('img', viewer); if (!vImg) { vImg = d.createElement('img'); fc.parentNode.insertBefore(vImg, fc); } }
+    setZoom(false);
+    vImg.src = src; vImg.alt = cap || '';
     fc.innerHTML = '<b>' + esc(cap || '') + '</b>' + (ref ? esc(ref) : '');
+    /* пояснение к документу: «что это, как читать, что даёт семье» */
+    var tpl = ex ? d.getElementById(ex) : null;
+    if (vNote) { vNote.innerHTML = ''; if (tpl && tpl.content) vNote.appendChild(tpl.content.cloneNode(true)); vNote.hidden = !tpl; }
+    viewer.classList.toggle('has-note', !!tpl);
     viewer.showModal();
+    if (vNote) vNote.scrollTop = 0;
   }
   if (viewer) {
     on($('[data-close]', viewer), 'click', function () { viewer.close(); });
     on(viewer, 'click', function (e) { if (e.target === viewer) viewer.close(); });
-    on(viewer, 'close', function () { $('img', viewer).removeAttribute('src'); });
+    on(viewer, 'close', function () { setZoom(false); if (vImg) vImg.removeAttribute('src'); });
   }
   on(d, 'click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-view]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    openViewer(a.getAttribute('href'), a.getAttribute('data-cap'), a.getAttribute('data-ref'));
+    openViewer(a.getAttribute('href'), a.getAttribute('data-cap'), a.getAttribute('data-ref'), a.getAttribute('data-explain'));
   });
+
+  /* =====================================================================
+     Подарок на главной: конверт открывается, имя сразу на сертификате
+     ===================================================================== */
+  (function () {
+    var env = $('#env'); if (!env) return;
+    var inp = $('#giftFor'), go = $('#giftGo'), outs = $$('[data-gift="for"]'), envTo = $$('[data-gift="env"]');
+    function upd() {
+      var v = ((inp && inp.value) || '').trim(), f = v || 'мамы и папы', cls = f.length > 28 ? 'xlong' : f.length > 17 ? 'long' : '';
+      outs.forEach(function (el) { el.textContent = f; el.className = cls; });
+      envTo.forEach(function (el) { el.textContent = f; });
+    }
+    on(inp, 'input', upd);
+    /* имя переносим в конструктор открытки без адресной строки */
+    on(go, 'click', function () { try { var v = ((inp && inp.value) || '').trim(); if (v) sessionStorage.setItem('istok_gift_for', v); } catch (e) {} });
+    if (RM || !('IntersectionObserver' in W)) { env.classList.add('is-open'); return; }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { env.classList.add('is-open'); io.disconnect(); } }, { threshold: .55 });
+    io.observe(env);
+  })();
 
   /* =====================================================================
      ОТКРЫТКА: бонус, живой сертификат, заказ через Telegram
@@ -630,6 +777,8 @@
       });
     }
     if (inFor) {
+      /* имя, вписанное на главной в «Родословная в подарок» */
+      try { var preFor = sessionStorage.getItem('istok_gift_for'); if (preFor && !inFor.value) { inFor.value = preFor; touched = true; } } catch (e) {}
       var touch = function () { touched = true; render(); };
       on(inFor, 'input', touch); on(inFrom, 'input', touch);
       $$('input[name="pkg"]').forEach(function (r) { on(r, 'change', touch); });
